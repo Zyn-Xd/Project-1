@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-root="./">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About EdFin Microfinance Bank</title>
+  <meta name="description" content="The mission, vision and people of EdFin Microfinance Bank in Surulere, Lagos." />
+  <meta name="theme-color" content="#0d3b2a" />
+  <script>
+    /* Runs before the page paints, so a saved dark theme never flashes white. */
+    document.documentElement.classList.add("js");
+    try { document.documentElement.dataset.theme = localStorage.getItem("edfin-theme") || "light"; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="./style/home.css" />
+  <link rel="stylesheet" href="./style/components.css" />
+  <link rel="stylesheet" href="./style/animations.css" />
+  <script src="./script/data.js" defer></script>
+  <script src="./script/app.js" defer></script>
+  <script src="./script/components.js" defer></script>
+
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="./index.html" aria-label="EdFin Microfinance Bank, home">EdFin</a>
+      <nav class="site-menu" id="site-menu" aria-label="Main">
+        <a href="./savings.html">Savings</a>
+        <a href="./loans.html">Loans</a>
+        <a href="./study-abroad.html">Study abroad</a>
+        <a href="./compare.html">Compare</a>
+        <a href="./help.html">Help</a>
+        <a href="./contact.html">Contact</a>
+        <a class="menu-pay" href="./contact.html#pay">Make a payment</a>
+      </nav>
+      <div class="header-tools">
+        <button class="tool-button" type="button" id="search-open">Search</button>
+        <button class="tool-button" type="button" id="theme-toggle">Dark mode</button>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1 class="visually-hidden">About EdFin Microfinance Bank</h1>
+    <div class="about-page">
+    <section class="about section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 id="about-title" class="about-statement">EdFin began with the need for quality education in Nigeria.</h2>
+        <div class="about-grid">
+          <div class="about-photo"><img src="./assets/image/photos/boardroom-pexels-260689.webp" width="1400" height="934" alt="Bright meeting room with a long white table" loading="lazy" /></div>
+          <div>
+            <h3>Our mission</h3>
+            <p>The provision of financial services to the education ecosystem for the realization of human potential.</p>
+          </div>
+          <div>
+            <h3>Our vision</h3>
+            <p>To be the globally recognized bank of choice for education financial solutions in Africa.</p>
+          </div>
+        </div>
+
+        <div class="people">
+          <h3>Our people</h3>
+          <ul>
+            <li><img src="./assets/image/photos/partners-pexels-30688593.webp" width="400" height="400" alt="" loading="lazy" /><div><strong>Our partners</strong><span>Gray Matter Capital</span></div></li>
+            <li><img src="./assets/image/photos/management-pexels-7581114.webp" width="400" height="400" alt="" loading="lazy" /><div><strong>Management team</strong><a href="./contact.html">Contact the team</a></div></li>
+            <li><img src="./assets/image/photos/board-pexels-36733313.webp" width="900" height="506" alt="" loading="lazy" /><div><strong>Board of directors</strong><a href="./contact.html">Contact the bank</a></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    </div>
+    <section class="section band" aria-labelledby="serve-title">
+      <div class="wrap">
+        <h2 id="serve-title">Who we work with</h2>
+        <div class="carousel" data-carousel>
+          <ul class="carousel-track" tabindex="0" aria-label="Who we work with">
+            <li><img src="./assets/image/photos/family-pexels-30110240.webp" width="1600" height="1467" alt="Mother in a green patterned dress and headwrap holding her young son" loading="lazy" /><h3>Families</h3><p>School fees loans, and savings that start early.</p></li>
+            <li><img src="./assets/image/photos/teacher-pexels-5905923.webp" width="1400" height="840" alt="Teacher at a whiteboard calling on a pupil with a raised hand" loading="lazy" /><h3>Teachers</h3><p>Personal loans for building skills.</p></li>
+            <li><img src="./assets/image/photos/classroom-pexels-34526416.webp" width="1400" height="803" alt="Two students working together at a classroom desk" loading="lazy" /><h3>Schools</h3><p>Finance for buildings, equipment and running costs.</p></li>
+            <li><img src="./assets/image/photos/graduation-pexels-19579986.webp" width="1920" height="1280" alt="Graduates in red and blue gowns seated at a ceremony" loading="lazy" /><h3>Students</h3><p>Loans and proof of funds for study abroad.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <div class="wrap photo-credits small">
+      <details>
+        <summary>Photo credits</summary>
+        <p>Stock photos from Pexels. The people shown are not EdFin staff or customers.</p>
+        <ul>
+          <li><a href="https://www.pexels.com/photo/30110240/">Pexels 30110240</a> by Boko Shots</li>
+          <li><a href="https://www.pexels.com/photo/19579986/">Pexels 19579986</a> by Deffo Manizo</li>
+          <li><a href="https://www.pexels.com/photo/5905923/">Pexels 5905923</a> by Katerina Holmes</li>
+          <li><a href="https://www.pexels.com/photo/34526416/">Pexels 34526416</a> by mickael ange konan</li>
+          <li><a href="https://www.pexels.com/photo/33175667/">Pexels 33175667</a> by Bia Limova</li>
+          <li><a href="https://www.pexels.com/photo/260689/">Pexels 260689</a> by Pixabay</li>
+          <li><a href="https://www.pexels.com/photo/3833052/">Pexels 3833052</a> by Joslyn Pickens</li>
+          <li><a href="https://www.pexels.com/photo/7007191/">Pexels 7007191</a> by Kindel Media</li>
+          <li><a href="https://www.pexels.com/photo/7578882/">Pexels 7578882</a> by Kindel Media</li>
+          <li><a href="https://www.pexels.com/photo/1072824/">Pexels 1072824</a> by Akil Mazumder</li>
+          <li><a href="https://www.pexels.com/photo/30688593/">Pexels 30688593</a> by Ninthgrid</li>
+          <li><a href="https://www.pexels.com/photo/7581114/">Pexels 7581114</a> by RDNE Stock project</li>
+          <li><a href="https://www.pexels.com/photo/36733313/">Pexels 36733313</a> by Vitaly Gariev</li>
+        </ul>
+      </details>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="wordmark">EdFin</p>
+        <p>Regulated by the CBN and insured by the NDIC.</p>
+      </div>
+      <nav class="footer-links" aria-label="More pages">
+        <a href="./about.html">About EdFin</a>
+        <a href="./apply.html">Prepare an application</a>
+        <a href="./fees.html">School fees planner</a>
+        <a href="./tables/index.html">Printable tables</a>
+        <a href="./dashboard.html">Demo account</a>
+      </nav>
+      <div>
+        <h2>Get financial news by email</h2>
+        <a class="button button-outline" href="mailto:contactus@edfinmfb.com?subject=Subscribe%20me%20to%20financial%20news&amp;body=Please%20add%20this%20address%20to%20your%20financial%20news%20list.">Subscribe by email</a>
+      </div>
+      <!-- Icons appear here once their links are filled in at the top of app.js -->
+      <ul class="social" id="social" aria-label="Social media" hidden></ul>
+    </div>
+    <p class="wrap small">Copyright © EdFinmfb.com. All rights reserved.</p>
+  </footer>
+
+  <button class="button to-top" type="button" id="to-top" hidden>Back to top</button>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <dialog id="search" aria-labelledby="search-title">
+    <div class="fields search-body">
+      <div class="dialog-head">
+        <h2 id="search-title">Search the site</h2>
+        <button class="dialog-close" type="button" id="search-close">Close</button>
+      </div>
+      <div class="field">
+        <label for="search-input">Product, page or question</label>
+        <input id="search-input" type="search" autocomplete="off" autofocus />
+      </div>
+      <p class="small" id="search-count" role="status"></p>
+      <ul class="search-results" id="search-results"></ul>
+    </div>
+  </dialog>
+
+  <dialog id="enquiry" aria-labelledby="enquiry-title">
+    <form class="fields" id="enquiry-form" novalidate>
+      <div class="dialog-head">
+        <h2 id="enquiry-title">Ask about a product</h2>
+        <button class="dialog-close" type="button" id="enquiry-close">Close</button>
+      </div>
+      <div class="field">
+        <label for="enquiry-name">Your name</label>
+        <input id="enquiry-name" type="text" autofocus autocomplete="name" required aria-describedby="enquiry-error" />
+        <p class="error" id="enquiry-error" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="enquiry-text">Your message</label>
+        <textarea id="enquiry-text" rows="5"></textarea>
+      </div>
+      <button class="button" type="submit">Continue in WhatsApp</button>
+      <p class="small">WhatsApp opens with this message to 0809 886 6334. Nothing is sent until you press send there.</p>
+    </form>
+  </dialog>
+</body>
+</html>

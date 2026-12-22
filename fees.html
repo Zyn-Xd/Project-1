@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-root="./">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>School fees planner | EdFin</title>
+  <meta name="description" content="Turn termly school fees into one steady monthly saving, for one child or several." />
+  <meta name="theme-color" content="#0d3b2a" />
+  <script>
+    /* Runs before the page paints, so a saved dark theme never flashes white. */
+    document.documentElement.classList.add("js");
+    try { document.documentElement.dataset.theme = localStorage.getItem("edfin-theme") || "light"; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="./style/home.css" />
+  <link rel="stylesheet" href="./style/components.css" />
+  <link rel="stylesheet" href="./style/animations.css" />
+  <script src="./script/data.js" defer></script>
+  <script src="./script/app.js" defer></script>
+  <script src="./script/components.js" defer></script>
+
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="./index.html" aria-label="EdFin Microfinance Bank, home">EdFin</a>
+      <nav class="site-menu" id="site-menu" aria-label="Main">
+        <a href="./savings.html">Savings</a>
+        <a href="./loans.html">Loans</a>
+        <a href="./study-abroad.html">Study abroad</a>
+        <a href="./compare.html">Compare</a>
+        <a href="./help.html">Help</a>
+        <a href="./contact.html">Contact</a>
+        <a class="menu-pay" href="./contact.html#pay">Make a payment</a>
+      </nav>
+      <div class="header-tools">
+        <button class="tool-button" type="button" id="search-open">Search</button>
+        <button class="tool-button" type="button" id="theme-toggle">Dark mode</button>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-top">
+      <div class="wrap page-top-grid">
+        <div>
+          <h1>Turn school fees into a monthly plan</h1>
+          <p>Save the same amount each month, so the money is ready when each term’s fees are due.</p>
+          <a class="button button-lime" href="#fees-planner">Plan my fees</a>
+        </div>
+        <img src="./assets/image/photos/classroom-pexels-34526416.webp" width="1400" height="803" alt="Two students working together at a classroom desk" />
+      </div>
+    </section>
+    <section class="section" id="fees-planner" aria-labelledby="fees-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="fees-title">Work out your plan</h2>
+          <p>The plan runs from May to April. It assumes fees are due in September, January and April, so check your school’s own dates.</p>
+        </div>
+        <div class="calc-grid">
+          <form class="fields" id="fees-form" novalidate>
+            <div class="field">
+              <label for="fees-amount">Fees per child, per term (₦)</label>
+              <input id="fees-amount" type="text" inputmode="numeric" value="100,000" data-money />
+            </div>
+            <div class="field">
+              <label for="fees-children">Number of children</label>
+              <select id="fees-children"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+            </div>
+          </form>
+          <div class="calc-result">
+            <div aria-live="polite">
+              <p>Save each month</p>
+              <p class="big-number" id="fees-month">₦50,000</p>
+              <p id="fees-note">That covers ₦600,000 of fees over the year.</p>
+            </div>
+            <a class="button" href="https://wa.me/2348098866334" id="fees-ask">Ask about this plan</a>
+          </div>
+        </div>
+        <ol class="fee-year" id="fee-year" aria-label="Savings balance at the end of each month"></ol>
+        <p class="small">Each bar shows what is left at the end of the month. Interest is not included.</p>
+      </div>
+    </section>
+    <section class="section band" aria-labelledby="fees-options-title">
+      <div class="wrap split">
+        <h2 id="fees-options-title">Fees due before you have saved?</h2>
+        <div>
+          <p>EdFin Wise is a school fees loan for parents. It bridges the gap between when you are paid and when fees are due.</p>
+          <a class="button" href="./products/wise.html">See EdFin Wise</a>
+        </div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="fees-print-title">
+      <div class="wrap split">
+        <h2 id="fees-print-title">Print a three-year plan</h2>
+        <div>
+          <p>Choose a termly fee to see every month for one to four children, with an example 10% rise in fees each year.</p>
+          <a class="button" href="./tables/index.html#fees-tables">Choose a fees plan</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="wordmark">EdFin</p>
+        <p>Regulated by the CBN and insured by the NDIC.</p>
+      </div>
+      <nav class="footer-links" aria-label="More pages">
+        <a href="./about.html">About EdFin</a>
+        <a href="./apply.html">Prepare an application</a>
+        <a href="./fees.html">School fees planner</a>
+        <a href="./tables/index.html">Printable tables</a>
+        <a href="./dashboard.html">Demo account</a>
+      </nav>
+      <div>
+        <h2>Get financial news by email</h2>
+        <a class="button button-outline" href="mailto:contactus@edfinmfb.com?subject=Subscribe%20me%20to%20financial%20news&amp;body=Please%20add%20this%20address%20to%20your%20financial%20news%20list.">Subscribe by email</a>
+      </div>
+      <!-- Icons appear here once their links are filled in at the top of app.js -->
+      <ul class="social" id="social" aria-label="Social media" hidden></ul>
+    </div>
+    <p class="wrap small">Copyright © EdFinmfb.com. All rights reserved.</p>
+  </footer>
+
+  <button class="button to-top" type="button" id="to-top" hidden>Back to top</button>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <dialog id="search" aria-labelledby="search-title">
+    <div class="fields search-body">
+      <div class="dialog-head">
+        <h2 id="search-title">Search the site</h2>
+        <button class="dialog-close" type="button" id="search-close">Close</button>
+      </div>
+      <div class="field">
+        <label for="search-input">Product, page or question</label>
+        <input id="search-input" type="search" autocomplete="off" autofocus />
+      </div>
+      <p class="small" id="search-count" role="status"></p>
+      <ul class="search-results" id="search-results"></ul>
+    </div>
+  </dialog>
+
+  <dialog id="enquiry" aria-labelledby="enquiry-title">
+    <form class="fields" id="enquiry-form" novalidate>
+      <div class="dialog-head">
+        <h2 id="enquiry-title">Ask about a product</h2>
+        <button class="dialog-close" type="button" id="enquiry-close">Close</button>
+      </div>
+      <div class="field">
+        <label for="enquiry-name">Your name</label>
+        <input id="enquiry-name" type="text" autofocus autocomplete="name" required aria-describedby="enquiry-error" />
+        <p class="error" id="enquiry-error" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="enquiry-text">Your message</label>
+        <textarea id="enquiry-text" rows="5"></textarea>
+      </div>
+      <button class="button" type="submit">Continue in WhatsApp</button>
+      <p class="small">WhatsApp opens with this message to 0809 886 6334. Nothing is sent until you press send there.</p>
+    </form>
+  </dialog>
+</body>
+</html>

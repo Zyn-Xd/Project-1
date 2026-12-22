@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-root="./">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Study abroad loans and proof of funds | EdFin</title>
+  <meta name="description" content="Study abroad loans with Prodigy and MPOWER, and Andrew Loan Proof of Funds." />
+  <meta name="theme-color" content="#0d3b2a" />
+  <script>
+    /* Runs before the page paints, so a saved dark theme never flashes white. */
+    document.documentElement.classList.add("js");
+    try { document.documentElement.dataset.theme = localStorage.getItem("edfin-theme") || "light"; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="./style/home.css" />
+  <link rel="stylesheet" href="./style/components.css" />
+  <link rel="stylesheet" href="./style/animations.css" />
+  <script src="./script/data.js" defer></script>
+  <script src="./script/app.js" defer></script>
+  <script src="./script/components.js" defer></script>
+
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="./index.html" aria-label="EdFin Microfinance Bank, home">EdFin</a>
+      <nav class="site-menu" id="site-menu" aria-label="Main">
+        <a href="./savings.html">Savings</a>
+        <a href="./loans.html">Loans</a>
+        <a href="./study-abroad.html">Study abroad</a>
+        <a href="./compare.html">Compare</a>
+        <a href="./help.html">Help</a>
+        <a href="./contact.html">Contact</a>
+        <a class="menu-pay" href="./contact.html#pay">Make a payment</a>
+      </nav>
+      <div class="header-tools">
+        <button class="tool-button" type="button" id="search-open">Search</button>
+        <button class="tool-button" type="button" id="theme-toggle">Dark mode</button>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-top page-top-plain">
+      <div class="wrap">
+        <h1>Fund your studies abroad</h1>
+        <p>Borrow through one of two international lenders, or ask for help with proof of funds.</p>
+      </div>
+    </section>
+    <section class="abroad" id="study-abroad" aria-labelledby="abroad-title">
+      <img class="abroad-photo" src="./assets/image/photos/graduation-pexels-19579986.webp" width="1920" height="1280" alt="Graduates in red and blue gowns seated at a ceremony" loading="lazy" />
+      <div class="wrap abroad-panel">
+        <div class="section-head">
+          <h2 id="abroad-title">Study in Canada, the US or Europe</h2>
+          <p>EdFin works with two international lenders. Check that your school is on the lender’s list before you apply.</p>
+        </div>
+
+        <div class="partners">
+          <article class="partner" id="prodigy">
+            <img src="./assets/image/clean/prodigy.webp" width="1200" height="600" alt="Prodigy Finance logo" loading="lazy" />
+            <h3><a href="./products/prodigy.html">Study abroad loan with Prodigy</a></h3>
+            <p>Use this referral code when you apply to Prodigy through EdFin.</p>
+            <div class="referral">
+              <code id="referral-code">RPA13C70</code>
+              <button class="button button-small" type="button" id="copy-code">Copy code</button>
+            </div>
+            <a class="button" href="https://wa.me/2348098866334" data-enquire="Study abroad loan with Prodigy" aria-label="Ask about a Prodigy loan">Ask about this loan</a>
+          </article>
+
+          <article class="partner" id="mpower">
+            <img src="./assets/image/clean/mpower.webp" width="1196" height="600" alt="Two graduates beside the MPOWER Financing logo" loading="lazy" />
+            <h3><a href="./products/mpower.html">Study abroad loan with MPOWER</a></h3>
+            <p>Apply through EdFin on the MPOWER platform. Ask us for the right steps before you start.</p>
+            <a class="button" href="https://wa.me/2348098866334" data-enquire="Study abroad loan with MPOWER" aria-label="Ask about an MPOWER loan">Ask about this loan</a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="steps-title">
+      <div class="wrap">
+        <h2 id="steps-title">Before you apply</h2>
+        <ol class="steps">
+          <li><h3>Check your school</h3><p>Look for it on the lender’s list of schools.</p></li>
+          <li><h3>Ask EdFin about the process</h3><p>The steps differ between Prodigy and MPOWER.</p></li>
+          <li><h3>Keep your referral code ready</h3><p>For Prodigy, use RPA13C70 when you apply through EdFin.</p></li>
+          <li><h3>Ask about proof of funds</h3><p>Find out early if you need to show you can pay for your studies.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="funds section" id="proof-of-funds" aria-labelledby="funds-title">
+      <div class="wrap funds-grid">
+        <img src="./assets/image/clean/proof-of-funds.svg" width="800" height="600" alt="Illustration of a document protected by a shield with a tick" loading="lazy" />
+        <div>
+          <h2 id="funds-title">Need to show proof of funds?</h2>
+          <p>Andrew Loan Proof of Funds is for students who need to show they can pay for their education abroad.</p>
+          <a class="button" href="https://wa.me/2348098866334" data-enquire="Andrew Loan Proof of Funds">Apply for proof of funds</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="wordmark">EdFin</p>
+        <p>Regulated by the CBN and insured by the NDIC.</p>
+      </div>
+      <nav class="footer-links" aria-label="More pages">
+        <a href="./about.html">About EdFin</a>
+        <a href="./apply.html">Prepare an application</a>
+        <a href="./fees.html">School fees planner</a>
+        <a href="./tables/index.html">Printable tables</a>
+        <a href="./dashboard.html">Demo account</a>
+      </nav>
+      <div>
+        <h2>Get financial news by email</h2>
+        <a class="button button-outline" href="mailto:contactus@edfinmfb.com?subject=Subscribe%20me%20to%20financial%20news&amp;body=Please%20add%20this%20address%20to%20your%20financial%20news%20list.">Subscribe by email</a>
+      </div>
+      <!-- Icons appear here once their links are filled in at the top of app.js -->
+      <ul class="social" id="social" aria-label="Social media" hidden></ul>
+    </div>
+    <p class="wrap small">Copyright © EdFinmfb.com. All rights reserved.</p>
+  </footer>
+
+  <button class="button to-top" type="button" id="to-top" hidden>Back to top</button>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <dialog id="search" aria-labelledby="search-title">
+    <div class="fields search-body">
+      <div class="dialog-head">
+        <h2 id="search-title">Search the site</h2>
+        <button class="dialog-close" type="button" id="search-close">Close</button>
+      </div>
+      <div class="field">
+        <label for="search-input">Product, page or question</label>
+        <input id="search-input" type="search" autocomplete="off" autofocus />
+      </div>
+      <p class="small" id="search-count" role="status"></p>
+      <ul class="search-results" id="search-results"></ul>
+    </div>
+  </dialog>
+
+  <dialog id="enquiry" aria-labelledby="enquiry-title">
+    <form class="fields" id="enquiry-form" novalidate>
+      <div class="dialog-head">
+        <h2 id="enquiry-title">Ask about a product</h2>
+        <button class="dialog-close" type="button" id="enquiry-close">Close</button>
+      </div>
+      <div class="field">
+        <label for="enquiry-name">Your name</label>
+        <input id="enquiry-name" type="text" autofocus autocomplete="name" required aria-describedby="enquiry-error" />
+        <p class="error" id="enquiry-error" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="enquiry-text">Your message</label>
+        <textarea id="enquiry-text" rows="5"></textarea>
+      </div>
+      <button class="button" type="submit">Continue in WhatsApp</button>
+      <p class="small">WhatsApp opens with this message to 0809 886 6334. Nothing is sent until you press send there.</p>
+    </form>
+  </dialog>
+</body>
+</html>

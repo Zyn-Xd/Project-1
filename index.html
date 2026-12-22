@@ -1,366 +1,512 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-root="./">
 <head>
   <meta charset="UTF-8" />
-  <title>Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EdFin Microfinance Bank | Savings and loans for education</title>
+  <meta name="description" content="Savings accounts, school fees loans, school finance and study abroad loans from EdFin Microfinance Bank in Surulere, Lagos." />
+  <meta name="theme-color" content="#0d3b2a" />
+  <script>
+    /* Runs before the page paints, so a saved dark theme never flashes white. */
+    document.documentElement.classList.add("js");
+    try { document.documentElement.dataset.theme = localStorage.getItem("edfin-theme") || "light"; } catch (e) {}
+  </script>
   <link rel="stylesheet" href="./style/home.css" />
+  <link rel="stylesheet" href="./style/components.css" />
+  <link rel="stylesheet" href="./style/animations.css" />
+  <script src="./script/data.js" defer></script>
+  <script src="./script/app.js" defer></script>
+  <script src="./script/components.js" defer></script>
+
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Navigation header -->
-  <header>
-
-    <nav class="navbar">
-      <ul class="nav-menu">
-        <li class="nav-item home">Home</li>
-        <li class="nav-item about">About us</li>
-        <li class="nav-item products">Products</li>
-        <li class="nav-item media">Media</li>
-        <li class="nav-item loan-mpower">Study Abroad Loan MPOWER</li>
-        <li class="nav-item loan-prodigy">Study Abroad Loan Prodigy</li>
-        <li class="nav-item more">More</li>
-      </ul>
-    </nav>
-  
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="./index.html" aria-label="EdFin Microfinance Bank, home">EdFin</a>
+      <nav class="site-menu" id="site-menu" aria-label="Main">
+        <a href="./savings.html">Savings</a>
+        <a href="./loans.html">Loans</a>
+        <a href="./study-abroad.html">Study abroad</a>
+        <a href="./compare.html">Compare</a>
+        <a href="./help.html">Help</a>
+        <a href="./contact.html">Contact</a>
+        <a class="menu-pay" href="./contact.html#pay">Make a payment</a>
+      </nav>
+      <div class="header-tools">
+        <button class="tool-button" type="button" id="search-open">Search</button>
+        <button class="tool-button" type="button" id="theme-toggle">Dark mode</button>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+      </div>
+    </div>
   </header>
-<div class="greeny">
-    <button class="loan-btn">Make Loan Repayment</button>
-</div>
-  </section>
 
-  
-  <section>
-    <img src="./assets/image/graduation.webp"/>
-  </section>
-
-  <section class="savings-products">
-  <h2>SAVINGS PRODUCTS</h2>
-  <div class="product-grid">
-    
-    <!-- EdFin Kolo -->
-    <div class="product-card">
-      <h3>EdFin ‘Kolo'</h3>
-      <img src="./assets/image/121.webp">
-      <p>EdFin Kolo is a target savings account for a future purpose. This early saver account aims to encourage a saving habit in young people.</p>
-      <button>click here to open account</button>
-    </div>
-    
-    <!-- EdFin Wealth -->
-    <div class="product-card">
-      <h3>EdFin Wealth</h3>
-      <img src="./assets/image/car calcu.webp">
-      <p>EdFin Wealth is a savings account that can be used for transaction purposes.</p>
-      <button>click here to open account</button>
-      
-    </div>
-    
-    <!-- EdFin Wealth Plus -->
-    <div class="product-card">
-      <h3>EdFin Wealth Plus</h3>
-      <img src="./assets/image/331.webp">
-      <p>EdFin Wealth Plus is a target savings account towards a financial goal. This account is available to all. This includes schools, Contractors, Parents, Teachers and other Individuals.</p>
-      <button>click here to open account</button>
-    </div>
-    
-  </div>
-</section>
-
-<section class="additional-products">
-  <div class="product-grid">
-  
-    <!-- EdFin Invest -->
-    <div class="product-card">
-      <h3>EdFin Invest</h3>
-      <img src="./assets/image/plant plus water.webp" />
-      <p>
-        EdFin Invest is a savings account solely for the purpose of investing.
-        This account is suitable for anyone who wants to save a ‘fixed’ amount over a period of time.
-        It is available to all including Schools, Contractors, Parents, Teachers, and other Individuals.
-        <button>click here to open account</button>
-      </p>
-    </div>
-    
-    <!-- Andrew Loan Proof of Funds -->
-    <div class="product-card">
-      <h3>Andrew Loan Proof of Funds</h3>
-      <img src="./assets/image/need.webp"/>
-      <p>
-        EdFin is committed to empowering students to achieve their educational dreams.
-        We understand that financial barriers can hinder access to quality education abroad.
-        To address this, we provide reliable, convenient, and customized solutions for proof of funds.
-        <button>click here to apply</button>
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="loan-services">
-  <h2>LOAN SERVICES</h2>
-  <div class="product-grid">
-
-    <!-- EdFin Wise -->
-    <div class="product-card">
-      <h3>EdFin Wise</h3>
-      <img src="./assets/image/whole family.webp" alt="EdFin Wise" />
-      <p>School fees loan aimed at bridging the gap between parent’s income and school fees payment period.</p>
-      <button>Click here to apply</button>
-    </div>
-
-    <!-- EdFin Asset -->
-    <div class="product-card">
-      <h3>EdFin Asset</h3>
-      <img src="./assets/image/school bus.webp" alt="EdFin Asset" />
-      <p>This product is designed to meet school’s infrastructural needs including construction of classroom blocks and asset purchases such as teaching aids, software and more.</p>
-      <button>Click here to apply</button>
-    </div>
-
-    <!-- EdFin Flow -->
-    <div class="product-card">
-      <h3>EdFin Flow</h3>
-      <img src="./assets/image/glass =+ class.webp" alt="EdFin Flow" />
-      <p>EdFin Flow ensures schools always have a working capital. This loan helps to bridge the gap in the seasonality of a school’s cash inflow. e.g. salary payment, rent renewal, uniform making for students.</p>
-      <button>Click here to apply</button>
-    </div>
-
-    <!-- EdFin Empower -->
-    <div class="product-card">
-      <h3>EdFin Empower</h3>
-      <img src="./assets/image/teacher.webp" alt="EdFin Empower" />
-      <p>This is designed to enhance capacity building by giving personal loans to teachers and school owners.</p>
-      <button>Click here to apply</button>
-    </div>
-</section>
-
-
-
-<section class="other-loans">
-  <h2>INTERNATIONAL LOANS</h2>
-  <div class="product-grid">
-
-    <!-- Study Abroad Loan Prodigy -->
-    <div class="product-card">
-      <h3>Study Abroad Loan Prodigy</h3>
-      <img src="./assets/image/prodigy.webp"/>
-      <p>
-        EdFin offers Study Abroad Loans to customers who wish to pursue education overseas.
-        Through our partnership with Prodigy, we provide access to schools across Canada,
-        the United States, and various European countries.
-        <br><br>
-        We encourage you to review the list of schools covered under our Study Abroad Loan program.
-        When applying to Prodigy through EdFin, please ensure you use the referral code
-        <strong>RPA13C70</strong>.
-        <button>Click here to apply</button>
-      </p>
-    </div>
-
-    <!-- Study Abroad Loan MPOWER -->
-    <div class="product-card">
-      <h3>Study Abroad Loan MPOWER</h3>
-      <img src="./assets/image/mpower gradu4.webp"/>
-      <p>
-        EdFin provides Study Abroad Loans to customers seeking education overseas through the MPOWER platform.
-        Our partnership with MPOWER grants access to schools in Canada, the United States, and various European countries.
-        <br><br>
-        We encourage you to review the list of schools covered under our Study Abroad Loan program.
-        When applying through EdFin via MPOWER, please ensure you use the appropriate process for seamless application.
-        <button>Click here to apply</button>
-      </p>
-    </div>
-</section>
-
-<section class="about-section">
-  <h2>About Us</h2>
-  
-  <div class="about-image">
-    <img src="./assets/image/whole family.webp" alt="Family Image">
-  </div>
-
-  <div class="company-info">
-    <h3>Our Company</h3>
-    <p>
-      EdFin Microfinance Bank was birthed out of the need for quality education in Nigeria...
-      
-    </p>
-  </div>
-
-  <div class="mission-vision">
-    <div class="mission">
-      <img src="./assets/image/table + chairs.webp">
-      <h4>Our Mission</h4>
-      <p>
-        Our mission is “the provision of financial services to the education ecosystem for the realization of human potential”.
-      </p>
-    </div>
-
-    <div class="vision">
-      <img src="./assets/image/buildingggg.webp">
-      <h4>Our Vision</h4>
-      <p>
-        Our vision is “to be the globally recognized bank of choice for education financial solutions in Africa”.
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="our-people">
-  <h2>Our People</h2>
-  <div class="people-grid">
-    
-    <!-- Our Partners -->
-    <div class="person-block">
-      <div class="circle-image">
-        <img src="./assets/image/SUIT1.webp" >
+  <main id="main">
+    <!-- ============ Opening ============ -->
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <h1>Banking built around education</h1>
+        <p>Save for school, spread the cost of fees, or fund a degree abroad with EdFin Microfinance Bank.</p>
+        <div class="actions">
+          <a class="button button-lime" href="#finder">Find a product</a>
+          <a class="button button-outline" href="#pay">Repay a loan</a>
+        </div>
       </div>
-      <h3>Our Partners</h3>
-      <button>Gray Matter Capital</button>
-    </div>
-
-    <!-- Our Management Team -->
-    <div class="person-block">
-      <div class="circle-image">
-        <img src="./assets/image/SUIT2.webp" >
-      </div>
-      <h3>Our Management Team</h3>
-      <button>find out more</button>
-    </div>
-
-    <!-- Board Of Directors -->
-    <div class="person-block">
-      <div class="circle-image">
-        <img src="./assets/image/SUIT3.webp" >
-      </div>
-      <h3>Board Of Directors</h3>
-     <button>find out more</button>
-    </div>
-  </section>
-
-    <!--Make a Payment with Edfin Microfinance-->
-    <section class="payment-section">
-      <div class="payment-container">
-        <h2>Make a Payment with Edfin Microfinance</h2>
-        <p>
-          Want to make a payment to Edfin Microfinance hassle-free?<br>
-          Simply click on the button below to initiate your payment process. Whether it’s loan repayments,<br>
-          savings contributions, or any other financial transactions, our secure payment platform ensures swift<br>
-          and convenient transactions.
-        </p>
-        <p class="terms">Terms and conditions apply!</p>
-        <button class="payment-button">Make a Payment</button>
+      <div class="hero-photo">
+        <img src="./assets/image/photos/family-pexels-30110240.webp" width="1600" height="1467" alt="Mother in a green patterned dress and headwrap holding her young son" fetchpriority="high" />
       </div>
     </section>
-    
-   
-    <section>
-      <!-- Social Section -->
-      <div class="social-section">
-        <div class="social-heading">
-          <h1>Socials</h1>
+
+    <!-- ============ Product finder ============ -->
+    <section class="finder section" id="finder" aria-labelledby="finder-title">
+      <div class="wrap finder-grid">
+        <div>
+          <h2 id="finder-title">Who is the money for?</h2>
+          <div class="finder-choices" role="group" aria-labelledby="finder-title">
+            <button type="button" data-audience="parent" aria-pressed="true">My child</button>
+            <button type="button" data-audience="student" aria-pressed="false">My own studies</button>
+            <button type="button" data-audience="teacher" aria-pressed="false">Me, a teacher</button>
+            <button type="button" data-audience="school" aria-pressed="false">My school</button>
+          </div>
         </div>
-    
-        <div class="social-icons">
-          <a href="#" class="facebook">
-            <img src="./assets/image/facebook.png"s>
-          </a>
-          <a href="#" class="instagram">
-            <img src="./assets/image/instagram.png">
-          </a>
-          <a href="#" class="linkedin">
-            <img src="./assets/image/linkedin.png">
-          </a>
-          <a href="#" class="twitter">
-            <img src="./assets/image/twitter.png">
-          </a>
-          <a href="#" class="youtube">
-            <img src="./assets/image/youtube.png">
-          </a>
-        </div>
-      </div>
-    
-      <!-- Subscribe Section -->
-      <div class="subscribe-section">
-        <h2>Subscribe</h2>
-        <p>Sign up to hear from us about financial news.</p>
-        <div class="input-container">
-          <input type="email" placeholder="Email Address" />
-          <button>Sign up</button>
+        <!-- app.js replaces this list when a choice changes -->
+        <div class="finder-results" id="finder-results" aria-live="polite">
+          <a href="./products/wise.html"><strong>EdFin Wise</strong><span>Cover school fees when they fall due before your income does.</span></a>
+          <a href="./products/kolo.html"><strong>EdFin Kolo</strong><span>Start a saving habit early, with a target to reach.</span></a>
+          <a href="./products/wealth-plus.html"><strong>EdFin Wealth Plus</strong><span>Save towards a larger financial goal.</span></a>
         </div>
       </div>
     </section>
-    
 
-<section>
-    <h2>Contact Us</h2>
-    <div class="container">
-      <div class="form-section">
-        <h3>Leave a message here</h3>
-        <form>
-          
-          <input id="name" name="name" type="text" placeholder="Name" />
-    
-          <input id="email" name="email" type="email" placeholder="Email*" required />
-         
-          <input id="phone" name="phone" type="tel" placeholder="Phone number*" required />
- 
-          <textarea id="message" name="message" placeholder="Tell us more about your financial goals and concerns."></textarea>
-          <button type="submit" class="send-button">Send</button>
+    <!-- ============ Savings ============ -->
+    <section class="savings section" id="savings" aria-labelledby="savings-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="savings-title">Four ways to save</h2>
+          <p>Choose by what the money is for. You can ask about any account on WhatsApp.</p>
+        </div>
+
+        <div class="account-list">
+          <article class="account" id="kolo">
+            <img src="./assets/image/photos/kolo-pexels-3833052.webp" width="1400" height="931" alt="Hand dropping a coin into a clear piggy bank" loading="lazy" />
+            <div>
+              <h3><a href="./products/kolo.html">EdFin Kolo</a></h3>
+              <p class="account-use">For a future purpose</p>
+            </div>
+            <p>A target savings account that encourages young people to build a saving habit.</p>
+            <a class="button" href="https://wa.me/2348098866334" data-enquire="EdFin Kolo" aria-label="Open an EdFin Kolo account">Open account</a>
+          </article>
+
+          <article class="account" id="wealth">
+            <img src="./assets/image/photos/wealth-pexels-7007191.webp" width="1400" height="789" alt="Smiling woman on a sofa holding a phone and a bank card" loading="lazy" />
+            <div>
+              <h3><a href="./products/wealth.html">EdFin Wealth</a></h3>
+              <p class="account-use">For everyday transactions</p>
+            </div>
+            <p>A savings account you can also use to make transactions.</p>
+            <a class="button" href="https://wa.me/2348098866334" data-enquire="EdFin Wealth" aria-label="Open an EdFin Wealth account">Open account</a>
+          </article>
+
+          <article class="account" id="wealth-plus">
+            <img src="./assets/image/photos/wealth-plus-pexels-7578882.webp" width="1400" height="789" alt="Person holding a small model house" loading="lazy" />
+            <div>
+              <h3><a href="./products/wealth-plus.html">EdFin Wealth Plus</a></h3>
+              <p class="account-use">For a financial goal</p>
+            </div>
+            <p>A target savings account open to everyone, including schools, contractors, parents and teachers.</p>
+            <a class="button" href="https://wa.me/2348098866334" data-enquire="EdFin Wealth Plus" aria-label="Open an EdFin Wealth Plus account">Open account</a>
+          </article>
+
+          <article class="account" id="invest">
+            <img src="./assets/image/photos/invest-pexels-1072824.webp" width="1400" height="933" alt="Seedling growing in an open hand" loading="lazy" />
+            <div>
+              <h3><a href="./products/invest.html">EdFin Invest</a></h3>
+              <p class="account-use">For investing a fixed amount</p>
+            </div>
+            <p>Set aside a fixed amount over a period of time. Open to schools, contractors, parents, teachers and other individuals.</p>
+            <a class="button" href="https://wa.me/2348098866334" data-enquire="EdFin Invest" aria-label="Open an EdFin Invest account">Open account</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Savings planner ============ -->
+    <section class="planner section" id="planner" aria-labelledby="planner-title">
+      <div class="wrap planner-grid">
+        <form class="fields" id="planner-form" novalidate>
+          <h2 id="planner-title">Plan a savings goal</h2>
+          <div class="field">
+            <label for="goal">I want to save (₦)</label>
+            <input id="goal" type="text" inputmode="numeric" value="600,000" data-money />
+          </div>
+          <div class="field">
+            <label for="saved">I already have (₦)</label>
+            <input id="saved" type="text" inputmode="numeric" value="60,000" data-money />
+          </div>
+          <div class="field">
+            <label for="goal-months">I need it in <output id="goal-months-out" for="goal-months">9 months</output></label>
+            <input id="goal-months" type="range" min="1" max="60" value="9" />
+          </div>
+        </form>
+        <div class="planner-result">
+          <div aria-live="polite">
+            <p>Save each month</p>
+            <p class="big-number" id="plan-month">₦60,000</p>
+            <p id="plan-note">That is about ₦13,847 a week.</p>
+          </div>
+          <div class="progress" aria-hidden="true"><span id="plan-bar" style="width:10%"></span></div>
+          <p class="small" id="plan-progress">You have 10% of your goal so far.</p>
+          <a class="button button-lime" href="https://wa.me/2348098866334" id="plan-ask">Ask about this goal</a>
+          <p class="small">Interest is not included.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Loans ============ -->
+    <section class="loans section" id="loans" aria-labelledby="loans-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="loans-title">Loans for families, teachers and schools</h2>
+        </div>
+
+        <div class="loan-mosaic">
+          <article class="loan loan-lead" id="wise">
+            <h3><a href="./products/wise.html">EdFin Wise</a></h3>
+            <p>A school fees loan for parents. It bridges the gap between when you are paid and when fees are due.</p>
+            <a class="button button-lime" href="https://wa.me/2348098866334" data-enquire="EdFin Wise" aria-label="Apply for EdFin Wise">Apply for a loan</a>
+          </article>
+
+          <article class="loan" id="asset">
+            <img src="./assets/image/photos/classroom-pexels-34526416.webp" width="1400" height="803" alt="Two students working together at a classroom desk" loading="lazy" />
+            <div class="loan-body">
+              <h3><a href="./products/asset.html">EdFin Asset</a></h3>
+              <p>Helps schools build classroom blocks and buy assets such as teaching aids and software.</p>
+              <a class="button" href="https://wa.me/2348098866334" data-enquire="EdFin Asset" aria-label="Apply for EdFin Asset">Apply for a loan</a>
+            </div>
+          </article>
+
+          <article class="loan" id="flow">
+            <img src="./assets/image/photos/paperwork-pexels-33175667.webp" width="1400" height="933" alt="Calculator and pen on a printed financial report" loading="lazy" />
+            <div class="loan-body">
+              <h3><a href="./products/flow.html">EdFin Flow</a></h3>
+              <p>Working capital for schools when income is seasonal. Use it for salaries, rent renewal or making uniforms.</p>
+              <a class="button" href="https://wa.me/2348098866334" data-enquire="EdFin Flow" aria-label="Apply for EdFin Flow">Apply for a loan</a>
+            </div>
+          </article>
+
+          <article class="loan" id="empower">
+            <img src="./assets/image/photos/teacher-pexels-5905923.webp" width="1400" height="840" alt="Teacher at a whiteboard calling on a pupil with a raised hand" loading="lazy" />
+            <div class="loan-body">
+              <h3><a href="./products/empower.html">EdFin Empower</a></h3>
+              <p>Personal loans that help teachers and school owners build their skills.</p>
+              <a class="button" href="https://wa.me/2348098866334" data-enquire="EdFin Empower" aria-label="Apply for EdFin Empower">Apply for a loan</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Loan calculator ============ -->
+    <section class="calculator section" id="calculator" aria-labelledby="calc-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="calc-title">Work out a monthly repayment</h2>
+          <p>The interest rate is an example, not an EdFin offer. Ask us for your rate, then enter it here.</p>
+        </div>
+
+        <div class="calc-grid">
+          <form class="fields" id="calc-form" novalidate>
+            <div class="field">
+              <label for="loan-amount">Loan amount (₦)</label>
+              <input id="loan-amount" type="text" inputmode="numeric" value="500,000" data-money />
+            </div>
+            <div class="field">
+              <label for="loan-months">Repay over <output id="loan-months-out" for="loan-months">12 months</output></label>
+              <input id="loan-months" type="range" min="1" max="36" value="12" />
+            </div>
+            <div class="field">
+              <label for="loan-rate">Example yearly interest rate (%)</label>
+              <input id="loan-rate" type="number" inputmode="decimal" min="0" max="200" step="0.5" value="24" />
+            </div>
+          </form>
+
+          <div class="calc-result">
+            <div aria-live="polite">
+              <p>Estimated monthly repayment</p>
+              <p class="big-number" id="calc-month">₦47,280</p>
+            </div>
+            <div class="split-bar" aria-hidden="true">
+              <span class="split-loan" id="split-loan"></span><span class="split-interest" id="split-interest"></span>
+            </div>
+            <dl class="split-key">
+              <div><dt><i class="key-loan"></i>Loan</dt><dd id="calc-loan">₦500,000</dd></div>
+              <div><dt><i class="key-interest"></i>Interest</dt><dd id="calc-interest">₦67,358</dd></div>
+              <div><dt>Total to repay</dt><dd id="calc-total">₦567,358</dd></div>
+            </dl>
+            <a class="button" href="https://wa.me/2348098866334" id="calc-ask">Ask about this loan</a>
+          </div>
+        </div>
+
+        <details class="schedule">
+          <summary>See every repayment</summary>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Repayment schedule">
+            <table>
+              <thead><tr><th scope="col">Month</th><th scope="col">Repayment</th><th scope="col">Interest</th><th scope="col">Left to repay</th></tr></thead>
+              <tbody id="schedule-rows"></tbody>
+            </table>
+          </div>
+        </details>
+        <p class="small">Assumes equal monthly repayments on a reducing balance. Fees are not included.</p>
+      </div>
+    </section>
+
+    <!-- ============ Tools ============ -->
+    <section class="tools section" id="tools" aria-labelledby="tools-title">
+      <div class="wrap">
+        <h2 id="tools-title">Plan before you apply</h2>
+        <div class="tool-links">
+          <a class="tool-link tool-link-wide" href="./apply.html"><strong>Prepare an application</strong><span>Answer four short steps and get a message ready to send.</span></a>
+          <a class="tool-link" href="./fees.html"><strong>Plan school fees</strong><span>Turn termly fees into one monthly saving.</span></a>
+          <a class="tool-link" href="./tables/index.html"><strong>Printable tables</strong><span>Look up repayments and savings by amount.</span></a>
+          <a class="tool-link tool-link-wide" href="./dashboard.html"><strong>Try the demo account</strong><span>Explore sample balances and transactions. No real money or data.</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Study abroad ============ -->
+    <section class="abroad" id="study-abroad" aria-labelledby="abroad-title">
+      <img class="abroad-photo" src="./assets/image/photos/graduation-pexels-19579986.webp" width="1920" height="1280" alt="Graduates in red and blue gowns seated at a ceremony" loading="lazy" />
+      <div class="wrap abroad-panel">
+        <div class="section-head">
+          <h2 id="abroad-title">Study in Canada, the US or Europe</h2>
+          <p>EdFin works with two international lenders. Check that your school is on the lender’s list before you apply.</p>
+        </div>
+
+        <div class="partners">
+          <article class="partner" id="prodigy">
+            <img src="./assets/image/clean/prodigy.webp" width="1200" height="600" alt="Prodigy Finance logo" loading="lazy" />
+            <h3><a href="./products/prodigy.html">Study abroad loan with Prodigy</a></h3>
+            <p>Use this referral code when you apply to Prodigy through EdFin.</p>
+            <div class="referral">
+              <code id="referral-code">RPA13C70</code>
+              <button class="button button-small" type="button" id="copy-code">Copy code</button>
+            </div>
+            <a class="button" href="https://wa.me/2348098866334" data-enquire="Study abroad loan with Prodigy" aria-label="Ask about a Prodigy loan">Ask about this loan</a>
+          </article>
+
+          <article class="partner" id="mpower">
+            <img src="./assets/image/clean/mpower.webp" width="1196" height="600" alt="Two graduates beside the MPOWER Financing logo" loading="lazy" />
+            <h3><a href="./products/mpower.html">Study abroad loan with MPOWER</a></h3>
+            <p>Apply through EdFin on the MPOWER platform. Ask us for the right steps before you start.</p>
+            <a class="button" href="https://wa.me/2348098866334" data-enquire="Study abroad loan with MPOWER" aria-label="Ask about an MPOWER loan">Ask about this loan</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Proof of funds ============ -->
+    <section class="funds section" id="proof-of-funds" aria-labelledby="funds-title">
+      <div class="wrap funds-grid">
+        <img src="./assets/image/clean/proof-of-funds.svg" width="800" height="600" alt="Illustration of a document protected by a shield with a tick" loading="lazy" />
+        <div>
+          <h2 id="funds-title">Need to show proof of funds?</h2>
+          <p>Andrew Loan Proof of Funds is for students who need to show they can pay for their education abroad.</p>
+          <a class="button" href="https://wa.me/2348098866334" data-enquire="Andrew Loan Proof of Funds">Apply for proof of funds</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ About ============ -->
+    <section class="about section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 id="about-title" class="about-statement">EdFin began with the need for quality education in Nigeria.</h2>
+        <div class="about-grid">
+          <div class="about-photo"><img src="./assets/image/photos/boardroom-pexels-260689.webp" width="1400" height="934" alt="Bright meeting room with a long white table" loading="lazy" /></div>
+          <div>
+            <h3>Our mission</h3>
+            <p>The provision of financial services to the education ecosystem for the realization of human potential.</p>
+          </div>
+          <div>
+            <h3>Our vision</h3>
+            <p>To be the globally recognized bank of choice for education financial solutions in Africa.</p>
+          </div>
+        </div>
+
+        <div class="people">
+          <h3>Our people</h3>
+          <ul>
+            <li><img src="./assets/image/photos/partners-pexels-30688593.webp" width="400" height="400" alt="" loading="lazy" /><div><strong>Our partners</strong><span>Gray Matter Capital</span></div></li>
+            <li><img src="./assets/image/photos/management-pexels-7581114.webp" width="400" height="400" alt="" loading="lazy" /><div><strong>Management team</strong><a href="./contact.html">Contact the team</a></div></li>
+            <li><img src="./assets/image/photos/board-pexels-36733313.webp" width="900" height="506" alt="" loading="lazy" /><div><strong>Board of directors</strong><a href="./contact.html">Contact the bank</a></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Payments ============ -->
+    <section class="pay section" id="pay" aria-labelledby="pay-title">
+      <div class="wrap pay-grid">
+        <div>
+          <h2 id="pay-title">Make a payment to EdFin</h2>
+          <p>Tell us what you want to pay and ask for payment details on WhatsApp. This page does not take money or card details.</p>
+          <p class="small">Terms and conditions apply.</p>
+        </div>
+        <form class="fields" id="pay-form" novalidate>
+          <fieldset class="pay-types">
+            <legend>What is it for?</legend>
+            <label><input type="radio" name="pay-type" value="Loan repayment" checked /><span>Loan repayment</span></label>
+            <label><input type="radio" name="pay-type" value="Savings contribution" /><span>Savings</span></label>
+            <label><input type="radio" name="pay-type" value="Other payment" /><span>Something else</span></label>
+          </fieldset>
+          <div class="field">
+            <label for="pay-amount">Amount (₦)</label>
+            <input id="pay-amount" type="text" inputmode="numeric" data-money aria-describedby="pay-error" />
+            <p class="error" id="pay-error" role="alert"></p>
+          </div>
+          <button class="button button-lime" type="submit">Ask for payment details</button>
         </form>
       </div>
-  
-      <div class="info-section">
-        <h3>Get Started Today</h3>
-        <h4>EdFinmfb.com</h4>
-        <p>152 Ogunlana Drive Surulere Lagos</p>
-        <p>
-          WhatsApp only- 08098866334<br />
-          Calls only - 08094546334<br />
-          Calls only - 014546334 (General Enquiries)
-        </p>
-  
-        <h4>Hours</h4>
-        <p>
-          Monday - Friday: 8am - 4pm<br />
-          Saturday: By appointment<br />
-          Sunday: Closed
-        </p>
-      </div>
-</section>
+    </section>
 
-<!--Map-->
-<section class="map">
-  <div class="map-image">
-    <img src="./assets/image/map.JPG" >
-  </div>
-  </section>
-
-    <footer>
-      <div class="footer-content">
-        <p>Copyright © 2022 Edfinmfb.com - All Rights Reserved.</p>
-    
-        <p>WhatsApp only - 08098866334<br>
-        Calls only - 08094546334<br>
-        Calls only - 014546334 (General Enquiries), Mail - 
-        <a href="mailto:contactus@edfinmfb.com">contactus@edfinmfb.com</a><br>
-        <a href="mailto:whistleblowing@edfinmfb.com">whistleblowing@edfinmfb.com</a></p>
-    
-        <p>Regulated by CBN and insured by NDIC</p>
-    
-        <div class="footer-links">
-          <a href="#">EDFIN Forms</a> |
-          <a href="#">Privacy Policy</a>
-        </div>
-    
-        <div class="powered-by">
-          <p>Powered by</p>
-          <img src="./assets/image/godaddy-web-hosting_2a47.jpg">
+    <!-- ============ Questions ============ -->
+    <section class="questions section" id="questions" aria-labelledby="questions-title">
+      <div class="wrap questions-grid">
+        <h2 id="questions-title">Common questions</h2>
+        <div>
+          <details open>
+            <summary>Is EdFin regulated?</summary>
+            <p>Yes. EdFin is regulated by the CBN and insured by the NDIC.</p>
+          </details>
+          <details>
+            <summary>Who can open a savings account?</summary>
+            <p>Wealth Plus and Invest are open to everyone, including schools, contractors, parents and teachers. Kolo is aimed at young savers.</p>
+          </details>
+          <details>
+            <summary>Which loan is right for a school?</summary>
+            <p>Choose EdFin Asset for buildings and equipment. Choose EdFin Flow for running costs such as salaries and rent.</p>
+          </details>
+          <details>
+            <summary>Can I visit on a Saturday?</summary>
+            <p>Yes, by appointment. Call <a href="tel:+2348094546334">0809 454 6334</a> to arrange a time.</p>
+          </details>
+          <details>
+            <summary>How do I report wrongdoing?</summary>
+            <p>Email <a href="mailto:whistleblowing@edfinmfb.com">whistleblowing@edfinmfb.com</a>.</p>
+          </details>
         </div>
       </div>
-    </footer>
-  </section>
-    
+    </section>
 
+    <!-- ============ Contact ============ -->
+    <section class="contact section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div class="contact-info">
+          <h2 id="contact-title">Talk to us</h2>
+          <p class="open-status" id="open-status">Monday to Friday, 8am to 4pm</p>
+          <dl>
+            <div><dt>WhatsApp only</dt><dd><a href="https://wa.me/2348098866334">0809 886 6334</a></dd></div>
+            <div><dt>Calls only</dt><dd><a href="tel:+2348094546334">0809 454 6334</a></dd></div>
+            <div><dt>General enquiries</dt><dd><a href="tel:+23414546334">01 454 6334</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:contactus@edfinmfb.com">contactus@edfinmfb.com</a></dd></div>
+            <div><dt>Branch</dt><dd>152 Ogunlana Drive, Surulere, Lagos</dd></div>
+            <div><dt>Hours</dt><dd>Monday to Friday: 8am to 4pm<br />Saturday: by appointment<br />Sunday: closed</dd></div>
+          </dl>
+        </div>
 
+        <form class="fields contact-form" id="contact-form" novalidate>
+          <h3>Write an email</h3>
+          <div class="field">
+            <label for="name">Name (optional)</label>
+            <input id="name" name="name" type="text" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" />
+            <p class="error" id="email-error"></p>
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="phone-error" />
+            <p class="error" id="phone-error"></p>
+          </div>
+          <div class="field">
+            <label for="message">Your financial goals or concerns</label>
+            <textarea id="message" name="message" rows="4" required aria-describedby="message-error"></textarea>
+            <p class="error" id="message-error"></p>
+          </div>
+          <button class="button" type="submit">Open email draft</button>
+          <p class="small" id="contact-status" role="status">Your email app opens with this message. You send it from there.</p>
+        </form>
+      </div>
+
+      <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=152+Ogunlana+Drive+Surulere+Lagos" target="_blank" rel="noopener">
+        <img src="./assets/image/clean/map.webp" width="2028" height="617" alt="Map with a pin showing the EdFin branch in Surulere" loading="lazy" />
+        <span class="button">Get directions</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="wordmark">EdFin</p>
+        <p>Regulated by the CBN and insured by the NDIC.</p>
+      </div>
+      <nav class="footer-links" aria-label="More pages">
+        <a href="./about.html">About EdFin</a>
+        <a href="./apply.html">Prepare an application</a>
+        <a href="./fees.html">School fees planner</a>
+        <a href="./tables/index.html">Printable tables</a>
+        <a href="./dashboard.html">Demo account</a>
+      </nav>
+      <div>
+        <h2>Get financial news by email</h2>
+        <a class="button button-outline" href="mailto:contactus@edfinmfb.com?subject=Subscribe%20me%20to%20financial%20news&amp;body=Please%20add%20this%20address%20to%20your%20financial%20news%20list.">Subscribe by email</a>
+      </div>
+      <!-- Icons appear here once their links are filled in at the top of app.js -->
+      <ul class="social" id="social" aria-label="Social media" hidden></ul>
+    </div>
+    <p class="wrap small">Copyright © EdFinmfb.com. All rights reserved.</p>
+  </footer>
+
+  <button class="button to-top" type="button" id="to-top" hidden>Back to top</button>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <dialog id="search" aria-labelledby="search-title">
+    <div class="fields search-body">
+      <div class="dialog-head">
+        <h2 id="search-title">Search the site</h2>
+        <button class="dialog-close" type="button" id="search-close">Close</button>
+      </div>
+      <div class="field">
+        <label for="search-input">Product, page or question</label>
+        <input id="search-input" type="search" autocomplete="off" autofocus />
+      </div>
+      <p class="small" id="search-count" role="status"></p>
+      <ul class="search-results" id="search-results"></ul>
+    </div>
+  </dialog>
+
+  <dialog id="enquiry" aria-labelledby="enquiry-title">
+    <form class="fields" id="enquiry-form" novalidate>
+      <div class="dialog-head">
+        <h2 id="enquiry-title">Ask about a product</h2>
+        <button class="dialog-close" type="button" id="enquiry-close">Close</button>
+      </div>
+      <div class="field">
+        <label for="enquiry-name">Your name</label>
+        <input id="enquiry-name" type="text" autofocus autocomplete="name" required aria-describedby="enquiry-error" />
+        <p class="error" id="enquiry-error" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="enquiry-text">Your message</label>
+        <textarea id="enquiry-text" rows="5"></textarea>
+      </div>
+      <button class="button" type="submit">Continue in WhatsApp</button>
+      <p class="small">WhatsApp opens with this message to 0809 886 6334. Nothing is sent until you press send there.</p>
+    </form>
+  </dialog>
 </body>
 </html>
-
-

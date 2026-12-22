@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-root="./">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Compare savings and loans | EdFin</title>
+  <meta name="description" content="Compare every EdFin savings account and loan by purpose and customer." />
+  <meta name="theme-color" content="#0d3b2a" />
+  <script>
+    /* Runs before the page paints, so a saved dark theme never flashes white. */
+    document.documentElement.classList.add("js");
+    try { document.documentElement.dataset.theme = localStorage.getItem("edfin-theme") || "light"; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="./style/home.css" />
+  <link rel="stylesheet" href="./style/components.css" />
+  <link rel="stylesheet" href="./style/animations.css" />
+  <script src="./script/data.js" defer></script>
+  <script src="./script/app.js" defer></script>
+  <script src="./script/components.js" defer></script>
+
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="./index.html" aria-label="EdFin Microfinance Bank, home">EdFin</a>
+      <nav class="site-menu" id="site-menu" aria-label="Main">
+        <a href="./savings.html">Savings</a>
+        <a href="./loans.html">Loans</a>
+        <a href="./study-abroad.html">Study abroad</a>
+        <a href="./compare.html">Compare</a>
+        <a href="./help.html">Help</a>
+        <a href="./contact.html">Contact</a>
+        <a class="menu-pay" href="./contact.html#pay">Make a payment</a>
+      </nav>
+      <div class="header-tools">
+        <button class="tool-button" type="button" id="search-open">Search</button>
+        <button class="tool-button" type="button" id="theme-toggle">Dark mode</button>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-top page-top-plain">
+      <div class="wrap">
+        <h1>Compare every product</h1>
+        <p>Filter by what you need, then pick up to three to see side by side.</p>
+      </div>
+    </section>
+    <section class="section compare">
+      <div class="wrap">
+        <div class="chip-row" id="compare-filters" role="group" aria-label="Product type">
+          <button type="button" aria-pressed="true" data-kind="all">All products</button>
+          <button type="button" aria-pressed="false" data-kind="savings">Savings</button>
+          <button type="button" aria-pressed="false" data-kind="loan">Loans</button>
+          <button type="button" aria-pressed="false" data-kind="abroad">Study abroad</button>
+        </div>
+        <p class="small" id="compare-count" role="status"></p>
+        <div class="table-scroll table-open" tabindex="0" role="region" aria-label="Product comparison">
+          <table class="text-table">
+            <thead><tr><th scope="col">Product</th><th scope="col">Best for</th><th scope="col">Who it is for</th><th scope="col">Compare</th></tr></thead>
+            <tbody id="compare-rows">
+              <tr data-kind="savings">
+                <th scope="row"><a href="./products/kolo.html">EdFin Kolo</a></th>
+                <td>A future purpose</td>
+                <td>Young savers, Anyone starting with a small target</td>
+                <td><label><input type="checkbox" value="kolo" aria-label="Compare EdFin Kolo" /></label></td>
+              </tr>
+              <tr data-kind="savings">
+                <th scope="row"><a href="./products/wealth.html">EdFin Wealth</a></th>
+                <td>Everyday transactions</td>
+                <td>People who want savings they can use</td>
+                <td><label><input type="checkbox" value="wealth" aria-label="Compare EdFin Wealth" /></label></td>
+              </tr>
+              <tr data-kind="savings">
+                <th scope="row"><a href="./products/wealth-plus.html">EdFin Wealth Plus</a></th>
+                <td>A financial goal</td>
+                <td>Schools, Contractors, Parents and teachers, Other individuals</td>
+                <td><label><input type="checkbox" value="wealth-plus" aria-label="Compare EdFin Wealth Plus" /></label></td>
+              </tr>
+              <tr data-kind="savings">
+                <th scope="row"><a href="./products/invest.html">EdFin Invest</a></th>
+                <td>Investing a fixed amount</td>
+                <td>Schools, Contractors, Parents and teachers, Other individuals</td>
+                <td><label><input type="checkbox" value="invest" aria-label="Compare EdFin Invest" /></label></td>
+              </tr>
+              <tr data-kind="loan">
+                <th scope="row"><a href="./products/wise.html">EdFin Wise</a></th>
+                <td>School fees</td>
+                <td>Parents</td>
+                <td><label><input type="checkbox" value="wise" aria-label="Compare EdFin Wise" /></label></td>
+              </tr>
+              <tr data-kind="loan">
+                <th scope="row"><a href="./products/asset.html">EdFin Asset</a></th>
+                <td>School buildings and equipment</td>
+                <td>Schools</td>
+                <td><label><input type="checkbox" value="asset" aria-label="Compare EdFin Asset" /></label></td>
+              </tr>
+              <tr data-kind="loan">
+                <th scope="row"><a href="./products/flow.html">EdFin Flow</a></th>
+                <td>School running costs</td>
+                <td>Schools</td>
+                <td><label><input type="checkbox" value="flow" aria-label="Compare EdFin Flow" /></label></td>
+              </tr>
+              <tr data-kind="loan">
+                <th scope="row"><a href="./products/empower.html">EdFin Empower</a></th>
+                <td>Building skills</td>
+                <td>Teachers, School owners</td>
+                <td><label><input type="checkbox" value="empower" aria-label="Compare EdFin Empower" /></label></td>
+              </tr>
+              <tr data-kind="abroad">
+                <th scope="row"><a href="./products/prodigy.html">Study abroad loan with Prodigy</a></th>
+                <td>Study abroad</td>
+                <td>Students going to a school on Prodigy&#8217;s list</td>
+                <td><label><input type="checkbox" value="prodigy" aria-label="Compare Study abroad loan with Prodigy" /></label></td>
+              </tr>
+              <tr data-kind="abroad">
+                <th scope="row"><a href="./products/mpower.html">Study abroad loan with MPOWER</a></th>
+                <td>Study abroad</td>
+                <td>Students going to a school on MPOWER&#8217;s list</td>
+                <td><label><input type="checkbox" value="mpower" aria-label="Compare Study abroad loan with MPOWER" /></label></td>
+              </tr>
+              <tr data-kind="abroad">
+                <th scope="row"><a href="./products/proof-of-funds.html">Andrew Loan Proof of Funds</a></th>
+                <td>Proof of funds</td>
+                <td>Students applying to study abroad</td>
+                <td><label><input type="checkbox" value="proof-of-funds" aria-label="Compare Andrew Loan Proof of Funds" /></label></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="compare-side" id="compare-side" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="wordmark">EdFin</p>
+        <p>Regulated by the CBN and insured by the NDIC.</p>
+      </div>
+      <nav class="footer-links" aria-label="More pages">
+        <a href="./about.html">About EdFin</a>
+        <a href="./apply.html">Prepare an application</a>
+        <a href="./fees.html">School fees planner</a>
+        <a href="./tables/index.html">Printable tables</a>
+        <a href="./dashboard.html">Demo account</a>
+      </nav>
+      <div>
+        <h2>Get financial news by email</h2>
+        <a class="button button-outline" href="mailto:contactus@edfinmfb.com?subject=Subscribe%20me%20to%20financial%20news&amp;body=Please%20add%20this%20address%20to%20your%20financial%20news%20list.">Subscribe by email</a>
+      </div>
+      <!-- Icons appear here once their links are filled in at the top of app.js -->
+      <ul class="social" id="social" aria-label="Social media" hidden></ul>
+    </div>
+    <p class="wrap small">Copyright © EdFinmfb.com. All rights reserved.</p>
+  </footer>
+
+  <button class="button to-top" type="button" id="to-top" hidden>Back to top</button>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <dialog id="search" aria-labelledby="search-title">
+    <div class="fields search-body">
+      <div class="dialog-head">
+        <h2 id="search-title">Search the site</h2>
+        <button class="dialog-close" type="button" id="search-close">Close</button>
+      </div>
+      <div class="field">
+        <label for="search-input">Product, page or question</label>
+        <input id="search-input" type="search" autocomplete="off" autofocus />
+      </div>
+      <p class="small" id="search-count" role="status"></p>
+      <ul class="search-results" id="search-results"></ul>
+    </div>
+  </dialog>
+
+  <dialog id="enquiry" aria-labelledby="enquiry-title">
+    <form class="fields" id="enquiry-form" novalidate>
+      <div class="dialog-head">
+        <h2 id="enquiry-title">Ask about a product</h2>
+        <button class="dialog-close" type="button" id="enquiry-close">Close</button>
+      </div>
+      <div class="field">
+        <label for="enquiry-name">Your name</label>
+        <input id="enquiry-name" type="text" autofocus autocomplete="name" required aria-describedby="enquiry-error" />
+        <p class="error" id="enquiry-error" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="enquiry-text">Your message</label>
+        <textarea id="enquiry-text" rows="5"></textarea>
+      </div>
+      <button class="button" type="submit">Continue in WhatsApp</button>
+      <p class="small">WhatsApp opens with this message to 0809 886 6334. Nothing is sent until you press send there.</p>
+    </form>
+  </dialog>
+</body>
+</html>
