@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Printable loan and savings tables | EdFin</title>
+  <meta name="description" content="Look up example loan repayments and savings plans by amount." />
+  <meta name="theme-color" content="#0d3b2a" />
+  <script>
+    /* Runs before the page paints, so a saved dark theme never flashes white. */
+    document.documentElement.classList.add("js");
+    try { document.documentElement.dataset.theme = localStorage.getItem("edfin-theme") || "light"; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../style/home.css" />
+  <link rel="stylesheet" href="../style/components.css" />
+  <link rel="stylesheet" href="../style/animations.css" />
+  <script src="../script/data.js" defer></script>
+  <script src="../script/app.js" defer></script>
+  <script src="../script/components.js" defer></script>
+
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="../index.html" aria-label="EdFin Microfinance Bank, home">EdFin</a>
+      <nav class="site-menu" id="site-menu" aria-label="Main">
+        <a href="../savings.html">Savings</a>
+        <a href="../loans.html">Loans</a>
+        <a href="../study-abroad.html">Study abroad</a>
+        <a href="../compare.html">Compare</a>
+        <a href="../help.html">Help</a>
+        <a href="../contact.html">Contact</a>
+        <a class="menu-pay" href="../contact.html#pay">Make a payment</a>
+      </nav>
+      <div class="header-tools">
+        <button class="tool-button" type="button" id="search-open">Search</button>
+        <button class="tool-button" type="button" id="theme-toggle">Dark mode</button>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-top page-top-plain">
+      <div class="wrap">
+        <h1>Printable money tables</h1>
+        <p>Choose an amount to see every repayment or savings step on one page.</p>
+      </div>
+    </section>
+    <section class="section" id="loan-tables">
+      <div class="wrap">
+        <h2>Loan repayments</h2>
+        <p>The rates are examples, not EdFin offers.</p>
+        <form class="picker" data-picker>
+          <div class="field">
+            <label for="loan-amount">Amount</label>
+            <select id="loan-amount">
+                <option value="loan-50000.html">₦50,000</option>
+                <option value="loan-100000.html">₦100,000</option>
+                <option value="loan-150000.html">₦150,000</option>
+                <option value="loan-200000.html">₦200,000</option>
+                <option value="loan-250000.html">₦250,000</option>
+                <option value="loan-300000.html">₦300,000</option>
+                <option value="loan-350000.html">₦350,000</option>
+                <option value="loan-400000.html">₦400,000</option>
+                <option value="loan-450000.html">₦450,000</option>
+                <option value="loan-500000.html">₦500,000</option>
+                <option value="loan-550000.html">₦550,000</option>
+                <option value="loan-600000.html">₦600,000</option>
+                <option value="loan-650000.html">₦650,000</option>
+                <option value="loan-700000.html">₦700,000</option>
+                <option value="loan-750000.html">₦750,000</option>
+                <option value="loan-800000.html">₦800,000</option>
+                <option value="loan-850000.html">₦850,000</option>
+                <option value="loan-900000.html">₦900,000</option>
+                <option value="loan-950000.html">₦950,000</option>
+                <option value="loan-1000000.html">₦1,000,000</option>
+                <option value="loan-1100000.html">₦1,100,000</option>
+                <option value="loan-1200000.html">₦1,200,000</option>
+                <option value="loan-1300000.html">₦1,300,000</option>
+                <option value="loan-1400000.html">₦1,400,000</option>
+                <option value="loan-1500000.html">₦1,500,000</option>
+                <option value="loan-1600000.html">₦1,600,000</option>
+                <option value="loan-1700000.html">₦1,700,000</option>
+                <option value="loan-1800000.html">₦1,800,000</option>
+                <option value="loan-1900000.html">₦1,900,000</option>
+                <option value="loan-2000000.html">₦2,000,000</option>
+                <option value="loan-2100000.html">₦2,100,000</option>
+                <option value="loan-2200000.html">₦2,200,000</option>
+                <option value="loan-2300000.html">₦2,300,000</option>
+                <option value="loan-2400000.html">₦2,400,000</option>
+                <option value="loan-2500000.html">₦2,500,000</option>
+                <option value="loan-2600000.html">₦2,600,000</option>
+                <option value="loan-2700000.html">₦2,700,000</option>
+                <option value="loan-2800000.html">₦2,800,000</option>
+                <option value="loan-2900000.html">₦2,900,000</option>
+                <option value="loan-3000000.html">₦3,000,000</option>
+                <option value="loan-3250000.html">₦3,250,000</option>
+                <option value="loan-3500000.html">₦3,500,000</option>
+                <option value="loan-3750000.html">₦3,750,000</option>
+                <option value="loan-4000000.html">₦4,000,000</option>
+                <option value="loan-4250000.html">₦4,250,000</option>
+                <option value="loan-4500000.html">₦4,500,000</option>
+                <option value="loan-4750000.html">₦4,750,000</option>
+                <option value="loan-5000000.html">₦5,000,000</option>
+                <option value="loan-5500000.html">₦5,500,000</option>
+                <option value="loan-6000000.html">₦6,000,000</option>
+                <option value="loan-6500000.html">₦6,500,000</option>
+                <option value="loan-7000000.html">₦7,000,000</option>
+                <option value="loan-7500000.html">₦7,500,000</option>
+                <option value="loan-8000000.html">₦8,000,000</option>
+                <option value="loan-8500000.html">₦8,500,000</option>
+                <option value="loan-9000000.html">₦9,000,000</option>
+                <option value="loan-9500000.html">₦9,500,000</option>
+                <option value="loan-10000000.html">₦10,000,000</option>
+            </select>
+          </div>
+          <button class="button" type="submit">See loan table</button>
+        </form>
+        <details>
+          <summary>See every amount</summary>
+          <ul class="amount-links">
+            <li><a href="../tables/loan-50000.html">₦50,000</a></li>
+            <li><a href="../tables/loan-100000.html">₦100,000</a></li>
+            <li><a href="../tables/loan-150000.html">₦150,000</a></li>
+            <li><a href="../tables/loan-200000.html">₦200,000</a></li>
+            <li><a href="../tables/loan-250000.html">₦250,000</a></li>
+            <li><a href="../tables/loan-300000.html">₦300,000</a></li>
+            <li><a href="../tables/loan-350000.html">₦350,000</a></li>
+            <li><a href="../tables/loan-400000.html">₦400,000</a></li>
+            <li><a href="../tables/loan-450000.html">₦450,000</a></li>
+            <li><a href="../tables/loan-500000.html">₦500,000</a></li>
+            <li><a href="../tables/loan-550000.html">₦550,000</a></li>
+            <li><a href="../tables/loan-600000.html">₦600,000</a></li>
+            <li><a href="../tables/loan-650000.html">₦650,000</a></li>
+            <li><a href="../tables/loan-700000.html">₦700,000</a></li>
+            <li><a href="../tables/loan-750000.html">₦750,000</a></li>
+            <li><a href="../tables/loan-800000.html">₦800,000</a></li>
+            <li><a href="../tables/loan-850000.html">₦850,000</a></li>
+            <li><a href="../tables/loan-900000.html">₦900,000</a></li>
+            <li><a href="../tables/loan-950000.html">₦950,000</a></li>
+            <li><a href="../tables/loan-1000000.html">₦1,000,000</a></li>
+            <li><a href="../tables/loan-1100000.html">₦1,100,000</a></li>
+            <li><a href="../tables/loan-1200000.html">₦1,200,000</a></li>
+            <li><a href="../tables/loan-1300000.html">₦1,300,000</a></li>
+            <li><a href="../tables/loan-1400000.html">₦1,400,000</a></li>
+            <li><a href="../tables/loan-1500000.html">₦1,500,000</a></li>
+            <li><a href="../tables/loan-1600000.html">₦1,600,000</a></li>
+            <li><a href="../tables/loan-1700000.html">₦1,700,000</a></li>
+            <li><a href="../tables/loan-1800000.html">₦1,800,000</a></li>
+            <li><a href="../tables/loan-1900000.html">₦1,900,000</a></li>
+            <li><a href="../tables/loan-2000000.html">₦2,000,000</a></li>
+            <li><a href="../tables/loan-2100000.html">₦2,100,000</a></li>
+            <li><a href="../tables/loan-2200000.html">₦2,200,000</a></li>
+            <li><a href="../tables/loan-2300000.html">₦2,300,000</a></li>
+            <li><a href="../tables/loan-2400000.html">₦2,400,000</a></li>
+            <li><a href="../tables/loan-2500000.html">₦2,500,000</a></li>
+            <li><a href="../tables/loan-2600000.html">₦2,600,000</a></li>
+            <li><a href="../tables/loan-2700000.html">₦2,700,000</a></li>
+            <li><a href="../tables/loan-2800000.html">₦2,800,000</a></li>
+            <li><a href="../tables/loan-2900000.html">₦2,900,000</a></li>
+            <li><a href="../tables/loan-3000000.html">₦3,000,000</a></li>
+            <li><a href="../tables/loan-3250000.html">₦3,250,000</a></li>
+            <li><a href="../tables/loan-3500000.html">₦3,500,000</a></li>
+            <li><a href="../tables/loan-3750000.html">₦3,750,000</a></li>
+            <li><a href="../tables/loan-4000000.html">₦4,000,000</a></li>
+            <li><a href="../tables/loan-4250000.html">₦4,250,000</a></li>
+            <li><a href="../tables/loan-4500000.html">₦4,500,000</a></li>
+            <li><a href="../tables/loan-4750000.html">₦4,750,000</a></li>
+            <li><a href="../tables/loan-5000000.html">₦5,000,000</a></li>
+            <li><a href="../tables/loan-5500000.html">₦5,500,000</a></li>
+            <li><a href="../tables/loan-6000000.html">₦6,000,000</a></li>
+            <li><a href="../tables/loan-6500000.html">₦6,500,000</a></li>
+            <li><a href="../tables/loan-7000000.html">₦7,000,000</a></li>
+            <li><a href="../tables/loan-7500000.html">₦7,500,000</a></li>
+            <li><a href="../tables/loan-8000000.html">₦8,000,000</a></li>
+            <li><a href="../tables/loan-8500000.html">₦8,500,000</a></li>
+            <li><a href="../tables/loan-9000000.html">₦9,000,000</a></li>
+            <li><a href="../tables/loan-9500000.html">₦9,500,000</a></li>
+            <li><a href="../tables/loan-10000000.html">₦10,000,000</a></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+    <section class="section band" id="savings-tables">
+      <div class="wrap">
+        <h2>Savings goals</h2>
+        <p>See what to save each month or week.</p>
+        <form class="picker" data-picker>
+          <div class="field">
+            <label for="savings-amount">Amount</label>
+            <select id="savings-amount">
+                <option value="savings-50000.html">₦50,000</option>
+                <option value="savings-100000.html">₦100,000</option>
+                <option value="savings-150000.html">₦150,000</option>
+                <option value="savings-200000.html">₦200,000</option>
+                <option value="savings-250000.html">₦250,000</option>
+                <option value="savings-300000.html">₦300,000</option>
+                <option value="savings-350000.html">₦350,000</option>
+                <option value="savings-400000.html">₦400,000</option>
+                <option value="savings-450000.html">₦450,000</option>
+                <option value="savings-500000.html">₦500,000</option>
+                <option value="savings-550000.html">₦550,000</option>
+                <option value="savings-600000.html">₦600,000</option>
+                <option value="savings-650000.html">₦650,000</option>
+                <option value="savings-700000.html">₦700,000</option>
+                <option value="savings-750000.html">₦750,000</option>
+                <option value="savings-800000.html">₦800,000</option>
+                <option value="savings-850000.html">₦850,000</option>
+                <option value="savings-900000.html">₦900,000</option>
+                <option value="savings-950000.html">₦950,000</option>
+                <option value="savings-1000000.html">₦1,000,000</option>
+                <option value="savings-1200000.html">₦1,200,000</option>
+                <option value="savings-1400000.html">₦1,400,000</option>
+                <option value="savings-1600000.html">₦1,600,000</option>
+                <option value="savings-1800000.html">₦1,800,000</option>
+                <option value="savings-2000000.html">₦2,000,000</option>
+                <option value="savings-2200000.html">₦2,200,000</option>
+                <option value="savings-2400000.html">₦2,400,000</option>
+                <option value="savings-2600000.html">₦2,600,000</option>
+                <option value="savings-2800000.html">₦2,800,000</option>
+                <option value="savings-3000000.html">₦3,000,000</option>
+                <option value="savings-3200000.html">₦3,200,000</option>
+                <option value="savings-3400000.html">₦3,400,000</option>
+                <option value="savings-3600000.html">₦3,600,000</option>
+                <option value="savings-3800000.html">₦3,800,000</option>
+                <option value="savings-4000000.html">₦4,000,000</option>
+                <option value="savings-4500000.html">₦4,500,000</option>
+                <option value="savings-5000000.html">₦5,000,000</option>
+                <option value="savings-5500000.html">₦5,500,000</option>
+                <option value="savings-6000000.html">₦6,000,000</option>
+                <option value="savings-6500000.html">₦6,500,000</option>
+                <option value="savings-7000000.html">₦7,000,000</option>
+                <option value="savings-7500000.html">₦7,500,000</option>
+                <option value="savings-8000000.html">₦8,000,000</option>
+                <option value="savings-8500000.html">₦8,500,000</option>
+                <option value="savings-9000000.html">₦9,000,000</option>
+                <option value="savings-9500000.html">₦9,500,000</option>
+                <option value="savings-10000000.html">₦10,000,000</option>
+            </select>
+          </div>
+          <button class="button" type="submit">See savings table</button>
+        </form>
+        <details>
+          <summary>See every amount</summary>
+          <ul class="amount-links">
+            <li><a href="../tables/savings-50000.html">₦50,000</a></li>
+            <li><a href="../tables/savings-100000.html">₦100,000</a></li>
+            <li><a href="../tables/savings-150000.html">₦150,000</a></li>
+            <li><a href="../tables/savings-200000.html">₦200,000</a></li>
+            <li><a href="../tables/savings-250000.html">₦250,000</a></li>
+            <li><a href="../tables/savings-300000.html">₦300,000</a></li>
+            <li><a href="../tables/savings-350000.html">₦350,000</a></li>
+            <li><a href="../tables/savings-400000.html">₦400,000</a></li>
+            <li><a href="../tables/savings-450000.html">₦450,000</a></li>
+            <li><a href="../tables/savings-500000.html">₦500,000</a></li>
+            <li><a href="../tables/savings-550000.html">₦550,000</a></li>
+            <li><a href="../tables/savings-600000.html">₦600,000</a></li>
+            <li><a href="../tables/savings-650000.html">₦650,000</a></li>
+            <li><a href="../tables/savings-700000.html">₦700,000</a></li>
+            <li><a href="../tables/savings-750000.html">₦750,000</a></li>
+            <li><a href="../tables/savings-800000.html">₦800,000</a></li>
+            <li><a href="../tables/savings-850000.html">₦850,000</a></li>
+            <li><a href="../tables/savings-900000.html">₦900,000</a></li>
+            <li><a href="../tables/savings-950000.html">₦950,000</a></li>
+            <li><a href="../tables/savings-1000000.html">₦1,000,000</a></li>
+            <li><a href="../tables/savings-1200000.html">₦1,200,000</a></li>
+            <li><a href="../tables/savings-1400000.html">₦1,400,000</a></li>
+            <li><a href="../tables/savings-1600000.html">₦1,600,000</a></li>
+            <li><a href="../tables/savings-1800000.html">₦1,800,000</a></li>
+            <li><a href="../tables/savings-2000000.html">₦2,000,000</a></li>
+            <li><a href="../tables/savings-2200000.html">₦2,200,000</a></li>
+            <li><a href="../tables/savings-2400000.html">₦2,400,000</a></li>
+            <li><a href="../tables/savings-2600000.html">₦2,600,000</a></li>
+            <li><a href="../tables/savings-2800000.html">₦2,800,000</a></li>
+            <li><a href="../tables/savings-3000000.html">₦3,000,000</a></li>
+            <li><a href="../tables/savings-3200000.html">₦3,200,000</a></li>
+            <li><a href="../tables/savings-3400000.html">₦3,400,000</a></li>
+            <li><a href="../tables/savings-3600000.html">₦3,600,000</a></li>
+            <li><a href="../tables/savings-3800000.html">₦3,800,000</a></li>
+            <li><a href="../tables/savings-4000000.html">₦4,000,000</a></li>
+            <li><a href="../tables/savings-4500000.html">₦4,500,000</a></li>
+            <li><a href="../tables/savings-5000000.html">₦5,000,000</a></li>
+            <li><a href="../tables/savings-5500000.html">₦5,500,000</a></li>
+            <li><a href="../tables/savings-6000000.html">₦6,000,000</a></li>
+            <li><a href="../tables/savings-6500000.html">₦6,500,000</a></li>
+            <li><a href="../tables/savings-7000000.html">₦7,000,000</a></li>
+            <li><a href="../tables/savings-7500000.html">₦7,500,000</a></li>
+            <li><a href="../tables/savings-8000000.html">₦8,000,000</a></li>
+            <li><a href="../tables/savings-8500000.html">₦8,500,000</a></li>
+            <li><a href="../tables/savings-9000000.html">₦9,000,000</a></li>
+            <li><a href="../tables/savings-9500000.html">₦9,500,000</a></li>
+            <li><a href="../tables/savings-10000000.html">₦10,000,000</a></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+    <section class="section" id="fees-tables">
+      <div class="wrap">
+        <h2>School fees plans</h2>
+        <p>The amount is the fee for one child, for one term.</p>
+        <form class="picker" data-picker>
+          <div class="field">
+            <label for="fees-amount">Amount</label>
+            <select id="fees-amount">
+                <option value="fees-20000.html">₦20,000</option>
+                <option value="fees-40000.html">₦40,000</option>
+                <option value="fees-60000.html">₦60,000</option>
+                <option value="fees-80000.html">₦80,000</option>
+                <option value="fees-100000.html">₦100,000</option>
+                <option value="fees-120000.html">₦120,000</option>
+                <option value="fees-140000.html">₦140,000</option>
+                <option value="fees-160000.html">₦160,000</option>
+                <option value="fees-180000.html">₦180,000</option>
+                <option value="fees-200000.html">₦200,000</option>
+                <option value="fees-250000.html">₦250,000</option>
+                <option value="fees-300000.html">₦300,000</option>
+                <option value="fees-350000.html">₦350,000</option>
+                <option value="fees-400000.html">₦400,000</option>
+                <option value="fees-450000.html">₦450,000</option>
+                <option value="fees-500000.html">₦500,000</option>
+                <option value="fees-550000.html">₦550,000</option>
+                <option value="fees-600000.html">₦600,000</option>
+                <option value="fees-650000.html">₦650,000</option>
+                <option value="fees-700000.html">₦700,000</option>
+                <option value="fees-750000.html">₦750,000</option>
+                <option value="fees-800000.html">₦800,000</option>
+                <option value="fees-850000.html">₦850,000</option>
+                <option value="fees-900000.html">₦900,000</option>
+                <option value="fees-950000.html">₦950,000</option>
+                <option value="fees-1000000.html">₦1,000,000</option>
+                <option value="fees-1100000.html">₦1,100,000</option>
+                <option value="fees-1200000.html">₦1,200,000</option>
+                <option value="fees-1300000.html">₦1,300,000</option>
+                <option value="fees-1400000.html">₦1,400,000</option>
+                <option value="fees-1500000.html">₦1,500,000</option>
+                <option value="fees-1600000.html">₦1,600,000</option>
+                <option value="fees-1700000.html">₦1,700,000</option>
+            </select>
+          </div>
+          <button class="button" type="submit">See fees plan</button>
+        </form>
+        <details>
+          <summary>See every amount</summary>
+          <ul class="amount-links">
+            <li><a href="../tables/fees-20000.html">₦20,000</a></li>
+            <li><a href="../tables/fees-40000.html">₦40,000</a></li>
+            <li><a href="../tables/fees-60000.html">₦60,000</a></li>
+            <li><a href="../tables/fees-80000.html">₦80,000</a></li>
+            <li><a href="../tables/fees-100000.html">₦100,000</a></li>
+            <li><a href="../tables/fees-120000.html">₦120,000</a></li>
+            <li><a href="../tables/fees-140000.html">₦140,000</a></li>
+            <li><a href="../tables/fees-160000.html">₦160,000</a></li>
+            <li><a href="../tables/fees-180000.html">₦180,000</a></li>
+            <li><a href="../tables/fees-200000.html">₦200,000</a></li>
+            <li><a href="../tables/fees-250000.html">₦250,000</a></li>
+            <li><a href="../tables/fees-300000.html">₦300,000</a></li>
+            <li><a href="../tables/fees-350000.html">₦350,000</a></li>
+            <li><a href="../tables/fees-400000.html">₦400,000</a></li>
+            <li><a href="../tables/fees-450000.html">₦450,000</a></li>
+            <li><a href="../tables/fees-500000.html">₦500,000</a></li>
+            <li><a href="../tables/fees-550000.html">₦550,000</a></li>
+            <li><a href="../tables/fees-600000.html">₦600,000</a></li>
+            <li><a href="../tables/fees-650000.html">₦650,000</a></li>
+            <li><a href="../tables/fees-700000.html">₦700,000</a></li>
+            <li><a href="../tables/fees-750000.html">₦750,000</a></li>
+            <li><a href="../tables/fees-800000.html">₦800,000</a></li>
+            <li><a href="../tables/fees-850000.html">₦850,000</a></li>
+            <li><a href="../tables/fees-900000.html">₦900,000</a></li>
+            <li><a href="../tables/fees-950000.html">₦950,000</a></li>
+            <li><a href="../tables/fees-1000000.html">₦1,000,000</a></li>
+            <li><a href="../tables/fees-1100000.html">₦1,100,000</a></li>
+            <li><a href="../tables/fees-1200000.html">₦1,200,000</a></li>
+            <li><a href="../tables/fees-1300000.html">₦1,300,000</a></li>
+            <li><a href="../tables/fees-1400000.html">₦1,400,000</a></li>
+            <li><a href="../tables/fees-1500000.html">₦1,500,000</a></li>
+            <li><a href="../tables/fees-1600000.html">₦1,600,000</a></li>
+            <li><a href="../tables/fees-1700000.html">₦1,700,000</a></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="wordmark">EdFin</p>
+        <p>Regulated by the CBN and insured by the NDIC.</p>
+      </div>
+      <nav class="footer-links" aria-label="More pages">
+        <a href="../about.html">About EdFin</a>
+        <a href="../apply.html">Prepare an application</a>
+        <a href="../fees.html">School fees planner</a>
+        <a href="../tables/index.html">Printable tables</a>
+        <a href="../dashboard.html">Demo account</a>
+      </nav>
+      <div>
+        <h2>Get financial news by email</h2>
+        <a class="button button-outline" href="mailto:contactus@edfinmfb.com?subject=Subscribe%20me%20to%20financial%20news&amp;body=Please%20add%20this%20address%20to%20your%20financial%20news%20list.">Subscribe by email</a>
+      </div>
+      <!-- Icons appear here once their links are filled in at the top of app.js -->
+      <ul class="social" id="social" aria-label="Social media" hidden></ul>
+    </div>
+    <p class="wrap small">Copyright © EdFinmfb.com. All rights reserved.</p>
+  </footer>
+
+  <button class="button to-top" type="button" id="to-top" hidden>Back to top</button>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <dialog id="search" aria-labelledby="search-title">
+    <div class="fields search-body">
+      <div class="dialog-head">
+        <h2 id="search-title">Search the site</h2>
+        <button class="dialog-close" type="button" id="search-close">Close</button>
+      </div>
+      <div class="field">
+        <label for="search-input">Product, page or question</label>
+        <input id="search-input" type="search" autocomplete="off" autofocus />
+      </div>
+      <p class="small" id="search-count" role="status"></p>
+      <ul class="search-results" id="search-results"></ul>
+    </div>
+  </dialog>
+
+  <dialog id="enquiry" aria-labelledby="enquiry-title">
+    <form class="fields" id="enquiry-form" novalidate>
+      <div class="dialog-head">
+        <h2 id="enquiry-title">Ask about a product</h2>
+        <button class="dialog-close" type="button" id="enquiry-close">Close</button>
+      </div>
+      <div class="field">
+        <label for="enquiry-name">Your name</label>
+        <input id="enquiry-name" type="text" autofocus autocomplete="name" required aria-describedby="enquiry-error" />
+        <p class="error" id="enquiry-error" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="enquiry-text">Your message</label>
+        <textarea id="enquiry-text" rows="5"></textarea>
+      </div>
+      <button class="button" type="submit">Continue in WhatsApp</button>
+      <p class="small">WhatsApp opens with this message to 0809 886 6334. Nothing is sent until you press send there.</p>
+    </form>
+  </dialog>
+</body>
+</html>

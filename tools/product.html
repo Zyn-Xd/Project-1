@@ -1,0 +1,47 @@
+    <section class="page-top">
+      <div class="wrap page-top-grid">
+        <div>
+          <p class="crumbs"><a href="./{{parent}}">{{parentname}}</a></p>
+          <h1>{{name}}</h1>
+          <p>{{lead}}</p>
+          <a class="button button-lime" href="https://wa.me/2348098866334" data-enquire="{{name}}">Ask on WhatsApp</a>
+        </div>
+        <img src="./assets/image/{{image}}" alt="{{alt}}" />
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap product-detail">
+        <h2>Is it right for you?</h2>
+        <div data-tabs aria-label="About {{name}}">
+          <div class="tab-panel" data-tab="What it is for">
+            <h3>What it is for</h3>
+            <ul class="big-list">
+{{uses}}
+            </ul>
+          </div>
+          <div class="tab-panel" data-tab="Who it is for">
+            <h3>Who it is for</h3>
+            <ul class="big-list">
+{{who}}
+            </ul>
+          </div>
+          <div class="tab-panel" data-tab="What to ask">
+            <h3>What to ask before you sign</h3>
+            <ul class="big-list">
+{{ask}}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+{{tool}}
+    <section class="section band" aria-labelledby="more-title">
+      <div class="wrap">
+        <h2 id="more-title">Other products</h2>
+        <div class="carousel" data-carousel>
+          <ul class="carousel-track" tabindex="0" aria-label="Other products">
+{{related}}
+          </ul>
+        </div>
+      </div>
+    </section>

@@ -1,0 +1,67 @@
+/* Motion. Everything here is switched off for visitors who ask for less motion
+   (see the rule at the end of home.css and the view transition rule below). */
+
+/* ============ Moving between pages ============ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.site-header { view-transition-name: site-header; }
+::view-transition-old(root) { animation: page-out 0.16s ease-in both; }
+::view-transition-new(root) { animation: page-in 0.28s ease-out both; }
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* ============ Opening ============ */
+.hero h1, .page-top h1 { animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.hero-copy p, .page-top p { animation: rise 0.7s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.hero .actions, .page-top .button { animation: rise 0.7s 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.hero-photo { overflow: hidden; }
+.hero-photo img { animation: photo-settle 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.page-top-grid img { animation: photo-open 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+@keyframes photo-settle { from { transform: scale(1.09); } }
+@keyframes photo-open { from { clip-path: inset(0 0 0 35% round 14px); opacity: 0; } to { clip-path: inset(0 round 14px); } }
+
+/* ============ Scrolling into view ============ */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.65s ease-out, transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.reveal.is-in { opacity: 1; transform: none; }
+.site-header { transition: box-shadow 0.25s; }
+.site-header.is-stuck { box-shadow: 0 6px 24px rgb(4 20 14 / 0.28); }
+
+/* ============ Hover ============ */
+@media (hover: hover) {
+  .loan, .carousel-track li { overflow: hidden; }
+  .loan img, .account img { transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .loan:hover img { transform: scale(1.045); }
+  .account:hover img { transform: translateX(8px); }
+  .tool-link strong { transition: transform 0.3s; }
+  .tool-link:hover strong { transform: translateX(6px); }
+}
+
+/* ============ Components ============ */
+.tab-panel:not([hidden]) { animation: settle 0.3s ease-out; }
+.apply-form fieldset:not([hidden]) { animation: settle 0.3s ease-out; }
+.compare-side article { animation: rise 0.35s ease-out; }
+.toast { animation: rise 0.3s ease-out; }
+.toast.is-leaving { opacity: 0; transition: opacity 0.35s; }
+.site-menu.is-open { animation: menu-drop 0.22s ease-out; }
+@keyframes menu-drop { from { opacity: 0; transform: translateY(-10px); } }
+dialog[open] { animation: rise 0.28s ease-out; }
+dialog[open]::backdrop { animation: page-in 0.2s ease-out; }
+
+/* Questions open smoothly in browsers that can animate to an automatic height. */
+@supports selector(::details-content) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content { height: 0; overflow: clip; transition: height 0.3s ease-out, content-visibility 0.3s allow-discrete; }
+  details[open]::details-content { height: auto; }
+}
+
+/* ============ Charts ============ */
+.chart-line { stroke-dasharray: 1; animation: draw 1.1s ease-out both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.bar { transform-origin: left; animation: grow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+@keyframes grow { from { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  details::details-content { transition: none; }
+}

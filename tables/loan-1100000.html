@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Repaying a ₦1,100,000 loan | EdFin</title>
+  <meta name="description" content="Example monthly repayments on a ₦1,100,000 loan over 3 to 36 months." />
+  <meta name="theme-color" content="#0d3b2a" />
+  <script>
+    /* Runs before the page paints, so a saved dark theme never flashes white. */
+    document.documentElement.classList.add("js");
+    try { document.documentElement.dataset.theme = localStorage.getItem("edfin-theme") || "light"; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../style/home.css" />
+  <link rel="stylesheet" href="../style/components.css" />
+  <link rel="stylesheet" href="../style/animations.css" />
+  <script src="../script/data.js" defer></script>
+  <script src="../script/app.js" defer></script>
+  <script src="../script/components.js" defer></script>
+
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="../index.html" aria-label="EdFin Microfinance Bank, home">EdFin</a>
+      <nav class="site-menu" id="site-menu" aria-label="Main">
+        <a href="../savings.html">Savings</a>
+        <a href="../loans.html">Loans</a>
+        <a href="../study-abroad.html">Study abroad</a>
+        <a href="../compare.html">Compare</a>
+        <a href="../help.html">Help</a>
+        <a href="../contact.html">Contact</a>
+        <a class="menu-pay" href="../contact.html#pay">Make a payment</a>
+      </nav>
+      <div class="header-tools">
+        <button class="tool-button" type="button" id="search-open">Search</button>
+        <button class="tool-button" type="button" id="theme-toggle">Dark mode</button>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-top page-top-plain">
+      <div class="wrap">
+        <p class="crumbs"><a href="../tables/index.html">Printable tables</a></p>
+        <h1>Repaying a ₦1,100,000 loan</h1>
+        <p>These are example calculations, not loan offers. Ask EdFin which amounts, rates and fees apply to you.</p>
+        <div class="actions">
+          <a class="button button-lime" href="../loans.html?amount=1100000#calculator">Use my own rate</a>
+          <button class="button button-outline" type="button" data-print>Print this page</button>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div>
+          <h2>Month by month</h2>
+          <p>Example rate: 24% a year on a reducing balance. Fees are not included.</p>
+        </div>
+        <div class="table-block" data-tabs aria-label="Repayment time">
+          <div class="tab-panel" data-tab="3 months">
+          <div class="table-scroll table-open" tabindex="0" role="region" aria-label="3 month schedule">
+            <table>
+              <caption><span>3 months: repay ₦381,430 a month, ₦1,144,290 in total</span></caption>
+              <thead>
+              <tr>
+                <th scope="col">Month</th>
+                <th scope="col">Repayment</th>
+                <th scope="col">Interest</th>
+                <th scope="col">Loan repaid</th>
+                <th scope="col">Left to repay</th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr>
+                <th scope="row">1</th>
+                <td>₦381,430</td>
+                <td>₦22,000</td>
+                <td>₦359,430</td>
+                <td>₦740,570</td>
+              </tr>
+              <tr>
+                <th scope="row">2</th>
+                <td>₦381,430</td>
+                <td>₦14,811</td>
+                <td>₦366,619</td>
+                <td>₦373,951</td>
+              </tr>
+              <tr>
+                <th scope="row">3</th>
+                <td>₦381,430</td>
+                <td>₦7,479</td>
+                <td>₦373,951</td>
+                <td>₦0</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+          <div class="tab-panel" data-tab="6 months">
+          <div class="table-scroll table-open" tabindex="0" role="region" aria-label="6 month schedule">
+            <table>
+              <caption><span>6 months: repay ₦196,378 a month, ₦1,178,270 in total</span></caption>
+              <thead>
+              <tr>
+                <th scope="col">Month</th>
+                <th scope="col">Repayment</th>
+                <th scope="col">Interest</th>
+                <th scope="col">Loan repaid</th>
+                <th scope="col">Left to repay</th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr>
+                <th scope="row">1</th>
+                <td>₦196,378</td>
+                <td>₦22,000</td>
+                <td>₦174,378</td>
+                <td>₦925,622</td>
+              </tr>
+              <tr>
+                <th scope="row">2</th>
+                <td>₦196,378</td>
+                <td>₦18,512</td>
+                <td>₦177,866</td>
+                <td>₦747,756</td>
+              </tr>
+              <tr>
+                <th scope="row">3</th>
+                <td>₦196,378</td>
+                <td>₦14,955</td>
+                <td>₦181,423</td>
+                <td>₦566,332</td>
+              </tr>
+              <tr>
+                <th scope="row">4</th>
+                <td>₦196,378</td>
+                <td>₦11,327</td>
+                <td>₦185,052</td>
+                <td>₦381,281</td>
+              </tr>
+              <tr>
+                <th scope="row">5</th>
+                <td>₦196,378</td>
+                <td>₦7,626</td>
+                <td>₦188,753</td>
+                <td>₦192,528</td>
+              </tr>
+              <tr>
+                <th scope="row">6</th>
+                <td>₦196,378</td>
+                <td>₦3,851</td>
+                <td>₦192,528</td>
+                <td>₦0</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+          <div class="tab-panel" data-tab="9 months">
+          <div class="table-scroll table-open" tabindex="0" role="region" aria-label="9 month schedule">
+            <table>
+              <caption><span>9 months: repay ₦134,767 a month, ₦1,212,903 in total</span></caption>
+              <thead>
+              <tr>
+                <th scope="col">Month</th>
+                <th scope="col">Repayment</th>
+                <th scope="col">Interest</th>
+                <th scope="col">Loan repaid</th>
+                <th scope="col">Left to repay</th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr>
+                <th scope="row">1</th>
+                <td>₦134,767</td>
+                <td>₦22,000</td>
+                <td>₦112,767</td>
+                <td>₦987,233</td>
+              </tr>
+              <tr>
+                <th scope="row">2</th>
+                <td>₦134,767</td>
+                <td>₦19,745</td>
+                <td>₦115,022</td>
+                <td>₦872,211</td>
+              </tr>
+              <tr>
+                <th scope="row">3</th>
+                <td>₦134,767</td>
+                <td>₦17,444</td>
+                <td>₦117,323</td>
+                <td>₦754,888</td>
+              </tr>
+              <tr>
+                <th scope="row">4</th>
+                <td>₦134,767</td>
+                <td>₦15,098</td>
+                <td>₦119,669</td>
+                <td>₦635,219</td>
+              </tr>
+              <tr>
+                <th scope="row">5</th>
+                <td>₦134,767</td>
+                <td>₦12,704</td>
+                <td>₦122,063</td>
+                <td>₦513,156</td>
+              </tr>
+              <tr>
+                <th scope="row">6</th>
+                <td>₦134,767</td>
+                <td>₦10,263</td>
+                <td>₦124,504</td>
+                <td>₦388,652</td>
+              </tr>
+              <tr>
+                <th scope="row">7</th>
+                <td>₦134,767</td>
+                <td>₦7,773</td>
+                <td>₦126,994</td>
+                <td>₦261,658</td>
+              </tr>
+              <tr>
+                <th scope="row">8</th>
+                <td>₦134,767</td>
+                <td>₦5,233</td>
+                <td>₦129,534</td>
+                <td>₦132,124</td>
+              </tr>
+              <tr>
+                <th scope="row">9</th>
+                <td>₦134,767</td>
+                <td>₦2,642</td>
+                <td>₦132,124</td>
+                <td>₦0</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+          <div class="tab-panel" data-tab="12 months">
+          <div class="table-scroll table-open" tabindex="0" role="region" aria-label="12 month schedule">
+            <table>
+              <caption><span>12 months: repay ₦104,016 a month, ₦1,248,187 in total</span></caption>
+              <thead>
+              <tr>
+                <th scope="col">Month</th>
+                <th scope="col">Repayment</th>
+                <th scope="col">Interest</th>
+                <th scope="col">Loan repaid</th>
+                <th scope="col">Left to repay</th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr>
+                <th scope="row">1</th>
+                <td>₦104,016</td>
+                <td>₦22,000</td>
+                <td>₦82,016</td>
+                <td>₦1,017,984</td>
+              </tr>
+              <tr>
+                <th scope="row">2</th>
+                <td>₦104,016</td>
+                <td>₦20,360</td>
+                <td>₦83,656</td>
+                <td>₦934,329</td>
+              </tr>
+              <tr>
+                <th scope="row">3</th>
+                <td>₦104,016</td>
+                <td>₦18,687</td>
+                <td>₦85,329</td>
+                <td>₦849,000</td>
+              </tr>
+              <tr>
+                <th scope="row">4</th>
+                <td>₦104,016</td>
+                <td>₦16,980</td>
+                <td>₦87,036</td>
+                <td>₦761,964</td>
+              </tr>
+              <tr>
+                <th scope="row">5</th>
+                <td>₦104,016</td>
+                <td>₦15,239</td>
+                <td>₦88,776</td>
+                <td>₦673,188</td>
+              </tr>
+              <tr>
+                <th scope="row">6</th>
+                <td>₦104,016</td>
+                <td>₦13,464</td>
+                <td>₦90,552</td>
+                <td>₦582,636</td>
+              </tr>
+              <tr>
+                <th scope="row">7</th>
+                <td>₦104,016</td>
+                <td>₦11,653</td>
+                <td>₦92,363</td>
+                <td>₦490,273</td>
+              </tr>
+              <tr>
+                <th scope="row">8</th>
+                <td>₦104,016</td>
+                <td>₦9,805</td>
+                <td>₦94,210</td>
+                <td>₦396,063</td>
+              </tr>
+              <tr>
+                <th scope="row">9</th>
+                <td>₦104,016</td>
+                <td>₦7,921</td>
+                <td>₦96,094</td>
+                <td>₦299,969</td>
+              </tr>
+              <tr>
+                <th scope="row">10</th>
+                <td>₦104,016</td>
+                <td>₦5,999</td>
+                <td>₦98,016</td>
+                <td>₦201,953</td>
+              </tr>
+              <tr>
+                <th scope="row">11</th>
+                <td>₦104,016</td>
+                <td>₦4,039</td>
+                <td>₦99,977</td>
+                <td>₦101,976</td>
+              </tr>
+              <tr>
+                <th scope="row">12</th>
+                <td>₦104,016</td>
+                <td>₦2,040</td>
+                <td>₦101,976</td>
+                <td>₦0</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+          <div class="tab-panel" data-tab="18 months">
+          <div class="table-scroll table-open" tabindex="0" role="region" aria-label="18 month schedule">
+            <table>
+              <caption><span>18 months: repay ₦73,372 a month, ₦1,320,702 in total</span></caption>
+              <thead>
+              <tr>
+                <th scope="col">Month</th>
+                <th scope="col">Repayment</th>
+                <th scope="col">Interest</th>
+                <th scope="col">Loan repaid</th>
+                <th scope="col">Left to repay</th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr>
+                <th scope="row">1</th>
+                <td>₦73,372</td>
+                <td>₦22,000</td>
+                <td>₦51,372</td>
+                <td>₦1,048,628</td>
+              </tr>
+              <tr>
+                <th scope="row">2</th>
+                <td>₦73,372</td>
+                <td>₦20,973</td>
+                <td>₦52,400</td>
+                <td>₦996,228</td>
+              </tr>
+              <tr>
+                <th scope="row">3</th>
+                <td>₦73,372</td>
+                <td>₦19,925</td>
+                <td>₦53,448</td>
+                <td>₦942,780</td>
+              </tr>
+              <tr>
+                <th scope="row">4</th>
+                <td>₦73,372</td>
+                <td>₦18,856</td>
+                <td>₦54,517</td>
+                <td>₦888,263</td>
+              </tr>
+              <tr>
+                <th scope="row">5</th>
+                <td>₦73,372</td>
+                <td>₦17,765</td>
+                <td>₦55,607</td>
+                <td>₦832,656</td>
+              </tr>
+              <tr>
+                <th scope="row">6</th>
+                <td>₦73,372</td>
+                <td>₦16,653</td>
+                <td>₦56,719</td>
+                <td>₦775,937</td>
+              </tr>
+              <tr>
+                <th scope="row">7</th>
+                <td>₦73,372</td>
+                <td>₦15,519</td>
+                <td>₦57,854</td>
+                <td>₦718,084</td>
+              </tr>
+              <tr>
+                <th scope="row">8</th>
+                <td>₦73,372</td>
+                <td>₦14,362</td>
+                <td>₦59,011</td>
+                <td>₦659,073</td>
+              </tr>
+              <tr>
+                <th scope="row">9</th>
+                <td>₦73,372</td>
+                <td>₦13,181</td>
+                <td>₦60,191</td>
+                <td>₦598,882</td>
+              </tr>
+              <tr>
+                <th scope="row">10</th>
+                <td>₦73,372</td>
+                <td>₦11,978</td>
+                <td>₦61,395</td>
+                <td>₦537,488</td>
+              </tr>
+              <tr>
+                <th scope="row">11</th>
+                <td>₦73,372</td>
+                <td>₦10,750</td>
+                <td>₦62,623</td>
+                <td>₦474,865</td>
+              </tr>
+              <tr>
+                <th scope="row">12</th>
+                <td>₦73,372</td>
+                <td>₦9,497</td>
+                <td>₦63,875</td>
+                <td>₦410,990</td>
+              </tr>
+              <tr>
+                <th scope="row">13</th>
+                <td>₦73,372</td>
+                <td>₦8,220</td>
+                <td>₦65,153</td>
+                <td>₦345,837</td>
+              </tr>
+              <tr>
+                <th scope="row">14</th>
+                <td>₦73,372</td>
+                <td>₦6,917</td>
+                <td>₦66,456</td>
+                <td>₦279,382</td>
+              </tr>
+              <tr>
+                <th scope="row">15</th>
+                <td>₦73,372</td>
+                <td>₦5,588</td>
+                <td>₦67,785</td>
+                <td>₦211,597</td>
+              </tr>
+              <tr>
+                <th scope="row">16</th>
+                <td>₦73,372</td>
+                <td>₦4,232</td>
+                <td>₦69,140</td>
+                <td>₦142,457</td>
+              </tr>
+              <tr>
+                <th scope="row">17</th>
+                <td>₦73,372</td>
+                <td>₦2,849</td>
+                <td>₦70,523</td>
+                <td>₦71,934</td>
+              </tr>
+              <tr>
+                <th scope="row">18</th>
+                <td>₦73,372</td>
+                <td>₦1,439</td>
+                <td>₦71,934</td>
+                <td>₦0</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+          <div class="tab-panel" data-tab="24 months">
+          <div class="table-scroll table-open" tabindex="0" role="region" aria-label="24 month schedule">
+            <table>
+              <caption><span>24 months: repay ₦58,158 a month, ₦1,395,797 in total</span></caption>
+              <thead>
+              <tr>
+                <th scope="col">Month</th>
+                <th scope="col">Repayment</th>
+                <th scope="col">Interest</th>
+                <th scope="col">Loan repaid</th>
+                <th scope="col">Left to repay</th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr>
+                <th scope="row">1</th>
+                <td>₦58,158</td>
+                <td>₦22,000</td>
+                <td>₦36,158</td>
+                <td>₦1,063,842</td>
+              </tr>
+              <tr>
+                <th scope="row">2</th>
+                <td>₦58,158</td>
+                <td>₦21,277</td>
+                <td>₦36,881</td>
+                <td>₦1,026,960</td>
+              </tr>
+              <tr>
+                <th scope="row">3</th>
+                <td>₦58,158</td>
+                <td>₦20,539</td>
+                <td>₦37,619</td>
+                <td>₦989,341</td>
+              </tr>
+              <tr>
+                <th scope="row">4</th>
+                <td>₦58,158</td>
+                <td>₦19,787</td>
+                <td>₦38,371</td>
+                <td>₦950,970</td>
+              </tr>
+              <tr>
+                <th scope="row">5</th>
+                <td>₦58,158</td>
+                <td>₦19,019</td>
+                <td>₦39,139</td>
+                <td>₦911,831</td>
+              </tr>
+              <tr>
+                <th scope="row">6</th>
+                <td>₦58,158</td>
+                <td>₦18,237</td>
+                <td>₦39,922</td>
+                <td>₦871,910</td>
+              </tr>
+              <tr>
+                <th scope="row">7</th>
+                <td>₦58,158</td>
+                <td>₦17,438</td>
+                <td>₦40,720</td>
+                <td>₦831,190</td>
+              </tr>
+              <tr>
+                <th scope="row">8</th>
+                <td>₦58,158</td>
+                <td>₦16,624</td>
+                <td>₦41,534</td>
+                <td>₦789,655</td>
+              </tr>
+              <tr>
+                <th scope="row">9</th>
+                <td>₦58,158</td>
+                <td>₦15,793</td>
+                <td>₦42,365</td>
+                <td>₦747,290</td>
+              </tr>
+              <tr>
+                <th scope="row">10</th>
+                <td>₦58,158</td>
+                <td>₦14,946</td>
+                <td>₦43,212</td>
+                <td>₦704,078</td>
+              </tr>
+              <tr>
+                <th scope="row">11</th>
+                <td>₦58,158</td>
+                <td>₦14,082</td>
+                <td>₦44,077</td>
+                <td>₦660,001</td>
+              </tr>
+              <tr>
+                <th scope="row">12</th>
+                <td>₦58,158</td>
+                <td>₦13,200</td>
+                <td>₦44,958</td>
+                <td>₦615,043</td>
+              </tr>
+              <tr>
+                <th scope="row">13</th>
+                <td>₦58,158</td>
+                <td>₦12,301</td>
+                <td>₦45,857</td>
+                <td>₦569,186</td>
+              </tr>
+              <tr>
+                <th scope="row">14</th>
+                <td>₦58,158</td>
+                <td>₦11,384</td>
+                <td>₦46,774</td>
+                <td>₦522,411</td>
+              </tr>
+              <tr>
+                <th scope="row">15</th>
+                <td>₦58,158</td>
+                <td>₦10,448</td>
+                <td>₦47,710</td>
+                <td>₦474,701</td>
+              </tr>
+              <tr>
+                <th scope="row">16</th>
+                <td>₦58,158</td>
+                <td>₦9,494</td>
+                <td>₦48,664</td>
+                <td>₦426,037</td>
+              </tr>
+              <tr>
+                <th scope="row">17</th>
+                <td>₦58,158</td>
+                <td>₦8,521</td>
+                <td>₦49,637</td>
+                <td>₦376,399</td>
+              </tr>
+              <tr>
+                <th scope="row">18</th>
+                <td>₦58,158</td>
+                <td>₦7,528</td>
+                <td>₦50,630</td>
+                <td>₦325,769</td>
+              </tr>
+              <tr>
+                <th scope="row">19</th>
+                <td>₦58,158</td>
+                <td>₦6,515</td>
+                <td>₦51,643</td>
+                <td>₦274,126</td>
+              </tr>
+              <tr>
+                <th scope="row">20</th>
+                <td>₦58,158</td>
+                <td>₦5,483</td>
+                <td>₦52,676</td>
+                <td>₦221,451</td>
+              </tr>
+              <tr>
+                <th scope="row">21</th>
+                <td>₦58,158</td>
+                <td>₦4,429</td>
+                <td>₦53,729</td>
+                <td>₦167,721</td>
+              </tr>
+              <tr>
+                <th scope="row">22</th>
+                <td>₦58,158</td>
+                <td>₦3,354</td>
+                <td>₦54,804</td>
+                <td>₦112,918</td>
+              </tr>
+              <tr>
+                <th scope="row">23</th>
+                <td>₦58,158</td>
+                <td>₦2,258</td>
+                <td>₦55,900</td>
+                <td>₦57,018</td>
+              </tr>
+              <tr>
+                <th scope="row">24</th>
+                <td>₦58,158</td>
+                <td>₦1,140</td>
+                <td>₦57,018</td>
+                <td>₦0</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+          <div class="tab-panel" data-tab="36 months">
+          <div class="table-scroll table-open" tabindex="0" role="region" aria-label="36 month schedule">
+            <table>
+              <caption><span>36 months: repay ₦43,156 a month, ₦1,553,621 in total</span></caption>
+              <thead>
+              <tr>
+                <th scope="col">Month</th>
+                <th scope="col">Repayment</th>
+                <th scope="col">Interest</th>
+                <th scope="col">Loan repaid</th>
+                <th scope="col">Left to repay</th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr>
+                <th scope="row">1</th>
+                <td>₦43,156</td>
+                <td>₦22,000</td>
+                <td>₦21,156</td>
+                <td>₦1,078,844</td>
+              </tr>
+              <tr>
+                <th scope="row">2</th>
+                <td>₦43,156</td>
+                <td>₦21,577</td>
+                <td>₦21,579</td>
+                <td>₦1,057,265</td>
+              </tr>
+              <tr>
+                <th scope="row">3</th>
+                <td>₦43,156</td>
+                <td>₦21,145</td>
+                <td>₦22,011</td>
+                <td>₦1,035,254</td>
+              </tr>
+              <tr>
+                <th scope="row">4</th>
+                <td>₦43,156</td>
+                <td>₦20,705</td>
+                <td>₦22,451</td>
+                <td>₦1,012,803</td>
+              </tr>
+              <tr>
+                <th scope="row">5</th>
+                <td>₦43,156</td>
+                <td>₦20,256</td>
+                <td>₦22,900</td>
+                <td>₦989,903</td>
+              </tr>
+              <tr>
+                <th scope="row">6</th>
+                <td>₦43,156</td>
+                <td>₦19,798</td>
+                <td>₦23,358</td>
+                <td>₦966,545</td>
+              </tr>
+              <tr>
+                <th scope="row">7</th>
+                <td>₦43,156</td>
+                <td>₦19,331</td>
+                <td>₦23,825</td>
+                <td>₦942,719</td>
+              </tr>
+              <tr>
+                <th scope="row">8</th>
+                <td>₦43,156</td>
+                <td>₦18,854</td>
+                <td>₦24,302</td>
+                <td>₦918,418</td>
+              </tr>
+              <tr>
+                <th scope="row">9</th>
+                <td>₦43,156</td>
+                <td>₦18,368</td>
+                <td>₦24,788</td>
+                <td>₦893,630</td>
+              </tr>
+              <tr>
+                <th scope="row">10</th>
+                <td>₦43,156</td>
+                <td>₦17,873</td>
+                <td>₦25,284</td>
+                <td>₦868,346</td>
+              </tr>
+              <tr>
+                <th scope="row">11</th>
+                <td>₦43,156</td>
+                <td>₦17,367</td>
+                <td>₦25,789</td>
+                <td>₦842,557</td>
+              </tr>
+              <tr>
+                <th scope="row">12</th>
+                <td>₦43,156</td>
+                <td>₦16,851</td>
+                <td>₦26,305</td>
+                <td>₦816,252</td>
+              </tr>
+              <tr>
+                <th scope="row">13</th>
+                <td>₦43,156</td>
+                <td>₦16,325</td>
+                <td>₦26,831</td>
+                <td>₦789,421</td>
+              </tr>
+              <tr>
+                <th scope="row">14</th>
+                <td>₦43,156</td>
+                <td>₦15,788</td>
+                <td>₦27,368</td>
+                <td>₦762,053</td>
+              </tr>
+              <tr>
+                <th scope="row">15</th>
+                <td>₦43,156</td>
+                <td>₦15,241</td>
+                <td>₦27,915</td>
+                <td>₦734,138</td>
+              </tr>
+              <tr>
+                <th scope="row">16</th>
+                <td>₦43,156</td>
+                <td>₦14,683</td>
+                <td>₦28,473</td>
+                <td>₦705,665</td>
+              </tr>
+              <tr>
+                <th scope="row">17</th>
+                <td>₦43,156</td>
+                <td>₦14,113</td>
+                <td>₦29,043</td>
+                <td>₦676,622</td>
+              </tr>
+              <tr>
+                <th scope="row">18</th>
+                <td>₦43,156</td>
+                <td>₦13,532</td>
+                <td>₦29,624</td>
+                <td>₦646,998</td>
+              </tr>
+              <tr>
+                <th scope="row">19</th>
+                <td>₦43,156</td>
+                <td>₦12,940</td>
+                <td>₦30,216</td>
+                <td>₦616,782</td>
+              </tr>
+              <tr>
+                <th scope="row">20</th>
+                <td>₦43,156</td>
+                <td>₦12,336</td>
+                <td>₦30,820</td>
+                <td>₦585,961</td>
+              </tr>
+              <tr>
+                <th scope="row">21</th>
+                <td>₦43,156</td>
+                <td>₦11,719</td>
+                <td>₦31,437</td>
+                <td>₦554,525</td>
+              </tr>
+              <tr>
+                <th scope="row">22</th>
+                <td>₦43,156</td>
+                <td>₦11,090</td>
+                <td>₦32,066</td>
+                <td>₦522,459</td>
+              </tr>
+              <tr>
+                <th scope="row">23</th>
+                <td>₦43,156</td>
+                <td>₦10,449</td>
+                <td>₦32,707</td>
+                <td>₦489,752</td>
+              </tr>
+              <tr>
+                <th scope="row">24</th>
+                <td>₦43,156</td>
+                <td>₦9,795</td>
+                <td>₦33,361</td>
+                <td>₦456,391</td>
+              </tr>
+              <tr>
+                <th scope="row">25</th>
+                <td>₦43,156</td>
+                <td>₦9,128</td>
+                <td>₦34,028</td>
+                <td>₦422,363</td>
+              </tr>
+              <tr>
+                <th scope="row">26</th>
+                <td>₦43,156</td>
+                <td>₦8,447</td>
+                <td>₦34,709</td>
+                <td>₦387,654</td>
+              </tr>
+              <tr>
+                <th scope="row">27</th>
+                <td>₦43,156</td>
+                <td>₦7,753</td>
+                <td>₦35,403</td>
+                <td>₦352,251</td>
+              </tr>
+              <tr>
+                <th scope="row">28</th>
+                <td>₦43,156</td>
+                <td>₦7,045</td>
+                <td>₦36,111</td>
+                <td>₦316,139</td>
+              </tr>
+              <tr>
+                <th scope="row">29</th>
+                <td>₦43,156</td>
+                <td>₦6,323</td>
+                <td>₦36,833</td>
+                <td>₦279,306</td>
+              </tr>
+              <tr>
+                <th scope="row">30</th>
+                <td>₦43,156</td>
+                <td>₦5,586</td>
+                <td>₦37,570</td>
+                <td>₦241,736</td>
+              </tr>
+              <tr>
+                <th scope="row">31</th>
+                <td>₦43,156</td>
+                <td>₦4,835</td>
+                <td>₦38,321</td>
+                <td>₦203,415</td>
+              </tr>
+              <tr>
+                <th scope="row">32</th>
+                <td>₦43,156</td>
+                <td>₦4,068</td>
+                <td>₦39,088</td>
+                <td>₦164,327</td>
+              </tr>
+              <tr>
+                <th scope="row">33</th>
+                <td>₦43,156</td>
+                <td>₦3,287</td>
+                <td>₦39,870</td>
+                <td>₦124,457</td>
+              </tr>
+              <tr>
+                <th scope="row">34</th>
+                <td>₦43,156</td>
+                <td>₦2,489</td>
+                <td>₦40,667</td>
+                <td>₦83,790</td>
+              </tr>
+              <tr>
+                <th scope="row">35</th>
+                <td>₦43,156</td>
+                <td>₦1,676</td>
+                <td>₦41,480</td>
+                <td>₦42,310</td>
+              </tr>
+              <tr>
+                <th scope="row">36</th>
+                <td>₦43,156</td>
+                <td>₦846</td>
+                <td>₦42,310</td>
+                <td>₦0</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+        </div>
+        <div class="table-block">
+          <h2>Compare example rates</h2>
+          <p>The monthly repayment on ₦1,100,000 at three yearly rates.</p>
+          <div class="table-scroll table-open" tabindex="0" role="region" aria-label="Rates compared">
+            <table>
+              <caption><span>Monthly repayment on ₦1,100,000</span></caption>
+              <thead>
+              <tr>
+                <th scope="col">Months</th>
+                <th scope="col">18% a year</th>
+                <th scope="col">24% a year</th>
+                <th scope="col">30% a year</th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr>
+                <th scope="row">1</th>
+                <td>₦1,116,500</td>
+                <td>₦1,122,000</td>
+                <td>₦1,127,500</td>
+              </tr>
+              <tr>
+                <th scope="row">2</th>
+                <td>₦562,406</td>
+                <td>₦566,554</td>
+                <td>₦570,710</td>
+              </tr>
+              <tr>
+                <th scope="row">3</th>
+                <td>₦377,721</td>
+                <td>₦381,430</td>
+                <td>₦385,151</td>
+              </tr>
+              <tr>
+                <th scope="row">4</th>
+                <td>₦285,389</td>
+                <td>₦288,886</td>
+                <td>₦292,400</td>
+              </tr>
+              <tr>
+                <th scope="row">5</th>
+                <td>₦229,998</td>
+                <td>₦233,374</td>
+                <td>₦236,772</td>
+              </tr>
+              <tr>
+                <th scope="row">6</th>
+                <td>₦193,078</td>
+                <td>₦196,378</td>
+                <td>₦199,705</td>
+              </tr>
+              <tr>
+                <th scope="row">7</th>
+                <td>₦166,712</td>
+                <td>₦169,963</td>
+                <td>₦173,245</td>
+              </tr>
+              <tr>
+                <th scope="row">8</th>
+                <td>₦146,942</td>
+                <td>₦150,161</td>
+                <td>₦153,414</td>
+              </tr>
+              <tr>
+                <th scope="row">9</th>
+                <td>₦131,571</td>
+                <td>₦134,767</td>
+                <td>₦138,003</td>
+              </tr>
+              <tr>
+                <th scope="row">10</th>
+                <td>₦119,278</td>
+                <td>₦122,459</td>
+                <td>₦125,685</td>
+              </tr>
+              <tr>
+                <th scope="row">11</th>
+                <td>₦109,223</td>
+                <td>₦112,396</td>
+                <td>₦115,617</td>
+              </tr>
+              <tr>
+                <th scope="row">12</th>
+                <td>₦100,848</td>
+                <td>₦104,016</td>
+                <td>₦107,236</td>
+              </tr>
+              <tr>
+                <th scope="row">13</th>
+                <td>₦93,764</td>
+                <td>₦96,930</td>
+                <td>₦100,153</td>
+              </tr>
+              <tr>
+                <th scope="row">14</th>
+                <td>₦87,696</td>
+                <td>₦90,862</td>
+                <td>₦94,090</td>
+              </tr>
+              <tr>
+                <th scope="row">15</th>
+                <td>₦82,439</td>
+                <td>₦85,608</td>
+                <td>₦88,843</td>
+              </tr>
+              <tr>
+                <th scope="row">16</th>
+                <td>₦77,842</td>
+                <td>₦81,015</td>
+                <td>₦84,259</td>
+              </tr>
+              <tr>
+                <th scope="row">17</th>
+                <td>₦73,788</td>
+                <td>₦76,967</td>
+                <td>₦80,221</td>
+              </tr>
+              <tr>
+                <th scope="row">18</th>
+                <td>₦70,186</td>
+                <td>₦73,372</td>
+                <td>₦76,637</td>
+              </tr>
+              <tr>
+                <th scope="row">19</th>
+                <td>₦66,966</td>
+                <td>₦70,160</td>
+                <td>₦73,437</td>
+              </tr>
+              <tr>
+                <th scope="row">20</th>
+                <td>₦64,070</td>
+                <td>₦67,272</td>
+                <td>₦70,562</td>
+              </tr>
+              <tr>
+                <th scope="row">21</th>
+                <td>₦61,452</td>
+                <td>₦64,663</td>
+                <td>₦67,966</td>
+              </tr>
+              <tr>
+                <th scope="row">22</th>
+                <td>₦59,074</td>
+                <td>₦62,295</td>
+                <td>₦65,611</td>
+              </tr>
+              <tr>
+                <th scope="row">23</th>
+                <td>₦56,904</td>
+                <td>₦60,135</td>
+                <td>₦63,466</td>
+              </tr>
+              <tr>
+                <th scope="row">24</th>
+                <td>₦54,917</td>
+                <td>₦58,158</td>
+                <td>₦61,504</td>
+              </tr>
+              <tr>
+                <th scope="row">25</th>
+                <td>₦53,090</td>
+                <td>₦56,342</td>
+                <td>₦59,704</td>
+              </tr>
+              <tr>
+                <th scope="row">26</th>
+                <td>₦51,405</td>
+                <td>₦54,669</td>
+                <td>₦58,046</td>
+              </tr>
+              <tr>
+                <th scope="row">27</th>
+                <td>₦49,847</td>
+                <td>₦53,122</td>
+                <td>₦56,515</td>
+              </tr>
+              <tr>
+                <th scope="row">28</th>
+                <td>₦48,401</td>
+                <td>₦51,689</td>
+                <td>₦55,097</td>
+              </tr>
+              <tr>
+                <th scope="row">29</th>
+                <td>₦47,057</td>
+                <td>₦50,356</td>
+                <td>₦53,780</td>
+              </tr>
+              <tr>
+                <th scope="row">30</th>
+                <td>₦45,803</td>
+                <td>₦49,115</td>
+                <td>₦52,555</td>
+              </tr>
+              <tr>
+                <th scope="row">31</th>
+                <td>₦44,632</td>
+                <td>₦47,956</td>
+                <td>₦51,413</td>
+              </tr>
+              <tr>
+                <th scope="row">32</th>
+                <td>₦43,535</td>
+                <td>₦46,872</td>
+                <td>₦50,345</td>
+              </tr>
+              <tr>
+                <th scope="row">33</th>
+                <td>₦42,506</td>
+                <td>₦45,855</td>
+                <td>₦49,345</td>
+              </tr>
+              <tr>
+                <th scope="row">34</th>
+                <td>₦41,538</td>
+                <td>₦44,901</td>
+                <td>₦48,407</td>
+              </tr>
+              <tr>
+                <th scope="row">35</th>
+                <td>₦40,627</td>
+                <td>₦44,002</td>
+                <td>₦47,526</td>
+              </tr>
+              <tr>
+                <th scope="row">36</th>
+                <td>₦39,768</td>
+                <td>₦43,156</td>
+                <td>₦46,697</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <nav class="table-nav" aria-label="Other amounts">
+          <a class="button button-ghost" href="../tables/loan-1000000.html">See ₦1,000,000</a>
+          <a class="button button-ghost" href="../tables/index.html">All tables</a>
+          <a class="button button-ghost" href="../tables/loan-1200000.html">See ₦1,200,000</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="wordmark">EdFin</p>
+        <p>Regulated by the CBN and insured by the NDIC.</p>
+      </div>
+      <nav class="footer-links" aria-label="More pages">
+        <a href="../about.html">About EdFin</a>
+        <a href="../apply.html">Prepare an application</a>
+        <a href="../fees.html">School fees planner</a>
+        <a href="../tables/index.html">Printable tables</a>
+        <a href="../dashboard.html">Demo account</a>
+      </nav>
+      <div>
+        <h2>Get financial news by email</h2>
+        <a class="button button-outline" href="mailto:contactus@edfinmfb.com?subject=Subscribe%20me%20to%20financial%20news&amp;body=Please%20add%20this%20address%20to%20your%20financial%20news%20list.">Subscribe by email</a>
+      </div>
+      <!-- Icons appear here once their links are filled in at the top of app.js -->
+      <ul class="social" id="social" aria-label="Social media" hidden></ul>
+    </div>
+    <p class="wrap small">Copyright © EdFinmfb.com. All rights reserved.</p>
+  </footer>
+
+  <button class="button to-top" type="button" id="to-top" hidden>Back to top</button>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <dialog id="search" aria-labelledby="search-title">
+    <div class="fields search-body">
+      <div class="dialog-head">
+        <h2 id="search-title">Search the site</h2>
+        <button class="dialog-close" type="button" id="search-close">Close</button>
+      </div>
+      <div class="field">
+        <label for="search-input">Product, page or question</label>
+        <input id="search-input" type="search" autocomplete="off" autofocus />
+      </div>
+      <p class="small" id="search-count" role="status"></p>
+      <ul class="search-results" id="search-results"></ul>
+    </div>
+  </dialog>
+
+  <dialog id="enquiry" aria-labelledby="enquiry-title">
+    <form class="fields" id="enquiry-form" novalidate>
+      <div class="dialog-head">
+        <h2 id="enquiry-title">Ask about a product</h2>
+        <button class="dialog-close" type="button" id="enquiry-close">Close</button>
+      </div>
+      <div class="field">
+        <label for="enquiry-name">Your name</label>
+        <input id="enquiry-name" type="text" autofocus autocomplete="name" required aria-describedby="enquiry-error" />
+        <p class="error" id="enquiry-error" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="enquiry-text">Your message</label>
+        <textarea id="enquiry-text" rows="5"></textarea>
+      </div>
+      <button class="button" type="submit">Continue in WhatsApp</button>
+      <p class="small">WhatsApp opens with this message to 0809 886 6334. Nothing is sent until you press send there.</p>
+    </form>
+  </dialog>
+</body>
+</html>

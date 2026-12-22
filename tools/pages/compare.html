@@ -1,0 +1,29 @@
+title: Compare savings and loans | EdFin
+description: Compare every EdFin savings account and loan by purpose and customer.
+
+    <section class="page-top page-top-plain">
+      <div class="wrap">
+        <h1>Compare every product</h1>
+        <p>Filter by what you need, then pick up to three to see side by side.</p>
+      </div>
+    </section>
+    <section class="section compare">
+      <div class="wrap">
+        <div class="chip-row" id="compare-filters" role="group" aria-label="Product type">
+          <button type="button" aria-pressed="true" data-kind="all">All products</button>
+          <button type="button" aria-pressed="false" data-kind="savings">Savings</button>
+          <button type="button" aria-pressed="false" data-kind="loan">Loans</button>
+          <button type="button" aria-pressed="false" data-kind="abroad">Study abroad</button>
+        </div>
+        <p class="small" id="compare-count" role="status"></p>
+        <div class="table-scroll table-open" tabindex="0" role="region" aria-label="Product comparison">
+          <table class="text-table">
+            <thead><tr><th scope="col">Product</th><th scope="col">Best for</th><th scope="col">Who it is for</th><th scope="col">Compare</th></tr></thead>
+            <tbody id="compare-rows">
+{{compare-rows}}
+            </tbody>
+          </table>
+        </div>
+        <div class="compare-side" id="compare-side" aria-live="polite"></div>
+      </div>
+    </section>

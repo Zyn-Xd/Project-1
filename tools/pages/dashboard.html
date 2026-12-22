@@ -1,0 +1,46 @@
+title: Demo account | EdFin
+description: A demo account dashboard with sample balances and transactions.
+scripts: dashboard.js
+
+    <section class="dash section">
+      <div class="wrap">
+        <div class="dash-head">
+          <div>
+            <h1>Demo account</h1>
+            <p>Sample data only. This is not a real account and is not connected to EdFin’s systems.</p>
+          </div>
+          <div class="dash-filters">
+            <div class="field"><label for="dash-account">Account</label><select id="dash-account"><option value="wealth">EdFin Wealth</option><option value="kolo">EdFin Kolo</option></select></div>
+            <div class="field"><label for="dash-month">Period</label><select id="dash-month"></select></div>
+          </div>
+        </div>
+        <dl class="dash-totals">
+          <div><dt>Closing balance</dt><dd id="dash-balance"></dd></div>
+          <div><dt>Money in</dt><dd id="dash-in"></dd></div>
+          <div><dt>Money out</dt><dd id="dash-out"></dd></div>
+        </dl>
+        <div class="dash-charts">
+          <figure>
+            <figcaption><h2>Balance after each transaction</h2></figcaption>
+            <div class="chart" id="dash-line"></div>
+          </figure>
+          <figure>
+            <figcaption><h2>Where the money went</h2></figcaption>
+            <div class="bars" id="dash-bars"></div>
+          </figure>
+        </div>
+        <div class="dash-list-head">
+          <h2>Transactions</h2>
+          <div class="field"><label for="dash-search">Search by description</label><input id="dash-search" type="search" autocomplete="off" /></div>
+          <button class="button" type="button" id="dash-export">Download as CSV</button>
+        </div>
+        <p class="small" id="dash-count" role="status"></p>
+        <div class="table-scroll table-tall" tabindex="0" role="region" aria-label="Transactions">
+          <table>
+            <thead><tr><th scope="col">Date</th><th scope="col">Description</th><th scope="col">Amount</th><th scope="col">Balance</th></tr></thead>
+            <tbody id="dash-rows"></tbody>
+          </table>
+        </div>
+        <noscript><p>The demo needs JavaScript.</p></noscript>
+      </div>
+    </section>

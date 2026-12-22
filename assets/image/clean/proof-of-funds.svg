@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Shield with a tick on a document">
+  <rect width="800" height="600" fill="#e3ece0"/>
+  <circle cx="560" cy="250" r="330" fill="#6abf4b"/>
+  <g transform="rotate(-6 330 320)">
+    <rect x="170" y="110" width="320" height="420" rx="18" fill="#fff"/>
+    <rect x="210" y="160" width="150" height="22" rx="11" fill="#0d3b2a"/>
+    <g fill="#c3cfc3"><rect x="210" y="220" width="240" height="14" rx="7"/><rect x="210" y="254" width="240" height="14" rx="7"/><rect x="210" y="288" width="180" height="14" rx="7"/><rect x="210" y="350" width="240" height="14" rx="7"/><rect x="210" y="384" width="130" height="14" rx="7"/></g>
+  </g>
+  <path d="M540 200c48 38 96 50 140 52v96c0 92-58 150-140 184-82-34-140-92-140-184v-96c44-2 92-14 140-52z" fill="#0d3b2a"/>
+  <path d="M478 366l46 46 86-94" fill="none" stroke="#a8e063" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

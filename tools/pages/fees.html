@@ -1,0 +1,61 @@
+title: School fees planner | EdFin
+description: Turn termly school fees into one steady monthly saving, for one child or several.
+
+    <section class="page-top">
+      <div class="wrap page-top-grid">
+        <div>
+          <h1>Turn school fees into a monthly plan</h1>
+          <p>Save the same amount each month, so the money is ready when each term’s fees are due.</p>
+          <a class="button button-lime" href="#fees-planner">Plan my fees</a>
+        </div>
+        <img src="./assets/image/photos/classroom-pexels-34526416.webp" width="1400" height="803" alt="Two students working together at a classroom desk" />
+      </div>
+    </section>
+    <section class="section" id="fees-planner" aria-labelledby="fees-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="fees-title">Work out your plan</h2>
+          <p>The plan runs from May to April. It assumes fees are due in September, January and April, so check your school’s own dates.</p>
+        </div>
+        <div class="calc-grid">
+          <form class="fields" id="fees-form" novalidate>
+            <div class="field">
+              <label for="fees-amount">Fees per child, per term (₦)</label>
+              <input id="fees-amount" type="text" inputmode="numeric" value="100,000" data-money />
+            </div>
+            <div class="field">
+              <label for="fees-children">Number of children</label>
+              <select id="fees-children"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+            </div>
+          </form>
+          <div class="calc-result">
+            <div aria-live="polite">
+              <p>Save each month</p>
+              <p class="big-number" id="fees-month">₦50,000</p>
+              <p id="fees-note">That covers ₦600,000 of fees over the year.</p>
+            </div>
+            <a class="button" href="https://wa.me/2348098866334" id="fees-ask">Ask about this plan</a>
+          </div>
+        </div>
+        <ol class="fee-year" id="fee-year" aria-label="Savings balance at the end of each month"></ol>
+        <p class="small">Each bar shows what is left at the end of the month. Interest is not included.</p>
+      </div>
+    </section>
+    <section class="section band" aria-labelledby="fees-options-title">
+      <div class="wrap split">
+        <h2 id="fees-options-title">Fees due before you have saved?</h2>
+        <div>
+          <p>EdFin Wise is a school fees loan for parents. It bridges the gap between when you are paid and when fees are due.</p>
+          <a class="button" href="./products/wise.html">See EdFin Wise</a>
+        </div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="fees-print-title">
+      <div class="wrap split">
+        <h2 id="fees-print-title">Print a three-year plan</h2>
+        <div>
+          <p>Choose a termly fee to see every month for one to four children, with an example 10% rise in fees each year.</p>
+          <a class="button" href="./tables/index.html#fees-tables">Choose a fees plan</a>
+        </div>
+      </div>
+    </section>

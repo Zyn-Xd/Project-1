@@ -1,0 +1,58 @@
+title: Prepare an application | EdFin
+description: Prepare an enquiry about an EdFin savings account or loan in four short steps.
+
+    <section class="section apply">
+      <div class="wrap apply-grid">
+        <div>
+          <h1>Prepare your application</h1>
+          <p>Answer four short steps. You get a message to send to EdFin on WhatsApp. This does not submit a loan application.</p>
+          <ol class="apply-progress" id="apply-progress">
+            <li aria-current="step">Product</li>
+            <li>Amount</li>
+            <li>Your details</li>
+            <li>Check</li>
+          </ol>
+        </div>
+        <form class="fields apply-form" id="apply-form" novalidate>
+          <fieldset data-step>
+            <legend tabindex="-1">What do you need?</legend>
+            <div class="option-list" id="apply-products"></div>
+            <p class="error" id="apply-product-error" role="alert"></p>
+          </fieldset>
+          <fieldset data-step hidden>
+            <legend tabindex="-1">How much, and for how long?</legend>
+            <div class="field">
+              <label for="apply-amount">Amount (₦)</label>
+              <input id="apply-amount" type="text" inputmode="numeric" data-money aria-describedby="apply-amount-error" />
+              <p class="error" id="apply-amount-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="apply-months">Time: <output id="apply-months-out" for="apply-months">12 months</output></label>
+              <input id="apply-months" type="range" min="1" max="60" value="12" />
+            </div>
+          </fieldset>
+          <fieldset data-step hidden>
+            <legend tabindex="-1">Who should we reply to?</legend>
+            <div class="field">
+              <label for="apply-name">Full name</label>
+              <input id="apply-name" type="text" autocomplete="name" aria-describedby="apply-name-error" />
+              <p class="error" id="apply-name-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="apply-note">Anything else? (optional)</label>
+              <textarea id="apply-note" rows="3"></textarea>
+            </div>
+          </fieldset>
+          <fieldset data-step hidden>
+            <legend tabindex="-1">Check your message</legend>
+            <p class="apply-preview" id="apply-preview"></p>
+            <p class="small">Nothing is sent until you press send in WhatsApp.</p>
+          </fieldset>
+          <div class="actions">
+            <button class="button button-ghost" type="button" id="apply-back" hidden>Back</button>
+            <button class="button" type="submit" id="apply-next">Continue</button>
+          </div>
+          <noscript><p>This form needs JavaScript. Message 0809 886 6334 on WhatsApp instead.</p></noscript>
+        </form>
+      </div>
+    </section>
