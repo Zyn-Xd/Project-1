@@ -673,3 +673,10 @@ test("help.html", "opens and closes every answer", (t) => {
   t.click("help-all");
   t.ok(t.all(".help-group details").every((item) => !item.open), "some answers stay open");
 });
+
+test("help.html?q=referral", "opens with the search in the address", (t) => {
+  t.equal(t.get("help-filter").value, "referral", "search box");
+  t.equal(t.all(".help-group details:not([hidden])").length, 1, "questions");
+  t.set("help-filter", "");
+  t.ok(!t.win.location.search, "address keeps an empty search");
+});

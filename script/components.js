@@ -242,8 +242,12 @@ if ($("help-filter")) {
     nameButton();
   });
   items.forEach((item) => item.addEventListener("toggle", nameButton));
-  $("help-filter").addEventListener("input", () => {
+  const filterHelp = () => {
     const query = $("help-filter").value.trim();
+    // Keep the search in the address, so the page can be shared or reloaded.
+    const address = new URL(location.href);
+    query ? address.searchParams.set("q", query) : address.searchParams.delete("q");
+    if (address.href !== location.href) history.replaceState(null, "", address.href);
     items.forEach((item) => {
       item.hidden = !matchAll(item.textContent.toLowerCase(), query);
       item.open = Boolean(query) && !item.hidden;
@@ -252,7 +256,10 @@ if ($("help-filter")) {
     const shown = items.filter((item) => !item.hidden).length;
     $("help-count").textContent = query ? `${shown} of ${items.length} questions` : "";
     $("help-empty").hidden = shown > 0;
-  });
+  };
+  $("help-filter").addEventListener("input", filterHelp);
+  $("help-filter").value = new URLSearchParams(location.search).get("q") || "";
+  if ($("help-filter").value) filterHelp();
 }
 
 /* ---------- Printable tables ---------- */
