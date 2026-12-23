@@ -226,3 +226,12 @@ test("savings.html", "names the month a goal is reached", (t) => {
   t.set("goal-months", "13");
   t.ok(t.text("plan-note").includes(String(new Date().getFullYear() + 1)), t.text("plan-note"));
 });
+
+test("savings.html", "works out the time from a monthly amount", (t) => {
+  t.set("goal", "600,000");
+  t.set("saved", "60,000");
+  t.set("goal-afford", "50,000");
+  t.ok(t.text("goal-afford-note").includes("in 11 months"), t.text("goal-afford-note"));
+  t.set("goal-afford", "1");
+  t.ok(t.text("goal-afford-note").includes("more than 50 years"), "no limit on time");
+});

@@ -103,6 +103,11 @@
             <label for="goal-months">I need it in <output id="goal-months-out" for="goal-months">9 months</output></label>
             <input id="goal-months" type="range" min="1" max="60" value="9" />
           </div>
+          <div class="field">
+            <label for="goal-afford">Or enter what you can save each month (₦)</label>
+            <input id="goal-afford" type="text" inputmode="numeric" data-money aria-describedby="goal-afford-note" />
+            <p class="small" id="goal-afford-note" role="status">See how long the goal would take.</p>
+          </div>
         </form>
         <div class="planner-result">
           <div aria-live="polite">

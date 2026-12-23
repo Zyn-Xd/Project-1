@@ -10,8 +10,19 @@ if ($("planner-form")) {
     return { goal, saved, time, left, percent, monthly: Math.ceil(left / time), weekly: Math.ceil((left * 12) / (time * 52)) };
   }
 
+  function affordNote(left) {
+    const amount = readMoney($("goal-afford"));
+    if (!amount || !left) return "See how long the goal would take.";
+    const time = Math.ceil(left / amount);
+    const years = Math.floor(time / 12);
+    if (years >= 50) return "That would take more than 50 years. Try a larger amount.";
+    const long = years ? `, about ${years === 1 ? "1 year" : years + " years"}` : "";
+    return `${naira(amount)} a month gets you there in ${months(time)}${time > 12 ? long : ""}, in ${monthFromNow(time - 1)}.`;
+  }
+
   function updatePlan() {
     const p = plan();
+    $("goal-afford-note").textContent = affordNote(p.left);
     $("goal-months-out").textContent = months(p.time);
     $("plan-month").textContent = naira(p.monthly);
     $("plan-note").textContent = !p.goal
