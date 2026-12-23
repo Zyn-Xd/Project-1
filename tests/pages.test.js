@@ -278,3 +278,9 @@ test("index.html", "a search with no results still offers a way forward", (t) =>
   t.ok(t.text("search-count").startsWith("No results"), t.text("search-count"));
   t.equal(t.all("#search-results a").map((link) => link.pathname.split("/").pop()).join(), "contact.html,help.html", "links");
 });
+
+test("index.html", "search results say what they are", (t) => {
+  t.click("search-open");
+  t.set("search-input", "collateral");
+  t.equal(t.one("#search-results small").textContent, "Money term", "label");
+});

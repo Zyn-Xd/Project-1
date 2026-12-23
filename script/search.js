@@ -20,13 +20,14 @@ const PAGES = [
 const SEARCH_ITEMS = [
   ...EDFIN_PRODUCTS.map((p) => ({
     title: p.name,
+    kind: "Product",
     url: `products/${p.id}.html`,
     note: p.lead,
     words: [p.name, p.best, p.lead, ...p.who, ...p.uses].join(" ").toLowerCase(),
   })),
-  ...PAGES.map(([title, url, words]) => ({ title, url, note: "", words: `${title} ${words}`.toLowerCase() })),
-  ...EDFIN_QUESTIONS.map((q) => ({ title: q.question, url: `help.html#${q.id}`, note: q.answer, words: `${q.question} ${q.answer}` })),
-  ...EDFIN_TERMS.map((t) => ({ title: t.name, url: `money-terms.html#${t.id}`, note: t.meaning, words: `${t.name} meaning` })),
+  ...PAGES.map(([title, url, words]) => ({ title, url, kind: "Page", note: "", words: `${title} ${words}`.toLowerCase() })),
+  ...EDFIN_QUESTIONS.map((q) => ({ title: q.question, kind: "Question", url: `help.html#${q.id}`, note: q.answer, words: `${q.question} ${q.answer}` })),
+  ...EDFIN_TERMS.map((t) => ({ title: t.name, kind: "Money term", url: `money-terms.html#${t.id}`, note: t.meaning, words: `${t.name} meaning` })),
 ];
 
 // How many single-letter changes turn one word into another. Swapped letters count once.
@@ -98,7 +99,7 @@ function runSearch() {
   ];
   $("search-results").replaceChildren(
     ...(found.length ? found : help).map((item) =>
-      el("li", {}, el("a", { href: ROOT + item.url }, el("strong", {}, ...markMatches(item.title, query)), el("span", { textContent: item.note })))
+      el("li", {}, el("a", { href: ROOT + item.url }, el("strong", {}, ...markMatches(item.title, query)), ...(item.kind ? [el("small", { textContent: item.kind })] : []), el("span", { textContent: item.note })))
     )
   );
 }
