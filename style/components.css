@@ -304,3 +304,9 @@ th button { min-height: 2.75rem; margin: -0.65rem 0; padding: 0; border: 0; back
   .chart-line { stroke: CanvasText; }
   dialog, .toast { border: 2px solid CanvasText; }
 }
+@media (prefers-contrast: more) {
+  :root { --muted: #26352c; --line: #4b5c52; }
+  :root[data-theme="dark"] { --muted: #dfe9e1; --line: #abbdb0; }
+  .field input:not([type="range"]), .field textarea, .field select { border-width: 2px; border-color: currentColor; }
+  .small, .site-menu a { font-weight: 500; }
+}
