@@ -37,6 +37,26 @@ if ($("calc-form")) {
         : `You would still need ${months(l.time)}, but save ${naira(result.saved)} in interest.`;
   }
 
+  // One button for each common repayment time, so the cost of a longer loan is easy to see.
+  const termButtons = [6, 12, 24, 36].map((time) => {
+    const button = el("button", { type: "button" });
+    button.addEventListener("click", () => {
+      $("loan-months").value = time;
+      $("loan-months").dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    $("calc-terms").append(button);
+    return { time, button };
+  });
+
+  function updateTerms(l) {
+    $("calc-terms").hidden = !l.amount;
+    termButtons.forEach(({ time, button }) => {
+      const monthly = l.rate ? (l.amount * l.rate) / (1 - Math.pow(1 + l.rate, -time)) : l.amount / time;
+      button.replaceChildren(el("strong", { textContent: months(time) }), el("span", { textContent: `${naira(monthly)} a month` }), el("span", { textContent: `${naira(monthly * time - l.amount)} interest` }));
+      button.setAttribute("aria-pressed", String(time === l.time));
+    });
+  }
+
   function updateLoan() {
     const l = loan();
     const typed = $("loan-rate").valueAsNumber;
@@ -61,6 +81,7 @@ if ($("calc-form")) {
     document.querySelector(".schedule").hidden = !l.amount;
 
     updateExtra(l);
+    updateTerms(l);
 
     // Tables exist for set amounts and times, all at one example rate.
     const hasTable = EDFIN_TABLES.loan.includes(l.amount) && [3, 6, 9, 12, 18, 24, 36].includes(l.time) && l.yearly === EDFIN_TABLES.rate;

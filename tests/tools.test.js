@@ -492,3 +492,12 @@ test("loans.html", "schedule totals agree with the result", (t) => {
   t.equal(t.text("schedule-paid"), t.text("calc-total"), "repaid");
   t.equal(t.text("schedule-interest"), t.text("calc-interest"), "interest");
 });
+
+test("loans.html", "compares common repayment times", (t) => {
+  const buttons = t.all("#calc-terms button");
+  t.equal(buttons.filter((button) => button.getAttribute("aria-pressed") === "true").map((button) => button.querySelector("strong").textContent).join(), "12 months", "chosen");
+  t.click(buttons[2]);
+  t.equal(t.text("loan-months-out"), "24 months", "time");
+  t.ok(buttons[2].textContent.includes(t.text("calc-month")), "button and result differ");
+  t.ok(buttons[2].textContent.includes(t.text("calc-interest")), "interest differs");
+});
