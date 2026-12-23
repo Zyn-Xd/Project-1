@@ -262,3 +262,12 @@ test("fees.html", "covers fees on time from any starting month", (t) => {
   t.set("fees-start", "4");
   t.equal(t.text("fees-month"), "₦200,000", "starting when the first fees are due");
 });
+
+test("fees.html", "counts money already saved", (t) => {
+  t.set("fees-saved", "120,000");
+  t.equal(t.text("fees-month"), "₦40,000", "monthly");
+  t.ok(balances(t).every((left) => left >= 0), "a balance fell below zero");
+  t.set("fees-saved", "600,000");
+  t.equal(t.text("fees-month"), "₦0", "monthly when fees are covered");
+  t.ok(t.text("fees-note").includes("already have enough"), t.text("fees-note"));
+});

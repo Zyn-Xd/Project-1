@@ -7,8 +7,8 @@ const FEE_MONTH_NAMES = ["May", "June", "July", "August", "September", "October"
 const FEES_DUE = ["Sep", "Jan", "Apr"];
 
 // due: what must be paid in each month. Returns the smallest equal saving that never falls short.
-function smallestSaving(due) {
-  let total = 0;
+function smallestSaving(due, saved) {
+  let total = -saved;
   return Math.ceil(due.reduce((most, amount, i) => Math.max(most, (total += amount) / (i + 1)), 0));
 }
 
@@ -19,14 +19,15 @@ if ($("fees-form")) {
     const term = fee * children;
     const list = FEE_MONTHS.slice(Number($("fees-start").value));
     const due = list.map((month) => (FEES_DUE.includes(month) ? term : 0));
-    return { fee, children, term, list, due, total: due.reduce((sum, amount) => sum + amount, 0), monthly: smallestSaving(due) };
+    const saved = readMoney($("fees-saved"));
+    return { fee, children, term, saved, list, due, total: due.reduce((sum, amount) => sum + amount, 0), monthly: smallestSaving(due, saved) };
   };
 
   const drawFees = () => {
     const p = feePlan();
     $("fees-month").textContent = naira(p.monthly);
-    $("fees-note").textContent = p.fee ? `That covers ${naira(p.total)} of fees, from ${FEE_MONTH_NAMES[Number($("fees-start").value)]} to April.` : "Enter the fees for one term.";
-    let balance = 0;
+    $("fees-note").textContent = p.fee && p.saved >= p.total ? "You already have enough for these fees." : p.fee ? `That covers ${naira(p.total)} of fees, from ${FEE_MONTH_NAMES[Number($("fees-start").value)]} to April.` : "Enter the fees for one term.";
+    let balance = p.saved;
     const balances = p.due.map((due) => (balance += p.monthly - due));
     const highest = Math.max(...balances, p.monthly, 1);
     $("fee-year").replaceChildren(
