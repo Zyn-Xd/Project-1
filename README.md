@@ -1,0 +1,56 @@
+# Project-1: EdFin Microfinance Bank website
+
+A static website about EdFin's education loans, savings plans and study-abroad funding. It is plain HTML, CSS and JavaScript, with no libraries and no backend.
+
+## What is on the site
+
+- Pages for loans, savings, study abroad, fees, help, contact and each product
+- A loan calculator, a savings planner and a school fees planner
+- Repayment, savings and fees tables for a range of amounts
+- A product finder, product comparison, site search and dark mode
+- A dashboard demo that uses sample data only
+
+The site takes no payments or card details. Its forms open a WhatsApp or email message for the visitor to send.
+
+Loan figures are worked examples at sample interest rates, not offers from the bank.
+
+## Setup
+
+You need a web browser. To rebuild the pages you also need Windows PowerShell.
+
+1. Clone the repository:
+
+   ```
+   git clone https://github.com/Zyn-Xd/Project-1.git
+   cd Project-1
+   ```
+
+2. Open `index.html` in your browser.
+
+## Making changes
+
+The pages are built from the files in `tools/`. Edit those, not the built pages, because changes made directly to a built page are lost at the next build.
+
+```
+powershell -ExecutionPolicy Bypass -File tools\build.ps1
+```
+
+The build also checks the links between pages and counts the lines.
+
+| Path | What it holds |
+|---|---|
+| `tools/layout.html` | The header and footer shared by every page |
+| `tools/pages/` | The content of each main page |
+| `tools/products.json` | Product names and details |
+| `tools/build.ps1` | The build script, including the example interest rates |
+| `script/app.js` | Site behaviour, with the WhatsApp number, email and social links at the top |
+| `style/` | Stylesheets |
+| `products/`, `tables/` | Built pages |
+
+## How it was made
+
+Most of the current site was written with Claude, an AI coding assistant. Most of the line count comes from the tables in `tables/`, which `tools/build.ps1` generates.
+
+## Credits
+
+Photos are from Pexels and are credited on the About page. The font is Schibsted Grotesk, used under the SIL Open Font License.
