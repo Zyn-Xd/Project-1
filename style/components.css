@@ -42,6 +42,13 @@ body { background: var(--page); }
   .site-menu a { padding-block: 0.8rem; font-size: 1.2rem; }
 }
 
+/* Without JavaScript, hide controls that need it and show the whole menu. */
+:root:not(.js) :is(#search-open, #theme-toggle, .menu-button, [data-print], .picker, #copy-code, #calc-link, #plan-link, #fees-link, #finder-compare) { display: none; }
+@media (max-width: 72rem) {
+  :root:not(.js) .header-row { flex-wrap: wrap; }
+  :root:not(.js) .site-menu { position: static; display: flex; flex-direction: row; flex-wrap: wrap; gap: 0 1.25rem; padding: 0 0 0.75rem; }
+}
+
 /* ============ Small helpers ============ */
 [hidden] { display: none !important; }
 .page-top .actions { margin-top: 1.75rem; }

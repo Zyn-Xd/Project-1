@@ -150,3 +150,9 @@ test("contact.html", "links that open a new tab say so", (t) => {
 test("products/kolo.html", "carousel buttons name their list", (t) => {
   t.equal(t.all(".carousel-buttons button")[1].getAttribute("aria-label"), "Next: Other products", "name");
 });
+
+test("index.html", "without JavaScript the menu shows and script-only buttons hide", (t) => {
+  t.doc.documentElement.classList.remove("js");
+  t.equal(t.win.getComputedStyle(t.get("site-menu")).display, "flex", "menu");
+  t.equal(t.win.getComputedStyle(t.get("search-open")).display, "none", "search button");
+}, { width: 390 });
