@@ -114,7 +114,8 @@ h3 a:hover { text-decoration: underline; }
 .toast { padding: 0.85rem 1.3rem; border-radius: 99px; background: var(--ink); color: var(--page); font-weight: 600; }
 .to-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 9; border-color: #fff; }
 .to-top[hidden] { display: none; }
-.footer-links { display: grid; gap: 0.6rem; align-content: start; }
+.footer-links { display: grid; align-content: start; }
+.footer-links a { display: inline-flex; align-items: center; justify-self: start; min-height: 2.75rem; }
 
 /* ============ Search ============ */
 #search { width: min(40rem, calc(100% - 2rem)); margin-top: 10vh; }

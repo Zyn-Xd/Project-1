@@ -156,3 +156,8 @@ test("index.html", "without JavaScript the menu shows and script-only buttons hi
   t.equal(t.win.getComputedStyle(t.get("site-menu")).display, "flex", "menu");
   t.equal(t.win.getComputedStyle(t.get("search-open")).display, "none", "search button");
 }, { width: 390 });
+
+test("index.html", "buttons and footer links are big enough to tap", (t) => {
+  const small = t.all("button, .button, .footer-links a").filter((node) => node.offsetParent && node.getBoundingClientRect().height < 43.5);
+  t.equal(small.map((node) => node.textContent.trim()).join(), "", "too small");
+}, { width: 375 });
