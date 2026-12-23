@@ -144,6 +144,7 @@ function openEnquiry(title, message) {
   $("enquiry-title").textContent = title;
   $("enquiry-text").value = message;
   showError("enquiry-name", "enquiry-error", "");
+  showError("enquiry-text", "enquiry-text-error", "");
   dialog.showModal();
 }
 
@@ -161,7 +162,9 @@ dialog.addEventListener("click", (e) => e.target === dialog && dialog.close());
 $("enquiry-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const name = $("enquiry-name").value.trim();
-  if (!showError("enquiry-name", "enquiry-error", name ? "" : "Enter your name.")) return;
+  // Checked last to first, so focus lands on the first field with a problem.
+  const written = showError("enquiry-text", "enquiry-text-error", $("enquiry-text").value.trim() ? "" : "Write a short message.");
+  if (!showError("enquiry-name", "enquiry-error", name ? "" : "Enter your name.") || !written) return;
   const text = `Hello EdFin, my name is ${name}. ${$("enquiry-text").value.trim()}`;
   openWhatsApp(text);
   dialog.close();

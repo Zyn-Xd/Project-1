@@ -169,7 +169,8 @@
       </div>
       <div class="field">
         <label for="enquiry-text">Your message</label>
-        <textarea id="enquiry-text" rows="5" maxlength="1000" aria-describedby="enquiry-left"></textarea>
+        <textarea id="enquiry-text" rows="5" maxlength="1000" required aria-describedby="enquiry-text-error enquiry-left"></textarea>
+        <p class="error" id="enquiry-text-error" role="alert"></p>
         <p class="small" id="enquiry-left">Up to 1,000 characters.</p>
       </div>
       <button class="button" type="submit">Continue in WhatsApp</button>

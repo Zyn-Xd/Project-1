@@ -608,3 +608,12 @@ test("apply.html", "warns before a note gets too long", (t) => {
   t.set("apply-note", "short");
   t.equal(t.text("apply-note-left"), "Up to 500 characters.", "well under");
 });
+
+test("index.html", "does not send an empty WhatsApp message", (t) => {
+  t.click(t.one("[data-enquire]"));
+  t.set("enquiry-name", "Ada");
+  t.set("enquiry-text", "  ");
+  t.submit("enquiry-form");
+  t.equal(t.opened.length, 0, "messages");
+  t.equal(t.text("enquiry-text-error"), "Write a short message.", "error");
+});
