@@ -522,3 +522,11 @@ test("savings.html", "slider buttons move one month at a time", (t) => {
     t.equal(t.text(result), first, "result");
   })
 );
+
+test("loans.html", "prints every repayment", (t) => {
+  const schedule = t.one(".schedule");
+  t.win.dispatchEvent(new t.win.Event("beforeprint"));
+  t.ok(schedule.open, "schedule stays closed on paper");
+  t.win.dispatchEvent(new t.win.Event("afterprint"));
+  t.ok(!schedule.open, "schedule stays open after printing");
+});

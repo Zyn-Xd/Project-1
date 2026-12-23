@@ -13,3 +13,4 @@ tr { break-inside: avoid; }
 main .button, .carousel-buttons { display: none !important; }
 .fee-bar, .split-bar span, .split-key i, .progress, .progress span { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 .fee-year { break-inside: avoid; }
+.stepper button, .calc-terms, .text-button { display: none; }

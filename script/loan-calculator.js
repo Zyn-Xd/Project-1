@@ -113,6 +113,15 @@ if ($("calc-form")) {
     toast("Repayment schedule downloaded.");
   });
 
+  // Paper cannot be clicked, so the schedule opens for printing and closes again after.
+  const schedule = document.querySelector(".schedule");
+  let wasOpen = false;
+  addEventListener("beforeprint", () => {
+    wasOpen = schedule.open;
+    schedule.open = true;
+  });
+  addEventListener("afterprint", () => (schedule.open = wasOpen));
+
   // Printable tables and copied links open this page with values already chosen.
   fillFromAddress("loan-amount", "amount");
   fillFromAddress("loan-months", "months");
