@@ -120,3 +120,10 @@ test("index.html", "search answers a help question", (t) => {
   const link = t.one("#search-results a");
   t.ok(link.getAttribute("href").endsWith("help.html#when-is-the-branch-open"), link.getAttribute("href"));
 });
+
+test("index.html", "search forgives a spelling mistake", (t) => {
+  t.click("search-open");
+  t.set("search-input", "shcool feees");
+  t.ok(t.text("search-count").includes("school fees"), t.text("search-count"));
+  t.ok(t.text("search-results").includes("EdFin Wise"), "EdFin Wise missing");
+});
