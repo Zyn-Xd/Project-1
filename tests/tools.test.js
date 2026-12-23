@@ -580,3 +580,14 @@ test("apply.html?product=kolo", "each step says how far along it is", (t) => {
   t.submit("apply-form");
   t.ok(t.doc.activeElement.textContent.startsWith("Step 2 of 4"), t.doc.activeElement.textContent);
 });
+
+test("apply.html?product=kolo", "a finished step can be opened again", (t) => {
+  t.submit("apply-form");
+  t.set("apply-amount", "50000");
+  t.submit("apply-form");
+  const done = t.all("#apply-progress button");
+  t.equal(done.map((button) => button.textContent).join(), "Product,Amount", "finished steps");
+  t.click(done[0]);
+  t.ok(!t.one("[data-step]").hidden, "first step did not open");
+  t.equal(t.get("apply-amount").value, "50000", "amount");
+});

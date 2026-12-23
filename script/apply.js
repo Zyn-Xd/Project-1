@@ -3,6 +3,7 @@
 if ($("apply-form")) {
   const steps = [...document.querySelectorAll("[data-step]")];
   const marks = [...$("apply-progress").children];
+  const names = marks.map((mark) => mark.textContent);
   let current = 0;
 
   const wanted = new URLSearchParams(location.search).get("product");
@@ -81,6 +82,10 @@ if ($("apply-form")) {
     steps.forEach((step, i) => (step.hidden = i !== index));
     marks.forEach((mark, i) => {
       mark.classList.toggle("is-done", i < index);
+      // A finished step becomes a button, so an answer can be changed without pressing Back.
+      const button = el("button", { type: "button", className: "text-button", textContent: names[i] });
+      button.addEventListener("click", () => show(i));
+      mark.replaceChildren(i < index ? button : names[i]);
       i === index ? mark.setAttribute("aria-current", "step") : mark.removeAttribute("aria-current");
     });
     $("apply-back").hidden = index === 0;
