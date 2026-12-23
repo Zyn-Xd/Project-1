@@ -4,7 +4,9 @@ if ($("calc-form")) {
   function loan() {
     const amount = readMoney($("loan-amount"));
     const time = Number($("loan-months").value);
-    const yearly = Math.min(Math.max(Number($("loan-rate").value) || 0, 0), 200);
+    // Some lenders quote interest by the month. Twelve of those make the yearly rate.
+    const scale = $("loan-per").value === "month" ? 12 : 1;
+    const yearly = Math.min(Math.max((Number($("loan-rate").value) || 0) * scale, 0), 200);
     const rate = yearly / 100 / 12;
     const monthly = rate ? (amount * rate) / (1 - Math.pow(1 + rate, -time)) : amount / time;
     const fees = readMoney($("loan-fees"));
@@ -38,7 +40,8 @@ if ($("calc-form")) {
   function updateLoan() {
     const l = loan();
     const typed = $("loan-rate").valueAsNumber;
-    showError("loan-rate", "loan-rate-error", typed >= 0 && typed <= 200 ? "" : "Enter a rate from 0 to 200.", false);
+    const highest = $("loan-per").value === "month" ? 16 : 200;
+    showError("loan-rate", "loan-rate-error", typed >= 0 && typed <= highest ? "" : `Enter a rate from 0 to ${highest}.`, false);
     const interest = Math.round(l.repaid) - l.amount;
     $("loan-months-out").textContent = months(l.time);
     $("calc-month").textContent = naira(l.monthly);
@@ -89,10 +92,11 @@ if ($("calc-form")) {
   fillFromAddress("loan-amount", "amount");
   fillFromAddress("loan-months", "months");
   fillFromAddress("loan-rate", "rate");
+  if (new URLSearchParams(location.search).get("per") === "month") $("loan-per").value = "month";
   fillFromAddress("loan-fees", "fees");
   $("calc-link").addEventListener("click", () => {
     const l = loan();
-    copyLink({ amount: l.amount, months: l.time, rate: l.yearly, ...(l.fees && { fees: l.fees }) }, "calculator");
+    copyLink({ amount: l.amount, months: l.time, rate: Number($("loan-rate").value), ...($("loan-per").value === "month" && { per: "month" }), ...(l.fees && { fees: l.fees }) }, "calculator");
   });
   $("calc-form").addEventListener("input", updateLoan);
   updateLoan();

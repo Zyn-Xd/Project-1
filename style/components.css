@@ -267,3 +267,4 @@ h3 a:hover { text-decoration: underline; }
 .terms dt { font-size: 1.2rem; font-weight: 700; }
 .terms dd { max-width: 60ch; }
 @media (max-width: 50rem) { .terms div { grid-template-columns: 1fr; } }
+.field-pair { display: grid; grid-template-columns: 1fr minmax(8rem, 0.6fr); gap: 0.5rem; }

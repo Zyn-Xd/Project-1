@@ -456,3 +456,16 @@ test("loans.html", "links to the printable table only when it matches", (t) => {
 test("tables/loan-500000.html?show=12 months", "opens the tab in the address", (t) => {
   t.equal(t.one("[role=tab][aria-selected=true]").textContent, "12 months", "tab");
 });
+
+test("loans.html", "accepts a rate quoted by the month", (t) => {
+  const yearly = t.text("calc-month");
+  t.set("loan-rate", "2");
+  t.set("loan-per", "month");
+  t.equal(t.text("calc-month"), yearly, "2% a month against 24% a year");
+  t.set("loan-rate", "17");
+  t.equal(t.text("loan-rate-error"), "Enter a rate from 0 to 16.", "error");
+});
+
+test("loans.html?amount=500000&months=12&rate=2&per=month", "opens a shared monthly rate", (t) => {
+  t.equal(t.text("calc-month"), "₦47,280", "repayment");
+});
