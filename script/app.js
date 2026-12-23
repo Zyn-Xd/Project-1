@@ -178,61 +178,6 @@ if ($("planner-form")) {
   });
 }
 
-/* ---------- Loan calculator ---------- */
-
-if ($("calc-form")) {
-  function loan() {
-    const amount = readMoney($("loan-amount"));
-    const time = Number($("loan-months").value);
-    const yearly = Math.min(Math.max(Number($("loan-rate").value) || 0, 0), 200);
-    const rate = yearly / 100 / 12;
-    const monthly = rate ? (amount * rate) / (1 - Math.pow(1 + rate, -time)) : amount / time;
-    return { amount, time, yearly, rate, monthly, total: monthly * time };
-  }
-
-  function updateLoan() {
-    const l = loan();
-    const interest = Math.round(l.total) - l.amount;
-    $("loan-months-out").textContent = months(l.time);
-    $("calc-month").textContent = naira(l.monthly);
-    $("calc-loan").textContent = naira(l.amount);
-    $("calc-interest").textContent = naira(interest);
-    $("calc-total").textContent = naira(l.total);
-    $("split-loan").style.flexGrow = l.amount || 1;
-    $("split-interest").style.flexGrow = interest;
-
-    let balance = l.amount;
-    const rows = [];
-    for (let month = 1; month <= l.time; month++) {
-      const charged = balance * l.rate;
-      balance = Math.max(balance + charged - l.monthly, 0);
-      const row = document.createElement("tr");
-      [month, naira(l.monthly), naira(charged), naira(balance)].forEach((value) => {
-        row.insertCell().textContent = value;
-      });
-      rows.push(row);
-    }
-    $("schedule-rows").replaceChildren(...rows);
-  }
-  // Printable tables link here with ?amount= and ?months= already chosen.
-  const linked = new URLSearchParams(location.search);
-  if (Number(linked.get("amount")) > 0) $("loan-amount").value = Math.floor(Number(linked.get("amount"))).toLocaleString("en-NG");
-  if (Number(linked.get("months")) > 0) $("loan-months").value = linked.get("months");
-  $("calc-form").addEventListener("input", updateLoan);
-  updateLoan();
-  $("calc-form").addEventListener("submit", (e) => e.preventDefault());
-  $("calc-ask").addEventListener("click", (e) => {
-    e.preventDefault();
-    const l = loan();
-    openEnquiry(
-      "Ask about a loan",
-      l.amount
-        ? `I would like to borrow ${naira(l.amount)} and repay it over ${months(l.time)}. What interest rate and fees would apply?`
-        : "I would like to ask about a loan. What interest rate and fees apply?"
-    );
-  });
-}
-
 /* ---------- Referral code ---------- */
 
 if ($("copy-code")) {
