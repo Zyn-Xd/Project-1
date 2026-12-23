@@ -33,6 +33,8 @@ if ($("planner-form")) {
     // Counts the savings needed to reach half the goal.
     const half = p.left ? Math.ceil((p.goal / 2 - p.saved) / p.monthly) : 0;
     $("plan-half").textContent = half > 0 && p.time > 2 ? `You would be halfway in ${monthFromNow(half - 1)}.` : "";
+    $("plan-table").hidden = !EDFIN_TABLES.savings.includes(p.left);
+    $("plan-table").firstElementChild.href = `${ROOT}tables/savings-${p.left}.html`;
     $("plan-bar").style.width = p.percent + "%";
     $("plan-progress").textContent = `You have ${p.percent}% of your goal so far.`;
   }

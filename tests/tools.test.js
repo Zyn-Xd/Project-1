@@ -539,3 +539,9 @@ test("savings.html", "names the halfway month", (t) => {
   t.set("saved", "400000");
   t.equal(t.text("plan-half"), "", "already past halfway");
 });
+
+test("savings.html", "links to a printable table for the amount left", (t) => {
+  t.ok(t.get("plan-table").hidden, "links to a table that does not exist");
+  t.set("saved", "100000");
+  t.ok(!t.get("plan-table").hidden && t.one("#plan-table a").href.endsWith("tables/savings-500000.html"), t.one("#plan-table a").href);
+});
