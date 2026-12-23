@@ -293,3 +293,12 @@ test("fees.html?fee=60000&children=3&start=2", "opens a shared fees plan", async
 test("fees.html?children=99", "ignores a choice the menu does not have", (t) => {
   t.equal(t.get("fees-children").value, "2", "children");
 });
+
+test("compare.html", "explains the limit of three and clears the choices", (t) => {
+  const boxes = t.all("#compare-rows input");
+  boxes.slice(0, 3).forEach((box) => t.click(box));
+  t.ok(t.text("compare-picked").includes("Untick one"), t.text("compare-picked"));
+  t.click("compare-clear");
+  t.equal(t.all("#compare-side article").length, 0, "products left");
+  t.ok(!boxes[4].disabled, "boxes stay disabled");
+});

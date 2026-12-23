@@ -15,10 +15,13 @@ if ($("compare-rows")) {
   const showSide = () => {
     const picked = boxes.filter((box) => box.checked).map((box) => EDFIN_PRODUCTS.find((p) => p.id === box.value));
     boxes.forEach((box) => (box.disabled = picked.length === 3 && !box.checked));
-    if (!picked.length) {
-      $("compare-side").replaceChildren(el("p", { textContent: "Tick up to three products to compare them here." }));
-      return;
-    }
+    $("compare-clear").hidden = !picked.length;
+    $("compare-picked").textContent = [
+      "Tick up to three products to compare them here.",
+      `Comparing ${picked[0]?.name}. Pick one or two more.`,
+      "Comparing two products. You can pick one more.",
+      "Comparing three products. Untick one to change it.",
+    ][picked.length];
     const list = (items) => el("ul", {}, ...items.map((item) => el("li", { textContent: item })));
     $("compare-side").replaceChildren(
       ...picked.map((p) =>
@@ -39,6 +42,11 @@ if ($("compare-rows")) {
     );
   };
 
+  $("compare-clear").addEventListener("click", () => {
+    boxes.forEach((box) => (box.checked = false));
+    showSide();
+    boxes.find((box) => !box.closest("tr").hidden).focus();
+  });
   filters.forEach((button) => button.addEventListener("click", () => filter(button.dataset.kind)));
   boxes.forEach((box) => box.addEventListener("change", showSide));
   filter("all");

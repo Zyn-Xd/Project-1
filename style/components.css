@@ -270,3 +270,5 @@ h3 a:hover { text-decoration: underline; }
 
 /* Matching words in search results: underlined, so the mark does not rely on colour. */
 .search-results mark { background: none; color: inherit; text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 0.15em; text-underline-offset: 0.2em; }
+.compare-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; margin-top: 2rem; }
+.compare-bar + .compare-side { margin-top: 1.25rem; }
