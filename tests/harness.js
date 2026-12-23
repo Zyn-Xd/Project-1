@@ -71,7 +71,7 @@ async function runTests() {
   for (const item of chosen) {
     try {
       const t = await openPage(item.page, item.options);
-      await item.run(t);
+      await Promise.race([item.run(t), wait(10000).then(() => Promise.reject(new Error("took longer than 10 seconds")))]);
       if (t.errors.length) throw new Error("page error: " + t.errors.join("; "));
       lines.push(`ok    ${item.page}: ${item.name}`);
     } catch (error) {

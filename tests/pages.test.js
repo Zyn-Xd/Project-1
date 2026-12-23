@@ -62,11 +62,11 @@ test("index.html", "phone menu closes when focus or a tap goes elsewhere", (t) =
   t.ok(!t.get("site-menu").classList.contains("is-open"), "menu stays open after a tap");
 }, { width: 390 });
 
-test("index.html", "phone menu resets when the window widens", async (t) => {
+test("index.html", "phone menu resets when the window widens", (t) => {
   t.click(t.one(".menu-button"));
   t.win.frameElement.style.width = "1280px";
-  // The browser reports the new width when it next draws the page.
-  await new Promise((done) => t.win.requestAnimationFrame(() => t.win.requestAnimationFrame(done)));
+  // Sent by hand, because a browser without a window may not draw a frame in time.
+  t.win.dispatchEvent(new t.win.Event("resize"));
   t.equal(t.one(".menu-button").getAttribute("aria-expanded"), "false", "expanded");
 }, { width: 390 });
 
