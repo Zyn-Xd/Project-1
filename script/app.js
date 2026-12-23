@@ -41,11 +41,31 @@ document.querySelectorAll("[data-money]").forEach((input) => {
 });
 
 // Screen readers announce sliders as "9 months" instead of "9".
+const describeSlider = (slider) => slider.setAttribute("aria-valuetext", months(Number(slider.value)));
 document.querySelectorAll("input[type=range]").forEach((slider) => {
-  const describe = () => slider.setAttribute("aria-valuetext", months(Number(slider.value)));
-  slider.addEventListener("input", describe);
-  describe();
+  slider.addEventListener("input", () => describeSlider(slider));
+  describeSlider(slider);
 });
+
+// Copies a link that opens this page with the same numbers filled in.
+async function copyLink(values, id) {
+  const link = new URL(location.href);
+  link.search = new URLSearchParams(values);
+  link.hash = id;
+  try {
+    await navigator.clipboard.writeText(link.href);
+    toast("Link copied.");
+  } catch {
+    prompt("Copy this link:", link.href);
+  }
+}
+// Fills a field from the page address, such as ?amount=500000.
+function fillFromAddress(id, name) {
+  const value = Number(new URLSearchParams(location.search).get(name) || NaN);
+  if (!(value >= 0)) return;
+  $(id).value = $(id).hasAttribute("data-money") ? Math.floor(value).toLocaleString("en-NG") : value;
+  if ($(id).type === "range") describeSlider($(id));
+}
 
 /* ---------- Phone menu ---------- */
 

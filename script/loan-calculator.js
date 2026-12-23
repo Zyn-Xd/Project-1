@@ -80,10 +80,15 @@ if ($("calc-form")) {
     toast("Repayment schedule downloaded.");
   });
 
-  // Printable tables link here with ?amount= and ?months= already chosen.
-  const linked = new URLSearchParams(location.search);
-  if (Number(linked.get("amount")) > 0) $("loan-amount").value = Math.floor(Number(linked.get("amount"))).toLocaleString("en-NG");
-  if (Number(linked.get("months")) > 0) $("loan-months").value = linked.get("months");
+  // Printable tables and copied links open this page with values already chosen.
+  fillFromAddress("loan-amount", "amount");
+  fillFromAddress("loan-months", "months");
+  fillFromAddress("loan-rate", "rate");
+  fillFromAddress("loan-fees", "fees");
+  $("calc-link").addEventListener("click", () => {
+    const l = loan();
+    copyLink({ amount: l.amount, months: l.time, rate: l.yearly, ...(l.fees && { fees: l.fees }) }, "calculator");
+  });
   $("calc-form").addEventListener("input", updateLoan);
   updateLoan();
   $("calc-form").addEventListener("submit", (e) => e.preventDefault());

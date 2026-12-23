@@ -209,3 +209,15 @@ test("loans.html", "shows what an extra payment saves", (t) => {
   t.set("loan-rate", "0");
   t.ok(t.text("loan-extra-note").includes("₦0 in interest"), "saves interest on an interest-free loan");
 });
+
+test("loans.html?amount=300000&months=10&rate=18&fees=2500", "opens a shared calculation", async (t) => {
+  t.equal(t.text("calc-loan"), "₦300,000", "loan");
+  t.equal(t.get("loan-rate").value, "18", "rate");
+  t.equal(t.text("calc-fees"), "₦2,500", "fees");
+  t.equal(t.get("loan-months").getAttribute("aria-valuetext"), "10 months", "slider");
+  let copied;
+  Object.defineProperty(t.win.navigator, "clipboard", { value: { writeText: async (text) => (copied = text) } });
+  t.click("calc-link");
+  await t.wait(20);
+  t.ok(copied.endsWith("?amount=300000&months=10&rate=18&fees=2500#calculator"), copied);
+});
