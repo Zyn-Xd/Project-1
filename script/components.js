@@ -55,6 +55,7 @@ const themeButton = $("theme-toggle");
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
   themeButton.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+  document.querySelector("meta[name=theme-color]").content = theme === "dark" ? "#0c1611" : "#0d3b2a";
   // Colours the browser's own controls and scroll bars to match.
   document.querySelector("meta[name=color-scheme]").content = theme;
 }

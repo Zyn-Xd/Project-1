@@ -224,3 +224,10 @@ test("loans.html", "buttons that need JavaScript hide without it", (t) => {
   t.doc.documentElement.classList.remove("js");
   ["calc-link", "schedule-download", "theme-toggle"].forEach((id) => t.equal(t.win.getComputedStyle(t.get(id)).display, "none", id));
 });
+
+test("index.html", "the phone's address bar follows the theme", (t) => {
+  const bar = t.one("meta[name=theme-color]");
+  t.equal(bar.content, "#0d3b2a", "light");
+  t.click("theme-toggle");
+  t.equal(bar.content, "#0c1611", "dark");
+}, { storage: { "edfin-theme": "light" } });
