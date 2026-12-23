@@ -1,0 +1,142 @@
+/* Checks for the calculators, planners, forms and demo account. */
+
+const money = (text) => Number(text.replace(/[^\d]/g, ""));
+
+/* ---------- Loan calculator ---------- */
+
+test("loans.html", "works out a repayment", (t) => {
+  t.set("loan-amount", "500,000");
+  t.set("loan-months", "12");
+  t.set("loan-rate", "24");
+  t.equal(t.text("calc-month"), "₦47,280", "monthly");
+  t.equal(t.text("calc-total"), "₦567,358", "total");
+  t.equal(t.get("schedule-rows").rows.length, 12, "months listed");
+  t.equal(t.get("schedule-rows").rows[11].lastElementChild.textContent, "₦0", "last balance");
+});
+
+test("loans.html", "handles a loan with no interest", (t) => {
+  t.set("loan-amount", "120000");
+  t.set("loan-months", "12");
+  t.set("loan-rate", "0");
+  t.equal(t.text("calc-month"), "₦10,000", "monthly");
+  t.equal(t.text("calc-interest"), "₦0", "interest");
+});
+
+test("loans.html?amount=250000&months=6", "reads the amount and time from the address", (t) => {
+  t.equal(t.text("calc-loan"), "₦250,000", "loan");
+  t.equal(t.text("loan-months-out"), "6 months", "time");
+});
+
+/* ---------- Savings planner ---------- */
+
+test("savings.html", "splits a goal into monthly savings", (t) => {
+  t.set("goal", "1,000");
+  t.set("saved", "0");
+  t.set("goal-months", "10");
+  t.equal(t.text("plan-month"), "₦100", "monthly");
+  t.set("saved", "1,000");
+  t.ok(t.text("plan-note").includes("already have enough"), "reached goal is not noticed");
+});
+
+/* ---------- School fees planner ---------- */
+
+const balances = (t) => t.all(".fee-left").map((node) => Number(node.textContent.replace(/[^\d-]/g, "")));
+
+test("fees.html", "covers every term and ends at zero", (t) => {
+  t.equal(t.text("fees-month"), "₦50,000", "monthly");
+  t.equal(balances(t).length, 12, "months");
+  t.ok(balances(t).every((left) => left >= 0), "a balance fell below zero");
+  t.equal(balances(t)[11], 0, "last balance");
+});
+
+/* ---------- Finder, compare and help ---------- */
+
+test("index.html", "finder shows three products for each choice", (t) => {
+  t.all("[data-audience]").forEach((choice) => {
+    t.click(choice);
+    t.equal(t.get("finder-results").querySelectorAll("a[href*='products/']").length, 3, choice.dataset.audience);
+  });
+});
+
+test("compare.html", "filters, and compares up to three products", (t) => {
+  t.click(t.one("[data-kind=savings]"));
+  t.equal(t.text("compare-count"), "Showing 4 of 11 products", "count");
+  const boxes = t.all("#compare-rows input");
+  boxes.slice(0, 3).forEach((box) => t.click(box));
+  t.equal(t.all("#compare-side article").length, 3, "products side by side");
+  t.ok(boxes[4].disabled, "a fourth product can be picked");
+});
+
+test("help.html", "filters questions", (t) => {
+  t.set("help-filter", "school fees");
+  t.ok(t.all(".help-group details:not([hidden])").length > 0, "no questions found");
+  t.set("help-filter", "qqqq");
+  t.ok(!t.get("help-empty").hidden, "empty message is hidden");
+});
+
+/* ---------- Forms ---------- */
+
+test("apply.html", "checks each step and prepares a message", (t) => {
+  t.submit("apply-form");
+  t.ok(t.text("apply-product-error"), "missing product is accepted");
+  t.click(t.one("[value=wise]"));
+  t.submit("apply-form");
+  t.submit("apply-form");
+  t.ok(t.text("apply-amount-error"), "missing amount is accepted");
+  t.set("apply-amount", "250,000");
+  t.submit("apply-form");
+  t.set("apply-name", "Ada");
+  t.submit("apply-form");
+  t.ok(t.text("apply-preview").includes("₦250,000"), "amount missing from the message");
+  t.submit("apply-form");
+  t.ok(t.opened[0].includes("EdFin Wise"), "WhatsApp message is wrong");
+});
+
+test("contact.html", "asks for the fields it needs", (t) => {
+  t.submit("contact-form");
+  t.ok(t.text("email-error"), "missing email is accepted");
+  t.ok(t.text("phone-error"), "missing phone is accepted");
+  t.ok(t.text("message-error"), "missing message is accepted");
+});
+
+test("contact.html", "payment request needs an amount", (t) => {
+  t.submit("pay-form");
+  t.ok(t.text("pay-error"), "missing amount is accepted");
+  t.set("pay-amount", "5000");
+  t.submit("pay-form");
+  t.ok(t.get("enquiry").open, "enquiry did not open");
+  t.ok(t.get("enquiry-text").value.includes("₦5,000"), "amount missing");
+});
+
+/* ---------- Demo account ---------- */
+
+test("dashboard.html", "totals agree with the transactions", async (t) => {
+  for (const account of ["wealth", "kolo"]) {
+    for (const month of ["all", "2026-09"]) {
+      t.set("dash-account", account);
+      t.set("dash-month", month);
+      const rows = t.win.periodRows();
+      const change = rows.reduce((sum, row) => sum + row.amount, 0);
+      t.equal(rows[0].balance - rows[0].amount + change, rows.at(-1).balance, `${account} ${month} balance`);
+      t.equal(Number(t.get("dash-in").dataset.value) - Number(t.get("dash-out").dataset.value), change, `${account} ${month} change`);
+      t.equal(t.get("dash-rows").rows.length, rows.length, `${account} ${month} rows`);
+    }
+  }
+});
+
+/* ---------- Printable tables ---------- */
+
+test("tables/loan-500000.html", "every schedule ends at zero", (t) => {
+  t.all(".tab-panel").forEach((panel) => t.equal(panel.querySelector("tbody").lastElementChild.lastElementChild.textContent, "₦0", panel.dataset.tab));
+});
+
+test("tables/fees-100000.html", "each fees plan adds up", (t) => {
+  t.all("tbody").forEach((body, i) => {
+    let left = 0;
+    [...body.rows].forEach((row) => {
+      const [, saved, due, after] = [...row.cells].map((cell) => money(cell.textContent));
+      left += saved - due;
+      t.ok(Math.abs(left - after) <= 6, `plan ${i + 1}, ${row.cells[0].textContent}`);
+    });
+  });
+});
