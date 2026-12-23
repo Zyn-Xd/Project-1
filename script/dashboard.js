@@ -274,8 +274,18 @@ function drawAll() {
   drawTable();
 }
 
-$("dash-account").addEventListener("change", drawAll);
-$("dash-month").addEventListener("change", drawAll);
+// The address remembers the account and period, so a reload shows the same view.
+const DASH_FIELDS = { account: "dash-account", month: "dash-month" };
+Object.entries(DASH_FIELDS).forEach(([name, id]) => {
+  const wanted = new URLSearchParams(location.search).get(name);
+  if ([...$(id).options].some((option) => option.value === wanted)) $(id).value = wanted;
+  $(id).addEventListener("change", () => {
+    const address = new URL(location.href);
+    address.searchParams.set(name, $(id).value);
+    history.replaceState(null, "", address.href);
+    drawAll();
+  });
+});
 $("dash-search").addEventListener("input", drawTable);
 $("dash-type").addEventListener("change", drawTable);
 let lastWidth = $("dash-line").clientWidth;

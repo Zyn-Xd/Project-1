@@ -699,3 +699,10 @@ test("compare.html?pick=wise,asset,flow", "asks about the compared products", (t
   t.click("compare-ask");
   t.equal(t.get("enquiry-text").value, "I am choosing between EdFin Wise, EdFin Asset and EdFin Flow. Which would suit me?", "message");
 });
+
+test("dashboard.html?account=kolo&month=2026-10", "opens the account and period in the address", (t) => {
+  t.equal(t.get("dash-account").value, "kolo", "account");
+  t.equal(t.get("dash-month").value, "2026-10", "period");
+  t.set("dash-month", "2026-11");
+  t.ok(t.win.location.search.includes("month=2026-11"), t.win.location.search);
+});
