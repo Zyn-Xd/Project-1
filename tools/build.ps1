@@ -300,9 +300,12 @@ Save-Page 'tables/index.html' 'Printable loan and savings tables | EdFin' 'Look 
 
 # ---------- Check every local link, then count lines ----------
 $pages = Get-ChildItem $site -Recurse -Filter *.html | Where-Object { $_.FullName -notlike "$tools*" -and $_.FullName -notlike "$site\tests\*" -and $_.FullName -notlike "$site\style\*" }
-$seen = @{}; $bad = 0; $ids = @{}
+$seen = @{}; $bad = 0; $titles = @{}
 foreach ($f in $pages) {
   $text = Read-Text $f.FullName
+  $title = [regex]::Match($text, '<title>(.*?)</title>').Groups[1].Value
+  if (-not $title -or $text -notmatch '<meta name="description" content="[^"]') { Write-Output "Missing title or description in $($f.Name)"; $bad++ }
+  if ($titles.ContainsKey($title)) { Write-Output "$($f.Name) has the same title as $($titles[$title])"; $bad++ } else { $titles[$title] = $f.Name }
   if ($text -match '\{\{') { Write-Output "Unfilled slot in $($f.Name)"; $bad++ }
   foreach ($m in [regex]::Matches($text, '<img[^>]*>')) {
     if ($m.Value -notmatch ' alt="' -or $m.Value -notmatch ' width="\d' -or $m.Value -notmatch ' height="\d') { Write-Output "Image without alt text or a size in $($f.Name): $($m.Value)"; $bad++ }
