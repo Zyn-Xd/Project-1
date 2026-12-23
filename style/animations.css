@@ -14,7 +14,7 @@
 /* ============ Opening ============ */
 .hero h1, .page-top h1 { animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .hero-copy p, .page-top p { animation: rise 0.7s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.hero .actions, .page-top .button { animation: rise 0.7s 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.hero .actions, .page-top .actions, .page-top .button:not(.actions *) { animation: rise 0.7s 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
 .hero-photo { overflow: hidden; }
 .hero-photo img { animation: photo-settle 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .page-top-grid img { animation: photo-open 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }

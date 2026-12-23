@@ -98,7 +98,7 @@ foreach ($p in $products) {
   $related = foreach ($o in ($products | Where-Object { $_.id -ne $p.id } | Sort-Object { $_.kind -ne $p.kind })) {
     "            <li>`n              <img src=`"./assets/image/$($o.image)`" alt=`"`" loading=`"lazy`" />`n              <h3><a href=`"./products/$($o.id).html`">$(Protect-Html $o.name)</a></h3>`n              <p>$(Protect-Html $o.lead)</p>`n            </li>"
   }
-  $body = $template.Replace('{{tool}}', $toolFor[$p.kind]).Replace('{{name}}', (Protect-Html $p.name)).Replace('{{lead}}', (Protect-Html $p.lead)).Replace('{{image}}', $p.image).Replace('{{alt}}', (Protect-Html $p.alt)).Replace('{{parent}}', $parents[$p.kind][0]).Replace('{{parentname}}', $parents[$p.kind][1]).Replace('{{uses}}', (Get-Items $p.uses)).Replace('{{who}}', (Get-Items $p.who)).Replace('{{ask}}', (Get-Items $p.ask)).Replace('{{related}}', ($related -join "`n"))
+  $body = $template.Replace('{{id}}', $p.id).Replace('{{tool}}', $toolFor[$p.kind]).Replace('{{name}}', (Protect-Html $p.name)).Replace('{{lead}}', (Protect-Html $p.lead)).Replace('{{image}}', $p.image).Replace('{{alt}}', (Protect-Html $p.alt)).Replace('{{parent}}', $parents[$p.kind][0]).Replace('{{parentname}}', $parents[$p.kind][1]).Replace('{{uses}}', (Get-Items $p.uses)).Replace('{{who}}', (Get-Items $p.who)).Replace('{{ask}}', (Get-Items $p.ask)).Replace('{{related}}', ($related -join "`n"))
   Save-Page "products/$($p.id).html" "$(Protect-Html $p.name) | EdFin" (Protect-Html $p.lead) $body
 }
 

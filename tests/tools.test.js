@@ -308,3 +308,7 @@ test("compare.html?pick=wise,asset", "opens with the products in the address", (
   t.click(t.one("#compare-rows [value=wise]"));
   t.ok(t.win.location.search.endsWith("pick=asset"), t.win.location.search);
 });
+
+test("products/asset.html", "links to a comparison", (t) => {
+  t.ok(t.one("a[href$='compare.html?pick=asset']"), "link is missing");
+});
