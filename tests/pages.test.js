@@ -63,3 +63,11 @@ test("index.html", "phone menu resets when the window widens", async (t) => {
   await new Promise((done) => t.win.requestAnimationFrame(() => t.win.requestAnimationFrame(done)));
   t.equal(t.one(".menu-button").getAttribute("aria-expanded"), "false", "expanded");
 }, { width: 390 });
+
+test("products/kolo.html", "menu shows the section a product belongs to", (t) => {
+  t.equal(t.one(".site-menu [aria-current]").textContent, "Savings", "section");
+});
+
+test("fees.html", "footer shows the current page", (t) => {
+  t.equal(t.one(".footer-links [aria-current=page]").textContent, "School fees planner", "page");
+});
