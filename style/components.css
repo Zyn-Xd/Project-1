@@ -229,6 +229,10 @@ h3 a:hover { text-decoration: underline; }
   .table-scroll { max-height: none; overflow: visible; }
   th { position: static; }
   tr { break-inside: avoid; }
+  /* Calculators print their numbers, not their buttons. Bars need their colour to show. */
+  main .button, .carousel-buttons { display: none !important; }
+  .fee-bar, .split-bar span, .split-key i, .progress, .progress span { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .fee-year { break-inside: avoid; }
 }
 
 /* ============ Photo positions and credits ============ */
