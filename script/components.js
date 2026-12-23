@@ -172,6 +172,9 @@ document.querySelectorAll("[data-carousel]").forEach((carousel) => {
   next.addEventListener("click", () => step(1));
   track.addEventListener("scroll", update, { passive: true });
   new ResizeObserver(update).observe(track);
+  // Several "Next" buttons would sound the same, so each one names its list.
+  back.setAttribute("aria-label", `Previous: ${track.getAttribute("aria-label")}`);
+  next.setAttribute("aria-label", `Next: ${track.getAttribute("aria-label")}`);
   carousel.append(el("div", { className: "carousel-buttons" }, back, next));
   update();
 });

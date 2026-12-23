@@ -146,3 +146,7 @@ test("index.html", "search finds a printable table by amount", (t) => {
 test("contact.html", "links that open a new tab say so", (t) => {
   t.all("a[target=_blank]").forEach((link) => t.ok(link.textContent.includes("new tab"), link.href));
 });
+
+test("products/kolo.html", "carousel buttons name their list", (t) => {
+  t.equal(t.all(".carousel-buttons button")[1].getAttribute("aria-label"), "Next: Other products", "name");
+});
