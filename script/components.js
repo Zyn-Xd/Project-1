@@ -278,6 +278,15 @@ addEventListener("afterprint", () => {
   document.querySelector(".print-this")?.classList.remove("print-this");
 });
 
+// Downloads the tables on show. Amounts become plain numbers, so a spreadsheet can add them up.
+document.querySelector("[data-table-csv]")?.addEventListener("click", () => {
+  const value = (text) => (/^(₦[\d,]+|\d+)$/.test(text) ? Number(text.replace(/\D/g, "")) : text);
+  const tables = [...document.querySelectorAll("main table")].filter((table) => !table.closest("[hidden]"));
+  const rows = tables.flatMap((table) => [[table.caption.textContent.trim()], ...[...table.rows].map((row) => [...row.cells].map((cell) => value(cell.textContent.trim()))), []]);
+  downloadCsv(location.pathname.split("/").pop().replace(".html", ".csv"), rows);
+  toast("Table downloaded.");
+});
+
 document.querySelectorAll("[data-picker]").forEach((form) => {
   form.addEventListener("submit", (e) => {
     e.preventDefault();

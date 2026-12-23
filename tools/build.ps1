@@ -181,6 +181,7 @@ for ($i = 0; $i -lt $loanAmounts.Count; $i++) {
         <div class="actions">
           <a class="button button-lime" href="./loans.html?amount=$a#calculator">Use my own rate</a>
           <button class="button button-outline" type="button" data-print>Print this page</button>
+          <button class="button button-outline needs-js" type="button" data-table-csv>Download as CSV</button>
         </div>
       </div>
     </section>
@@ -224,6 +225,7 @@ for ($i = 0; $i -lt $goalAmounts.Count; $i++) {
         <div class="actions">
           <a class="button button-lime" href="./savings.html?goal=$a&amp;saved=0#planner">Plan this goal</a>
           <button class="button button-outline" type="button" data-print>Print this page</button>
+          <button class="button button-outline needs-js" type="button" data-table-csv>Download as CSV</button>
         </div>
       </div>
     </section>
@@ -254,6 +256,7 @@ for ($i = 0; $i -lt $feeAmounts.Count; $i++) {
         <div class="actions">
           <a class="button button-lime" href="./fees.html?fee=$a&amp;children=1#fees-planner">Plan with my own fees</a>
           <button class="button button-outline" type="button" data-print>Print this page</button>
+          <button class="button button-outline needs-js" type="button" data-table-csv>Download as CSV</button>
         </div>
       </div>
     </section>

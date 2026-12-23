@@ -729,3 +729,14 @@ test("dashboard.html", "six months add up to the totals", (t) => {
   t.equal(column(1), Number(t.get("dash-in").dataset.value), "money in");
   t.equal(column(2), Number(t.get("dash-out").dataset.value), "money out");
 });
+
+test("tables/loan-500000.html?show=6 months", "downloads the tables on show as numbers", (t) => {
+  let name, rows;
+  t.win.downloadCsv = (file, list) => ([name, rows] = [file, list]);
+  t.click(t.one("[data-table-csv]"));
+  t.equal(name, "loan-500000.csv", "file name");
+  t.ok(rows[0][0].startsWith("6 months"), rows[0][0]);
+  t.equal(rows[1].join(), "Month,Repayment,Interest,Loan repaid,Left to repay", "headings");
+  t.equal(rows[2].slice(0, 3).join(), "1,89263,10000", "first month");
+  t.equal(rows.length, 9 + 39, "rows for the chosen tab and the rates table");
+});
