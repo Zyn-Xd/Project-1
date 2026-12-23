@@ -545,3 +545,10 @@ test("savings.html", "links to a printable table for the amount left", (t) => {
   t.set("saved", "100000");
   t.ok(!t.get("plan-table").hidden && t.one("#plan-table a").href.endsWith("tables/savings-500000.html"), t.one("#plan-table a").href);
 });
+
+test("fees.html", "names the first payment", (t) => {
+  t.set("fees-extra", "15000");
+  t.equal(t.text("fees-first"), "First payment: ₦230,000 in September.", "September");
+  t.set("fees-start", "5");
+  t.equal(t.text("fees-first"), "First payment: ₦200,000 in January.", "January");
+});

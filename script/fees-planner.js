@@ -28,6 +28,8 @@ if ($("fees-form")) {
     const p = feePlan();
     $("fees-month").textContent = naira(p.monthly);
     $("fees-note").textContent = p.fee && p.saved >= p.total ? "You already have enough for these fees." : p.fee ? `That covers ${naira(p.total)} of costs, from ${FEE_MONTH_NAMES[Number($("fees-start").value)]} to April.` : "Enter the fees for one term.";
+    const first = p.due.findIndex((amount) => amount);
+    $("fees-first").textContent = p.fee && first >= 0 ? `First payment: ${naira(p.due[first])} in ${FEE_MONTH_NAMES[Number($("fees-start").value) + first]}.` : "";
     let balance = p.saved;
     const balances = p.due.map((due) => (balance += p.monthly - due));
     const highest = Math.max(...balances, p.monthly, 1);
