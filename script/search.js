@@ -51,6 +51,13 @@ function fixSpelling(query) {
   }).join(" ");
 }
 
+// Splits a title so the parts that match the query can be marked.
+function markMatches(title, query) {
+  const words = plain(query).split(" ").filter(Boolean);
+  if (!words.length) return [title];
+  return title.split(new RegExp(`(${words.join("|")})`, "gi")).map((part, i) => (i % 2 ? el("mark", { textContent: part }) : part));
+}
+
 function runSearch() {
   const typed = $("search-input").value.trim();
   const query = SEARCH_ITEMS.some((item) => matchAll(item.words, typed)) ? typed : fixSpelling(typed);
@@ -65,7 +72,7 @@ function runSearch() {
       : "No results. Try a shorter word, such as fees.";
   $("search-results").replaceChildren(
     ...found.map((item) =>
-      el("li", {}, el("a", { href: ROOT + item.url }, el("strong", { textContent: item.title }), el("span", { textContent: item.note })))
+      el("li", {}, el("a", { href: ROOT + item.url }, el("strong", {}, ...markMatches(item.title, query)), el("span", { textContent: item.note })))
     )
   );
 }

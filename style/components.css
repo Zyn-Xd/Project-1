@@ -267,3 +267,6 @@ h3 a:hover { text-decoration: underline; }
 }
 .tab-panel .table-scroll + .table-scroll { margin-top: 1.5rem; }
 .schedule .button { margin-top: 1rem; }
+
+/* Matching words in search results: underlined, so the mark does not rely on colour. */
+.search-results mark { background: none; color: inherit; text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 0.15em; text-underline-offset: 0.2em; }

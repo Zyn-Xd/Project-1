@@ -127,3 +127,9 @@ test("index.html", "search forgives a spelling mistake", (t) => {
   t.ok(t.text("search-count").includes("school fees"), t.text("search-count"));
   t.ok(t.text("search-results").includes("EdFin Wise"), "EdFin Wise missing");
 });
+
+test("index.html", "search marks the matching words", (t) => {
+  t.click("search-open");
+  t.set("search-input", "planner");
+  t.equal(t.one("#search-results mark").textContent, "planner", "marked text");
+});
