@@ -59,6 +59,12 @@ if ($("fees-form")) {
     copyLink(Object.fromEntries(Object.entries(fields).map(([name, id]) => [name, value(id)]).filter(([, number]) => number)), "fees-planner");
   });
   $("fees-form").addEventListener("input", drawFees);
+  $("fees-download").addEventListener("click", () => {
+    const p = feePlan();
+    let left = p.saved;
+    downloadCsv("school-fees-plan.csv", [["Month", "Save (NGN)", "Pay (NGN)", "Left (NGN)"], ...p.list.map((month, i) => [month, p.monthly, p.due[i], (left += p.monthly - p.due[i])])]);
+    toast("School fees plan downloaded.");
+  });
   $("fees-form").addEventListener("submit", (e) => e.preventDefault());
   $("fees-ask").addEventListener("click", (e) => {
     e.preventDefault();

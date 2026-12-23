@@ -566,3 +566,12 @@ test("fees.html", "links to the matching three-year plan", (t) => {
   t.set("fees-children", "6");
   t.ok(t.get("fees-table").hidden, "tables stop at four children");
 });
+
+test("fees.html", "downloads the plan as numbers", (t) => {
+  let rows;
+  t.win.downloadCsv = (name, list) => (rows = list);
+  t.click("fees-download");
+  t.equal(rows.length, 13, "rows");
+  t.equal(rows[5].join(), "Sep,50000,200000,50000", "September");
+  t.equal(rows[12][3], 0, "left in April");
+});
