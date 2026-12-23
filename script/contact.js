@@ -8,7 +8,8 @@ if ($("pay-form")) {
     const amount = readMoney($("pay-amount"));
     if (!showError("pay-amount", "pay-error", amount ? "" : "Enter an amount above zero.")) return;
     const type = document.querySelector("[name=pay-type]:checked").value;
-    openEnquiry("Ask for payment details", `I would like to pay ${naira(amount)}. Payment type: ${type}. Please send me the payment details.`);
+    const reference = $("pay-reference").value.trim();
+    openEnquiry("Ask for payment details", `I would like to pay ${naira(amount)}. Payment type: ${type}. ${reference && `Reference: ${reference}. `}Please send me the payment details.`);
   });
 }
 

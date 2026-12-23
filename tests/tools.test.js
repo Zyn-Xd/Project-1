@@ -655,3 +655,13 @@ test("contact.html", "message can be copied if no email app opens", async (t) =>
   await t.wait(20);
   t.ok(copied.startsWith("When can I visit?") && copied.includes("ada@example.com"), copied);
 });
+
+test("contact.html", "payment request can carry a reference", (t) => {
+  t.set("pay-amount", "20000");
+  t.submit("pay-form");
+  t.ok(!t.get("enquiry-text").value.includes("Reference"), "mentions an empty reference");
+  t.click("enquiry-close");
+  t.set("pay-reference", "LN-204");
+  t.submit("pay-form");
+  t.ok(t.get("enquiry-text").value.includes("Reference: LN-204. Please"), t.get("enquiry-text").value);
+});

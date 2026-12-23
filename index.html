@@ -421,6 +421,11 @@
             <input id="pay-amount" type="text" inputmode="numeric" data-money aria-describedby="pay-error" />
             <p class="error" id="pay-error" role="alert"></p>
           </div>
+          <div class="field">
+            <label for="pay-reference">Loan or account reference (optional)</label>
+            <input id="pay-reference" type="text" autocomplete="off" maxlength="40" aria-describedby="pay-reference-note" />
+            <p class="small" id="pay-reference-note">Do not enter a PIN, password or card number.</p>
+          </div>
           <button class="button button-lime" type="submit">Ask for payment details</button>
         </form>
       </div>
