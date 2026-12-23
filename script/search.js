@@ -25,6 +25,7 @@ const SEARCH_ITEMS = [
   })),
   ...PAGES.map(([title, url, words]) => ({ title, url, note: "", words: `${title} ${words}`.toLowerCase() })),
   ...EDFIN_QUESTIONS.map((q) => ({ title: q.question, url: `help.html#${q.id}`, note: q.answer, words: `${q.question} ${q.answer}` })),
+  ...EDFIN_TERMS.map((t) => ({ title: t.name, url: `money-terms.html#${t.id}`, note: t.meaning, words: `${t.name} meaning` })),
 ];
 
 // How many single-letter changes turn one word into another. Swapped letters count once.

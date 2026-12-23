@@ -1,4 +1,4 @@
-/* Built from tools/products.json and tools/pages/help.html. Edit those files, then run tools/build.ps1. */
+/* Built from tools/products.json and tools/pages/help.html and money-terms.html. Edit those files, then run tools/build.ps1. */
 const EDFIN_PRODUCTS = [
   {"id":"kolo","name":"EdFin Kolo","kind":"savings","image":"photos/kolo-pexels-3833052.webp","width":1400,"height":931,"alt":"Hand dropping a coin into a clear piggy bank","best":"A future purpose","lead":"A target savings account that helps young people build a saving habit.","who":["Young savers","Anyone starting with a small target"],"uses":["Saving for a future purpose","Learning to save regularly"],"ask":["What is the minimum opening amount?","Can a parent open the account for a child?","When can I withdraw?"]},
   {"id":"wealth","name":"EdFin Wealth","kind":"savings","image":"photos/wealth-pexels-7007191.webp","width":1400,"height":789,"alt":"Smiling woman on a sofa holding a phone and a bank card","best":"Everyday transactions","lead":"A savings account you can also use to make transactions.","who":["People who want savings they can use"],"uses":["Keeping money ready for transactions","Saving without a fixed target"],"ask":["Are there any account charges?","How can I make transactions?","What documents do I need?"]},
@@ -31,6 +31,24 @@ const EDFIN_QUESTIONS = [
   {"id":"how-does-the-loan-calculator-work","question":"How does the loan calculator work?","answer":"It splits the loan into equal monthly repayments. Interest is charged each month on what you still owe. This is called a reducing balance."},
   {"id":"can-i-share-or-print-a-calculation","question":"Can I share or print a calculation?","answer":"Yes. Press Copy link to get an address with your numbers in it, or press Print. Anyone with the link can see the numbers."},
   {"id":"does-the-application-form-apply-for-me","question":"Does the application form apply for me?","answer":"No. It writes a message for you to send on WhatsApp. EdFin replies with the next steps."}
+];
+const EDFIN_TERMS = [
+  {"id":"balance","name":"Balance","meaning":"The amount left in an account, or left to repay on a loan."},
+  {"id":"collateral","name":"Collateral","meaning":"Something of value, such as property, that a lender can take if a loan is not repaid."},
+  {"id":"default","name":"Default","meaning":"Failing to repay a loan as agreed. If you expect to miss a repayment, tell the lender early."},
+  {"id":"early-repayment","name":"Early repayment","meaning":"Paying off a loan before its last date. Some lenders charge for this, so ask first."},
+  {"id":"fees","name":"Fees","meaning":"Charges on top of interest, such as a processing fee. They raise the full cost of a loan."},
+  {"id":"grace-period","name":"Grace period","meaning":"Time before the first repayment is due. Interest may still be added during it, so ask."},
+  {"id":"guarantor","name":"Guarantor","meaning":"Someone who agrees to repay a loan if the borrower does not."},
+  {"id":"interest","name":"Interest","meaning":"The cost of borrowing money, or what a bank pays you for keeping money with it."},
+  {"id":"interest-rate","name":"Interest rate","meaning":"Interest as a percentage of the amount, usually for one year. Check whether a rate is quoted by the month or by the year."},
+  {"id":"principal","name":"Principal","meaning":"The amount you borrow, before interest and fees."},
+  {"id":"proof-of-funds","name":"Proof of funds","meaning":"Evidence that you can pay for your studies and living costs. Schools and visa offices often ask for it."},
+  {"id":"reducing-balance","name":"Reducing balance","meaning":"Interest is charged only on what you still owe, so it falls as you repay. The calculator on this site works this way."},
+  {"id":"repayment-schedule","name":"Repayment schedule","meaning":"A list of every repayment, showing how much goes to interest and how much to the loan."},
+  {"id":"target-savings","name":"Target savings","meaning":"Saving towards a set amount, often by a set date."},
+  {"id":"term","name":"Term","meaning":"For a loan, the time you have to repay it. At school, one part of the school year."},
+  {"id":"working-capital","name":"Working capital","meaning":"Money a school or business uses for day-to-day costs, such as salaries and rent."}
 ];
 const EDFIN_TABLES = {
   rate: 24,

@@ -97,11 +97,17 @@ $questions = foreach ($m in [regex]::Matches((Read-Text "$tools\pages\help.html"
   $answer = [Net.WebUtility]::HtmlDecode(($m.Groups[2].Value -replace '<[^>]+>', ''))
   "  " + (ConvertTo-Json ([ordered]@{ id = (Get-Slug $m.Groups[1].Value); question = $m.Groups[1].Value; answer = $answer }) -Compress)
 }
+$termList = foreach ($m in [regex]::Matches((Read-Text "$tools\pages\money-terms.html"), '<dt id="(.*?)">(.*?)</dt><dd>(.*?)</dd>')) {
+  "  " + (ConvertTo-Json ([ordered]@{ id = $m.Groups[1].Value; name = $m.Groups[2].Value; meaning = $m.Groups[3].Value }) -Compress)
+}
 Save-Text "$site\script\data.js" @"
-/* Built from tools/products.json and tools/pages/help.html. Edit those files, then run tools/build.ps1. */
+/* Built from tools/products.json and tools/pages/help.html and money-terms.html. Edit those files, then run tools/build.ps1. */
 const EDFIN_PRODUCTS = $($json.Trim());
 const EDFIN_QUESTIONS = [
 $($questions -join ",`n")
+];
+const EDFIN_TERMS = [
+$($termList -join ",`n")
 ];
 const EDFIN_TABLES = {
   rate: $ExampleRate,

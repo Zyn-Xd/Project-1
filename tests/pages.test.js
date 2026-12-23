@@ -254,3 +254,9 @@ test("money-terms.html", "lists terms in alphabetical order", (t) => {
   t.ok(names.length >= 16, `${names.length} terms`);
   t.equal(names.join(), [...names].sort().join(), "order");
 });
+
+test("index.html", "search explains a money term", (t) => {
+  t.click("search-open");
+  t.set("search-input", "guarantor");
+  t.ok(t.one("#search-results a").href.endsWith("money-terms.html#guarantor"), t.text("search-results"));
+});
