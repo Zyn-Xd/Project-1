@@ -231,3 +231,10 @@ test("index.html", "the phone's address bar follows the theme", (t) => {
   t.click("theme-toggle");
   t.equal(bar.content, "#0c1611", "dark");
 }, { storage: { "edfin-theme": "light" } });
+
+test("savings.html", "paper shows sections that have not scrolled into view", (t) => {
+  const section = t.one(".planner-grid > *");
+  section.classList.add("reveal");
+  t.one("link[media=print]").media = "all";
+  t.equal(t.win.getComputedStyle(section).opacity, "1", "opacity");
+});

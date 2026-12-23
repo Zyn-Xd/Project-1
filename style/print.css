@@ -1,5 +1,9 @@
 /* Printed pages. Loaded with media="print", so it does not hold up the screen. */
 
+/* Sections that wait for their scrolling animation would otherwise print as empty space. */
+*, ::before, ::after { animation: none !important; transition: none !important; }
+.reveal { opacity: 1 !important; transform: none !important; }
+
 /* Paper is white, so dark mode goes back to dark text. */
 :root[data-theme="dark"] { color-scheme: light; --page: #fff; --surface: #fff; --sage: #e3ece0; --ink: #14231b; --muted: #4b5c52; --line: #c3cfc3; --accent-text: #2c7a2f; --mark: #2c7a2f; }
 [data-theme="dark"] .field input:not([type="range"]), [data-theme="dark"] .field textarea, [data-theme="dark"] .field select { background: #fff; }
