@@ -272,3 +272,15 @@ h3 a:hover { text-decoration: underline; }
 .search-results mark { background: none; color: inherit; text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 0.15em; text-underline-offset: 0.2em; }
 .compare-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; margin-top: 2rem; }
 .compare-bar + .compare-side { margin-top: 1.25rem; }
+
+/* On phones each compared product becomes a card. The roles in the markup keep it a table for screen readers. */
+@media (max-width: 40rem) {
+  .text-table-cards, .text-table-cards tbody { display: block; }
+  .text-table-cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .text-table-cards tr { display: grid; padding: 1rem; }
+  .text-table-cards tr + tr { border-top: 1px solid var(--line); }
+  .text-table-cards tr > * { border: 0 !important; padding: 0.2rem 0; font-size: 1rem; }
+  .text-table-cards th { font-size: 1.2rem; }
+  .text-table-cards td { display: flex; align-items: center; gap: 0.75rem; }
+  .text-table-cards td::before { content: attr(data-label); flex: 0 0 7rem; color: var(--muted); }
+}

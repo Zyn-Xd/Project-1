@@ -105,7 +105,7 @@ foreach ($p in $products) {
 # ---------- Hand-written pages ----------
 $compare = foreach ($p in $products) {
   $n = Protect-Html $p.name
-  "              <tr data-kind=`"$($p.kind)`">`n                <th scope=`"row`"><a href=`"./products/$($p.id).html`">$n</a></th>`n                <td>$(Protect-Html $p.best)</td>`n                <td>$(Protect-Html ($p.who -join ', '))</td>`n                <td><label><input type=`"checkbox`" value=`"$($p.id)`" aria-label=`"Compare $n`" /></label></td>`n              </tr>"
+  "              <tr role=`"row`" data-kind=`"$($p.kind)`">`n                <th role=`"rowheader`" scope=`"row`"><a href=`"./products/$($p.id).html`">$n</a></th>`n                <td role=`"cell`" data-label=`"Best for`">$(Protect-Html $p.best)</td>`n                <td role=`"cell`" data-label=`"Who it is for`">$(Protect-Html ($p.who -join ', '))</td>`n                <td role=`"cell`" data-label=`"Compare`"><label><input type=`"checkbox`" value=`"$($p.id)`" aria-label=`"Compare $n`" /></label></td>`n              </tr>"
 }
 foreach ($f in Get-ChildItem "$tools\pages\*.html") {
   $head, $body = (Read-Text $f.FullName) -split "`n`n", 2

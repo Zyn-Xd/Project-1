@@ -17,9 +17,9 @@ description: Compare every EdFin savings account and loan by purpose and custome
         </div>
         <p class="small" id="compare-count" role="status"></p>
         <div class="table-scroll table-open" tabindex="0" role="region" aria-label="Product comparison">
-          <table class="text-table">
-            <thead><tr><th scope="col">Product</th><th scope="col">Best for</th><th scope="col">Who it is for</th><th scope="col">Compare</th></tr></thead>
-            <tbody id="compare-rows">
+          <table class="text-table text-table-cards" role="table">
+            <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Product</th><th role="columnheader" scope="col">Best for</th><th role="columnheader" scope="col">Who it is for</th><th role="columnheader" scope="col">Compare</th></tr></thead>
+            <tbody id="compare-rows" role="rowgroup">
 {{compare-rows}}
             </tbody>
           </table>

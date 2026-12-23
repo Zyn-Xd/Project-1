@@ -320,3 +320,8 @@ test("products/kolo.html", "leads to an application with the product chosen", (t
 test("apply.html?product=kolo", "starts with the chosen product", (t) => {
   t.equal(t.one("[name=apply-product]:checked").value, "kolo", "product");
 });
+
+test("compare.html", "table fits a phone without scrolling inside itself", (t) => {
+  const box = t.one(".table-scroll");
+  t.ok(box.scrollWidth <= box.clientWidth + 1, `${box.scrollWidth}px of table in ${box.clientWidth}px`);
+}, { width: 375 });
