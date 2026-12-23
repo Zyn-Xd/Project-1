@@ -195,3 +195,10 @@ test("loans.html", "schedule downloads as numbers", (t) => {
   t.equal(saved[0].join(), "Month,Repayment (NGN),Interest (NGN),Left to repay (NGN)", "headings");
   t.equal(saved[1][1], 47280, "first repayment");
 });
+
+test("loans.html", "adds one-off fees to the total only", (t) => {
+  t.set("loan-fees", "10,000");
+  t.equal(t.text("calc-month"), "₦47,280", "monthly");
+  t.equal(t.text("calc-interest"), "₦67,358", "interest");
+  t.equal(t.text("calc-total"), "₦577,358", "total");
+});

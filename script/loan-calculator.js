@@ -7,18 +7,21 @@ if ($("calc-form")) {
     const yearly = Math.min(Math.max(Number($("loan-rate").value) || 0, 0), 200);
     const rate = yearly / 100 / 12;
     const monthly = rate ? (amount * rate) / (1 - Math.pow(1 + rate, -time)) : amount / time;
-    return { amount, time, yearly, rate, monthly, total: monthly * time };
+    const fees = readMoney($("loan-fees"));
+    return { amount, time, yearly, rate, monthly, fees, repaid: monthly * time, total: monthly * time + fees };
   }
 
   function updateLoan() {
     const l = loan();
     const typed = $("loan-rate").valueAsNumber;
     showError("loan-rate", "loan-rate-error", typed >= 0 && typed <= 200 ? "" : "Enter a rate from 0 to 200.", false);
-    const interest = Math.round(l.total) - l.amount;
+    const interest = Math.round(l.repaid) - l.amount;
     $("loan-months-out").textContent = months(l.time);
     $("calc-month").textContent = naira(l.monthly);
     $("calc-loan").textContent = naira(l.amount);
     $("calc-interest").textContent = naira(interest);
+    $("calc-fees").textContent = naira(l.fees);
+    $("calc-fees-item").hidden = !l.fees;
     $("calc-total").textContent = naira(l.total);
     $("split-loan").style.flexGrow = l.amount || 1;
     $("split-interest").style.flexGrow = interest;
