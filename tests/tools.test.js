@@ -159,3 +159,11 @@ test("loans.html", "explains an interest rate it cannot use", (t) => {
   t.set("loan-rate", "18");
   t.equal(t.text("loan-rate-error"), "", "message after a good rate");
 });
+
+test("loans.html", "asks for an amount instead of listing empty repayments", (t) => {
+  t.set("loan-amount", "");
+  t.ok(!t.get("calc-note").hidden, "no prompt");
+  t.ok(t.one(".schedule").hidden, "empty schedule is shown");
+  t.set("loan-amount", "1000");
+  t.ok(t.get("calc-note").hidden && !t.one(".schedule").hidden, "prompt stays");
+});

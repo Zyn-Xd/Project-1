@@ -23,6 +23,10 @@ if ($("calc-form")) {
     $("split-loan").style.flexGrow = l.amount || 1;
     $("split-interest").style.flexGrow = interest;
 
+    $("calc-note").textContent = "Enter a loan amount to see the repayment.";
+    $("calc-note").hidden = l.amount > 0;
+    document.querySelector(".schedule").hidden = !l.amount;
+
     let balance = l.amount;
     const rows = [];
     for (let month = 1; month <= l.time; month++) {
