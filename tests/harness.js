@@ -53,7 +53,6 @@ async function openPage(page, { width = 1280, height = 900, storage = {} } = {})
     key(target, key, options = {}) {
       target.dispatchEvent(new win.KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...options }));
     },
-    // Waits for an image to arrive. Fails if it cannot be loaded.
     submit: (id) => get(id).requestSubmit(),
     equal(actual, expected, label = "value") {
       if (actual !== expected) throw new Error(`${label}: expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`);
@@ -65,8 +64,11 @@ async function openPage(page, { width = 1280, height = 900, storage = {} } = {})
 }
 
 async function runTests() {
-  const only = (new URLSearchParams(location.search).get("only") || "").split(",").filter(Boolean);
-  const chosen = TESTS.filter((item) => !only.length || only.some((part) => item.page.startsWith(part)));
+  const address = new URLSearchParams(location.search);
+  const only = (address.get("only") || "").split(",").filter(Boolean);
+  // ?part=2/3 runs every third test, starting with the second.
+  const [part, parts] = (address.get("part") || "1/1").split("/").map(Number);
+  const chosen = TESTS.filter((item) => !only.length || only.some((start) => item.page.startsWith(start))).filter((_, i) => i % parts === part - 1);
   const lines = [];
   let failed = 0;
   for (const item of chosen) {

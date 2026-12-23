@@ -191,7 +191,9 @@ test("savings.html", "account thumbnails use a small photo on a wide screen", as
   const photo = t.one(".account img");
   photo.loading = "eager";
   await t.wait(50);
-  t.ok(photo.currentSrc.includes("-480.webp"), photo.currentSrc);
+  // Chrome may use the 800 pixel copy instead when another page has already loaded it.
+  t.ok(photo.currentSrc.includes("/small/"), photo.currentSrc);
+  t.ok(photo.sizes.endsWith("15rem"), "sizes: " + photo.sizes);
 });
 
 ["loans.html", "products/wise.html"].forEach((page) =>

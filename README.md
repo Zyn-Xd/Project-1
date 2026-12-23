@@ -75,7 +75,7 @@ The tests need Chrome or Edge. They open the built pages, use them as a visitor 
 powershell -ExecutionPolicy Bypass -File tests\run.ps1
 ```
 
-Add `-Only fees.html,loans.html` to test some pages only. Tests are in `tests/*.test.js`.
+Add `-Only fees.html,loans.html` to test some pages only. Three browsers share the work; add `-Parts 1` to use one. Tests are in `tests/*.test.js`.
 
 ## How it was made
 
