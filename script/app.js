@@ -20,6 +20,11 @@ const ROOT = document.documentElement.dataset.root;
 const $ = (id) => document.getElementById(id);
 const naira = (n) => "₦" + Math.round(n).toLocaleString("en-NG");
 const months = (n) => (n === 1 ? "1 month" : n + " months");
+// The month and year a number of months from now, such as "September 2027".
+function monthFromNow(count) {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth() + count, 1).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+}
 // Money fields accept commas, a naira sign and short forms such as 50k or 1.5m.
 function readMoney(input) {
   const text = input.value.toLowerCase().replace(/[^\d.a-z]/g, "").replace(/^(ngn|n)/, "");

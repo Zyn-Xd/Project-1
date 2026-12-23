@@ -23,8 +23,9 @@ if ($("calc-form")) {
     $("split-loan").style.flexGrow = l.amount || 1;
     $("split-interest").style.flexGrow = interest;
 
-    $("calc-note").textContent = "Enter a loan amount to see the repayment.";
-    $("calc-note").hidden = l.amount > 0;
+    $("calc-note").textContent = l.amount
+      ? `Starting this month, the last repayment is in ${monthFromNow(l.time - 1)}.`
+      : "Enter a loan amount to see the repayment.";
     document.querySelector(".schedule").hidden = !l.amount;
 
     let balance = l.amount;

@@ -162,14 +162,22 @@ test("loans.html", "explains an interest rate it cannot use", (t) => {
 
 test("loans.html", "asks for an amount instead of listing empty repayments", (t) => {
   t.set("loan-amount", "");
-  t.ok(!t.get("calc-note").hidden, "no prompt");
+  t.ok(t.text("calc-note").includes("Enter a loan amount"), "no prompt");
   t.ok(t.one(".schedule").hidden, "empty schedule is shown");
   t.set("loan-amount", "1000");
-  t.ok(t.get("calc-note").hidden && !t.one(".schedule").hidden, "prompt stays");
+  t.ok(!t.one(".schedule").hidden, "schedule stays hidden");
 });
 
 test("savings.html", "slider is announced in months", (t) => {
   t.equal(t.get("goal-months").getAttribute("aria-valuetext"), "9 months", "at first");
   t.set("goal-months", "1");
   t.equal(t.get("goal-months").getAttribute("aria-valuetext"), "1 month", "after a change");
+});
+
+test("loans.html", "says when the last repayment falls", (t) => {
+  const now = new Date();
+  t.set("loan-months", "1");
+  t.ok(t.text("calc-note").includes(String(now.getFullYear())), "a one-month loan ends this month");
+  t.set("loan-months", "13");
+  t.ok(t.text("calc-note").includes(String(now.getFullYear() + 1)), "a 13-month loan ends next year");
 });
