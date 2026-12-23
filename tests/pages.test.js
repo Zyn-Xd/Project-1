@@ -161,3 +161,9 @@ test("index.html", "buttons and footer links are big enough to tap", (t) => {
   const small = t.all("button, .button, .footer-links a").filter((node) => node.offsetParent && node.getBoundingClientRect().height < 43.5);
   t.equal(small.map((node) => node.textContent.trim()).join(), "", "too small");
 }, { width: 375 });
+
+["products/kolo.html", "index.html", "about.html"].forEach((page) =>
+  test(page, "images reserve their space before they load", (t) => {
+    t.equal(t.all("img:not([width]), img:not([height])").map((image) => image.src).join(), "", "images without a size");
+  })
+);
