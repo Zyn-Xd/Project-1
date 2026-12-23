@@ -286,3 +286,4 @@ h3 a:hover { text-decoration: underline; }
   .text-table-cards td::before { content: attr(data-label); flex: 0 0 7rem; color: var(--muted); }
 }
 .finder-more { margin-top: 1rem; font-weight: 600; }
+.dash-change { margin: -1rem 0 2.25rem; font-weight: 600; }

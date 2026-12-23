@@ -229,12 +229,27 @@ $("dash-export").addEventListener("click", () => {
   toast("Demo transactions downloaded.");
 });
 
+// Compares one month's spending with the month before it.
+function describeChange() {
+  const month = $("dash-month").value;
+  const before = SAMPLE_MONTHS[SAMPLE_MONTHS.indexOf(month) - 1];
+  $("dash-change").hidden = !before;
+  if (!before) return;
+  const spent = (wanted) => ACCOUNTS[$("dash-account").value].filter((row) => row.month === wanted && row.amount < 0).reduce((sum, row) => sum - row.amount, 0);
+  const change = spent(month) - spent(before);
+  const name = MONTH.format(new Date(before + "-01"));
+  $("dash-change").textContent = change
+    ? `Money out was ${naira(Math.abs(change))} ${change > 0 ? "more" : "less"} than in ${name}.`
+    : `Money out was the same as in ${name}.`;
+}
+
 function drawAll() {
   const rows = periodRows();
   const sum = (test) => rows.filter(test).reduce((total, row) => total + Math.abs(row.amount), 0);
   countTo($("dash-balance"), rows[rows.length - 1].balance);
   countTo($("dash-in"), sum((row) => row.amount > 0));
   countTo($("dash-out"), sum((row) => row.amount < 0));
+  describeChange();
   drawLine(rows);
   drawBars(rows);
   drawTable();

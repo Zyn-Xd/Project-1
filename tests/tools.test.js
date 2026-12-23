@@ -370,3 +370,14 @@ test("dashboard.html", "spending shares are shown and add up", (t) => {
   const total = shares.reduce((sum, share) => sum + share, 0);
   t.ok(shares.length && Math.abs(total - 100) <= shares.length, `shares add up to ${total}%`);
 });
+
+test("dashboard.html", "compares a month with the one before", (t) => {
+  t.ok(t.get("dash-change").hidden, "shown for all six months");
+  t.set("dash-month", "2026-07");
+  t.ok(t.get("dash-change").hidden, "shown for the first month");
+  t.set("dash-month", "2026-08");
+  const spent = (month) => (t.set("dash-month", month), Number(t.get("dash-out").dataset.value));
+  const change = Math.abs(spent("2026-08") - spent("2026-07"));
+  t.set("dash-month", "2026-08");
+  t.equal(money(t.text("dash-change").split(" than")[0]), change, t.text("dash-change"));
+});
