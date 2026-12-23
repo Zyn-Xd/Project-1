@@ -209,3 +209,7 @@ PAGES_TO_CHECK.forEach((page) =>
     t.equal(read("meta[property='og:title']"), t.doc.title, "shared title");
   })
 );
+
+test("dashboard.html", "sample account stays out of search engines", (t) => {
+  t.equal(t.one("meta[name=robots]")?.content, "noindex", "robots");
+});

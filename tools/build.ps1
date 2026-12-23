@@ -64,11 +64,12 @@ $PageScripts = [ordered]@{
   'dash-rows' = 'dashboard.js'
 }
 
-function Save-Page($file, $title, $description, $content) {
+function Save-Page($file, $title, $description, $content, $robots) {
   $content = [regex]::Replace($content, '\{\{section:([a-z-]+)\}\}', { param($m) Get-Section $m.Groups[1].Value })
   $tag = ($PageScripts.Keys | Where-Object { $content.Contains("id=`"$_`"") } | ForEach-Object { "  <script src=`"./script/$($PageScripts[$_])`" defer></script>" }) -join "`n"
   $style = ''; if ($content.Contains('id="dash-rows"')) { $style = "  <link rel=`"stylesheet`" href=`"./style/dashboard.css`" />`n" }
-  $page = $layout.Replace('{{styles}}', $style).Replace('{{title}}', $title).Replace('{{description}}', $description).Replace('{{scripts}}', $tag).Replace('{{content}}', $content.TrimEnd())
+  $robotsTag = ''; if ($robots) { $robotsTag = "  <meta name=`"robots`" content=`"$robots`" />`n" }
+  $page = $layout.Replace('{{styles}}', $style).Replace('{{robots}}', $robotsTag).Replace('{{title}}', $title).Replace('{{description}}', $description).Replace('{{scripts}}', $tag).Replace('{{content}}', $content.TrimEnd())
   $page = [regex]::Replace($page, '<img src="\./assets/image/photos/([^"/]+)\.webp"([^>]*)>', { param($m) Add-SmallCopies $m.Groups[1].Value $m.Groups[2].Value })
   $page = $page.Replace('loading="lazy" />', 'loading="lazy" decoding="async" />')
   if ($file.Contains('/')) { $page = $page.Replace('="./', '="../').Replace(', ./assets/', ', ../assets/') }
@@ -129,7 +130,7 @@ foreach ($f in Get-ChildItem "$tools\pages\*.html") {
   if ($f.Name -eq 'help.html') {
     $body = [regex]::Replace($body, '<details><summary>(.*?)</summary>', { param($m) "<details id=`"$(Get-Slug $m.Groups[1].Value)`"><summary>$($m.Groups[1].Value)</summary>" })
   }
-  Save-Page $f.Name $meta.title $meta.description $body.Replace('{{compare-rows}}', ($compare -join "`n"))
+  Save-Page $f.Name $meta.title $meta.description $body.Replace('{{compare-rows}}', ($compare -join "`n")) $meta.robots
 }
 
 # ---------- Printable tables ----------
