@@ -260,3 +260,8 @@ test("index.html", "search explains a money term", (t) => {
   t.set("search-input", "guarantor");
   t.ok(t.one("#search-results a").href.endsWith("money-terms.html#guarantor"), t.text("search-results"));
 });
+
+test("money-terms.html#collateral", "highlights the linked term", (t) => {
+  const linked = t.get("collateral").parentNode;
+  t.ok(t.win.getComputedStyle(linked).backgroundColor !== t.win.getComputedStyle(linked.previousElementSibling).backgroundColor, "no highlight");
+});

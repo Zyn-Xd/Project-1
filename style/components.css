@@ -283,3 +283,4 @@ tfoot th, tfoot td { border-top: 2px solid var(--line); font-weight: 700; }
 .text-button { justify-self: start; min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 .apply-form legend small { display: block; margin-bottom: 0.35rem; color: var(--muted); font-size: 1rem; font-weight: 500; letter-spacing: 0; }
 #contact-copy { justify-self: start; }
+.terms div:has(:target) { background: var(--sage); box-shadow: 0 0 0 1rem var(--sage); border-color: transparent; }
