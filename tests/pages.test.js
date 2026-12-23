@@ -186,3 +186,10 @@ test("index.html", "buttons and footer links are big enough to tap", (t) => {
     );
   }, { width: 375 })
 );
+
+test("savings.html", "account thumbnails use a small photo on a wide screen", async (t) => {
+  const photo = t.one(".account img");
+  photo.loading = "eager";
+  await t.wait(50);
+  t.ok(photo.currentSrc.includes("-480.webp"), photo.currentSrc);
+});
