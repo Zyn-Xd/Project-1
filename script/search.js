@@ -11,6 +11,7 @@ const PAGES = [
   ["Help and common questions", "help.html", "faq support question"],
   ["About EdFin", "about.html", "mission vision people partners"],
   ["Loan and savings tables", "tables/index.html", "print schedule monthly"],
+  ["Money terms explained", "money-terms.html", "meaning glossary interest reducing balance term fees working capital"],
   ["School fees planner", "fees.html", "school fees term children monthly plan"],
   ["Demo account", "dashboard.html", "dashboard balance transactions sample"],
 ];

@@ -2,7 +2,7 @@
 
 const PAGES_TO_CHECK = [
   "index.html", "savings.html", "loans.html", "study-abroad.html", "compare.html", "help.html", "contact.html", "about.html",
-  "apply.html", "dashboard.html", "fees.html", "products/kolo.html", "products/wise.html", "products/prodigy.html",
+  "apply.html", "money-terms.html", "dashboard.html", "fees.html", "products/kolo.html", "products/wise.html", "products/prodigy.html",
   "tables/index.html", "tables/loan-500000.html", "tables/savings-600000.html", "tables/fees-100000.html",
 ];
 
@@ -212,4 +212,8 @@ PAGES_TO_CHECK.forEach((page) =>
 
 test("dashboard.html", "sample account stays out of search engines", (t) => {
   t.equal(t.one("meta[name=robots]")?.content, "noindex", "robots");
+});
+
+test("loans.html", "explains reducing balance through a link", (t) => {
+  t.ok(t.one("a[href$='money-terms.html#reducing-balance']"), "link is missing");
 });

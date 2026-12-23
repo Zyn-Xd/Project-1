@@ -260,3 +260,10 @@ h3 a:hover { text-decoration: underline; }
   .small, .site-menu a { font-weight: 500; }
 }
 .schedule-print { margin-top: 1rem; }
+
+/* ============ Money terms ============ */
+.terms { display: grid; margin-bottom: 2rem; }
+.terms div { display: grid; grid-template-columns: 1fr 2fr; gap: 0.35rem 2rem; padding-block: 1.25rem; border-top: 1px solid var(--line); }
+.terms dt { font-size: 1.2rem; font-weight: 700; }
+.terms dd { max-width: 60ch; }
+@media (max-width: 50rem) { .terms div { grid-template-columns: 1fr; } }
