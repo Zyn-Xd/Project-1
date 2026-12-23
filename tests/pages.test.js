@@ -53,7 +53,7 @@ test("index.html", "search finds products and pages", (t) => {
   t.ok(t.text("search-results").includes("EdFin Wise"), "EdFin Wise missing");
   t.ok(t.text("search-results").includes("School fees planner"), "planner missing");
   t.set("search-input", "zzzz");
-  t.equal(t.get("search-results").children.length, 0, "results");
+  t.equal(t.get("search-results").children.length, 2, "links to help and contact");
 });
 
 test("index.html", "phone menu closes when focus or a tap goes elsewhere", (t) => {
@@ -271,3 +271,10 @@ test("your-data.html", "clears everything the site stored", (t) => {
   t.click("clear-data");
   t.equal(t.win.localStorage.length + t.win.sessionStorage.length, 0, "stored items");
 }, { storage: { "edfin-theme": "dark" } });
+
+test("index.html", "a search with no results still offers a way forward", (t) => {
+  t.click("search-open");
+  t.set("search-input", "zzzzqqqq");
+  t.ok(t.text("search-count").startsWith("No results"), t.text("search-count"));
+  t.equal(t.all("#search-results a").map((link) => link.pathname.split("/").pop()).join(), "contact.html,help.html", "links");
+});

@@ -92,8 +92,12 @@ function runSearch() {
     : found.length
       ? `${found.length} ${found.length === 1 ? "result" : "results"}${query === typed ? "" : ` for “${query}”`}`
       : "No results. Try a shorter word, such as fees.";
+  const help = [
+    { title: "Ask the bank", url: "contact.html", note: "Call, message or visit" },
+    { title: "Browse common questions", url: "help.html", note: "Savings, loans, study abroad and payments" },
+  ];
   $("search-results").replaceChildren(
-    ...found.map((item) =>
+    ...(found.length ? found : help).map((item) =>
       el("li", {}, el("a", { href: ROOT + item.url }, el("strong", {}, ...markMatches(item.title, query)), el("span", { textContent: item.note })))
     )
   );
