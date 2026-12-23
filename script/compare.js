@@ -15,7 +15,7 @@ if ($("compare-rows")) {
   const showSide = () => {
     const picked = boxes.filter((box) => box.checked).map((box) => EDFIN_PRODUCTS.find((p) => p.id === box.value));
     boxes.forEach((box) => (box.disabled = picked.length === 3 && !box.checked));
-    $("compare-clear").hidden = !picked.length;
+    $("compare-actions").hidden = !picked.length;
     // Keep the choices in the address, so the page can be shared or reloaded.
     const address = new URL(location.href);
     picked.length ? address.searchParams.set("pick", picked.map((p) => p.id).join()) : address.searchParams.delete("pick");
@@ -46,6 +46,7 @@ if ($("compare-rows")) {
     );
   };
 
+  $("compare-link").addEventListener("click", () => copyLink({ pick: boxes.filter((box) => box.checked).map((box) => box.value).join() }, "compare-side"));
   $("compare-clear").addEventListener("click", () => {
     boxes.forEach((box) => (box.checked = false));
     showSide();

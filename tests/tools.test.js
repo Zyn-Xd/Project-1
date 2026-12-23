@@ -686,3 +686,11 @@ test("index.html", "search answers questions about the website", (t) => {
   t.set("search-input", "share a calculation");
   t.ok(t.text("search-results").includes("Can I share or print a calculation?"), t.text("search-results"));
 });
+
+test("compare.html?pick=wise,asset", "copies a link to the comparison", async (t) => {
+  let copied = "";
+  Object.defineProperty(t.win.navigator, "clipboard", { value: { writeText: async (text) => (copied = text) } });
+  t.click("compare-link");
+  await t.wait(20);
+  t.equal(new URL(copied).searchParams.get("pick"), "wise,asset", "products");
+});
