@@ -109,3 +109,7 @@ test("index.html", "Ctrl+K and / open search", (t) => {
   t.key(t.doc.body, "/");
   t.ok(t.get("search").open, "/");
 });
+
+test("help.html#what-is-proof-of-funds", "a link opens its question", (t) => {
+  t.ok(t.get("what-is-proof-of-funds").open, "question is closed");
+});

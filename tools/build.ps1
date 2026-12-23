@@ -80,6 +80,7 @@ foreach ($p in $products) {
 }
 
 # ---------- Hand-written pages ----------
+function Get-Slug($text) { ([regex]::Replace($text.ToLower(), '[^a-z0-9]+', '-')).Trim('-') }
 $compare = foreach ($p in $products) {
   $n = Protect-Html $p.name
   "              <tr data-kind=`"$($p.kind)`">`n                <th scope=`"row`"><a href=`"./products/$($p.id).html`">$n</a></th>`n                <td>$(Protect-Html $p.best)</td>`n                <td>$(Protect-Html ($p.who -join ', '))</td>`n                <td><label><input type=`"checkbox`" value=`"$($p.id)`" aria-label=`"Compare $n`" /></label></td>`n              </tr>"
@@ -88,6 +89,10 @@ foreach ($f in Get-ChildItem "$tools\pages\*.html") {
   $head, $body = (Read-Text $f.FullName) -split "`n`n", 2
   $meta = @{}
   foreach ($line in $head -split "`n") { $k, $v = $line -split ': ', 2; $meta[$k] = $v }
+  # Every help question gets an id made from its words, so other pages can link to it.
+  if ($f.Name -eq 'help.html') {
+    $body = [regex]::Replace($body, '<details><summary>(.*?)</summary>', { param($m) "<details id=`"$(Get-Slug $m.Groups[1].Value)`"><summary>$($m.Groups[1].Value)</summary>" })
+  }
   Save-Page $f.Name $meta.title $meta.description $body.Replace('{{compare-rows}}', ($compare -join "`n"))
 }
 

@@ -249,3 +249,13 @@ document.querySelectorAll("[data-picker]").forEach((form) => {
   });
 });
 
+/* ---------- Links to one question ---------- */
+
+function openQuestion() {
+  const question = location.hash && document.getElementById(location.hash.slice(1));
+  if (question?.tagName !== "DETAILS") return;
+  question.open = true;
+  question.scrollIntoView();
+}
+addEventListener("hashchange", openQuestion);
+openQuestion();
