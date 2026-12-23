@@ -391,3 +391,10 @@ test("dashboard.html", "sorts by date or amount", (t) => {
   t.equal(amounts()[0], Math.min(...amounts()), "smallest first");
   t.equal(button.closest("th").getAttribute("aria-sort"), "ascending", "announced order");
 });
+
+test("contact.html", "an error clears once the visitor starts to fix it", (t) => {
+  t.submit("contact-form");
+  t.set("email", "a");
+  t.equal(t.text("email-error"), "", "email error");
+  t.ok(t.text("message-error"), "other errors are cleared too");
+});

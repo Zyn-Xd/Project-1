@@ -137,7 +137,10 @@ function showError(inputId, errorId, message, focus = true) {
   $(errorId).textContent = message;
   if (message) {
     $(inputId).setAttribute("aria-invalid", "true");
-    if (focus) $(inputId).focus();
+    if (focus) {
+      $(inputId).focus();
+      $(inputId).addEventListener("input", () => showError(inputId, errorId, ""), { once: true });
+    }
   } else {
     $(inputId).removeAttribute("aria-invalid");
   }
