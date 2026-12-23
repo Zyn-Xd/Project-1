@@ -287,6 +287,11 @@ $seen = @{}; $bad = 0; $ids = @{}
 foreach ($f in $pages) {
   $text = Read-Text $f.FullName
   if ($text -match '\{\{') { Write-Output "Unfilled slot in $($f.Name)"; $bad++ }
+  foreach ($m in [regex]::Matches($text, '<img[^>]*>')) {
+    if ($m.Value -notmatch ' alt="' -or $m.Value -notmatch ' width="\d' -or $m.Value -notmatch ' height="\d') { Write-Output "Image without alt text or a size in $($f.Name): $($m.Value)"; $bad++ }
+  }
+  $repeated = [regex]::Matches($text, ' id="([^"]+)"') | ForEach-Object { $_.Groups[1].Value } | Group-Object | Where-Object { $_.Count -gt 1 }
+  foreach ($r in $repeated) { Write-Output "Repeated id in $($f.Name): $($r.Name)"; $bad++ }
   foreach ($m in [regex]::Matches($text, '(?:href|src)="(?!https?:|mailto:|tel:)([^"]+)"')) {
     $path, $frag = $m.Groups[1].Value -split '#', 2
     $path = ($path -split '\?')[0]
@@ -302,4 +307,6 @@ foreach ($f in $pages) {
 }
 $count = 0
 Get-ChildItem $site -Recurse -Include *.html, *.css, *.js | Where-Object { $_.FullName -notlike "$tools*" -and $_.FullName -notlike "$site\tests\*" } | ForEach-Object { $count += [IO.File]::ReadAllLines($_.FullName).Length }
+if ($bad) { $code = 1 } else { $code = 0 }
 Write-Output "$($pages.Count) pages, $written files updated, $bad problems, $count lines"
+exit $code
