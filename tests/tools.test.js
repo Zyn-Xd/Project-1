@@ -469,3 +469,12 @@ test("loans.html", "accepts a rate quoted by the month", (t) => {
 test("loans.html?amount=500000&months=12&rate=2&per=month", "opens a shared monthly rate", (t) => {
   t.equal(t.text("calc-month"), "₦47,280", "repayment");
 });
+
+test("loans.html?extra=20000", "keeps the extra payment in a shared link", async (t) => {
+  t.ok(t.text("loan-extra-note").includes("You would finish in"), t.text("loan-extra-note"));
+  let copied = "";
+  Object.defineProperty(t.win.navigator, "clipboard", { value: { writeText: async (text) => (copied = text) } });
+  t.click("calc-link");
+  await t.wait(20);
+  t.ok(copied.includes("extra=20000"), copied);
+});

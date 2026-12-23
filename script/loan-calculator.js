@@ -94,9 +94,11 @@ if ($("calc-form")) {
   fillFromAddress("loan-rate", "rate");
   if (new URLSearchParams(location.search).get("per") === "month") $("loan-per").value = "month";
   fillFromAddress("loan-fees", "fees");
+  fillFromAddress("loan-extra", "extra");
   $("calc-link").addEventListener("click", () => {
     const l = loan();
-    copyLink({ amount: l.amount, months: l.time, rate: Number($("loan-rate").value), ...($("loan-per").value === "month" && { per: "month" }), ...(l.fees && { fees: l.fees }) }, "calculator");
+    const extra = readMoney($("loan-extra"));
+    copyLink({ amount: l.amount, months: l.time, rate: Number($("loan-rate").value), ...($("loan-per").value === "month" && { per: "month" }), ...(l.fees && { fees: l.fees }), ...(extra && { extra }) }, "calculator");
   });
   $("calc-form").addEventListener("input", updateLoan);
   updateLoan();
