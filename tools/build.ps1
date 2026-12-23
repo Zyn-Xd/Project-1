@@ -233,7 +233,7 @@ $index += (Get-Picker $feeAmounts 'fees' 'fees' 'School fees plans' 'The amount 
 Save-Page 'tables/index.html' 'Printable loan and savings tables | EdFin' 'Look up example loan repayments and savings plans by amount.' $index
 
 # ---------- Check every local link, then count lines ----------
-$pages = Get-ChildItem $site -Recurse -Filter *.html | Where-Object { $_.FullName -notlike "$tools*" -and $_.FullName -notlike "$site\style\*" }
+$pages = Get-ChildItem $site -Recurse -Filter *.html | Where-Object { $_.FullName -notlike "$tools*" -and $_.FullName -notlike "$site\tests\*" -and $_.FullName -notlike "$site\style\*" }
 $seen = @{}; $bad = 0; $ids = @{}
 foreach ($f in $pages) {
   $text = Read-Text $f.FullName
@@ -252,5 +252,5 @@ foreach ($f in $pages) {
   }
 }
 $count = 0
-Get-ChildItem $site -Recurse -Include *.html, *.css, *.js | Where-Object { $_.FullName -notlike "$tools*" } | ForEach-Object { $count += [IO.File]::ReadAllLines($_.FullName).Length }
+Get-ChildItem $site -Recurse -Include *.html, *.css, *.js | Where-Object { $_.FullName -notlike "$tools*" -and $_.FullName -notlike "$site\tests\*" } | ForEach-Object { $count += [IO.File]::ReadAllLines($_.FullName).Length }
 Write-Output "$($pages.Count) pages, $written files updated, $bad problems, $count lines"
