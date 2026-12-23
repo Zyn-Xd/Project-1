@@ -439,3 +439,9 @@ test("index.html", "says what to do if WhatsApp does not open", (t) => {
   t.ok(t.opened[0].startsWith("https://wa.me/2348098866334"), t.opened[0]);
   t.ok(t.text("toasts").includes("0809 886 6334"), t.text("toasts"));
 });
+
+test("apply.html?product=kolo", "asks savers about saving, not borrowing", (t) => {
+  t.submit("apply-form");
+  t.ok(t.text("apply-amount-label").includes("save"), t.text("apply-amount-label"));
+  t.equal(t.text("apply-months-label"), "Save over", "time label");
+});

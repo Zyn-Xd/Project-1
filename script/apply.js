@@ -75,6 +75,9 @@ if ($("apply-form")) {
 
   const show = (index) => {
     current = index;
+    const saving = chosen()?.kind === "savings";
+    $("apply-amount-label").textContent = saving ? "How much do you want to save? (₦)" : "How much do you need? (₦)";
+    $("apply-months-label").textContent = saving ? "Save over" : "Repay over";
     steps.forEach((step, i) => (step.hidden = i !== index));
     marks.forEach((mark, i) => {
       mark.classList.toggle("is-done", i < index);

@@ -22,12 +22,12 @@ description: Prepare an enquiry about an EdFin savings account or loan in four s
           <fieldset data-step hidden>
             <legend tabindex="-1">How much, and for how long?</legend>
             <div class="field">
-              <label for="apply-amount">Amount (₦)</label>
+              <label for="apply-amount" id="apply-amount-label">Amount (₦)</label>
               <input id="apply-amount" type="text" inputmode="numeric" data-money aria-describedby="apply-amount-error" />
               <p class="error" id="apply-amount-error" role="alert"></p>
             </div>
             <div class="field">
-              <label for="apply-months">Time: <output id="apply-months-out" for="apply-months">12 months</output></label>
+              <label for="apply-months"><span id="apply-months-label">Time</span>: <output id="apply-months-out" for="apply-months">12 months</output></label>
               <input id="apply-months" type="range" min="1" max="60" value="12" />
             </div>
           </fieldset>
