@@ -41,6 +41,12 @@ if ($("calc-form")) {
     }
     $("schedule-rows").replaceChildren(...rows);
   }
+  $("schedule-download").addEventListener("click", () => {
+    const rows = [...document.querySelector(".schedule table").rows].map((row) => [...row.cells].map((cell, i) => (row.parentNode.tagName === "THEAD" ? cell.textContent + (i ? " (NGN)" : "") : Number(cell.textContent.replace(/\D/g, "")))));
+    downloadCsv("loan-repayments.csv", rows);
+    toast("Repayment schedule downloaded.");
+  });
+
   // Printable tables link here with ?amount= and ?months= already chosen.
   const linked = new URLSearchParams(location.search);
   if (Number(linked.get("amount")) > 0) $("loan-amount").value = Math.floor(Number(linked.get("amount"))).toLocaleString("en-NG");

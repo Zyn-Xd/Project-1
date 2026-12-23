@@ -256,3 +256,4 @@ h3 a:hover { text-decoration: underline; }
   .fee-due:empty { display: none; }
 }
 .tab-panel .table-scroll + .table-scroll { margin-top: 1.5rem; }
+.schedule .button { margin-top: 1rem; }

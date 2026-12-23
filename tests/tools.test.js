@@ -185,3 +185,12 @@ test("loans.html", "says when the last repayment falls", (t) => {
 test("dashboard.html", "CSV cells are quoted and cannot run as formulas", (t) => {
   t.equal(t.win.csvText([["a,b", 'say "hi" now', "=1+1", -5]]), `"a,b","say ""hi"" now",'=1+1,-5`, "row");
 });
+
+test("loans.html", "schedule downloads as numbers", (t) => {
+  let saved;
+  t.win.downloadCsv = (name, rows) => (saved = rows);
+  t.click("schedule-download");
+  t.equal(saved.length, 13, "rows");
+  t.equal(saved[0].join(), "Month,Repayment (NGN),Interest (NGN),Left to repay (NGN)", "headings");
+  t.equal(saved[1][1], 47280, "first repayment");
+});
