@@ -244,3 +244,11 @@ test("savings.html?goal=900000&saved=0&time=18", "opens with a goal from the add
 test("tables/savings-600000.html", "links to the planner with its goal", (t) => {
   t.ok(t.one("a[href*='savings.html?goal=600000']"), "link is missing");
 });
+
+test("savings.html", "copies a link to the goal", async (t) => {
+  let copied;
+  Object.defineProperty(t.win.navigator, "clipboard", { value: { writeText: async (text) => (copied = text) } });
+  t.click("plan-link");
+  await t.wait(20);
+  t.ok(copied.endsWith("?goal=600000&saved=60000&time=9#planner"), copied);
+});

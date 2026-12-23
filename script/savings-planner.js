@@ -40,6 +40,10 @@ if ($("planner-form")) {
   $("planner-form").addEventListener("input", updatePlan);
   updatePlan();
   $("planner-form").addEventListener("submit", (e) => e.preventDefault());
+  $("plan-link").addEventListener("click", () => {
+    const p = plan();
+    copyLink({ goal: p.goal, saved: p.saved, time: p.time }, "planner");
+  });
   $("plan-ask").addEventListener("click", (e) => {
     e.preventDefault();
     const p = plan();
