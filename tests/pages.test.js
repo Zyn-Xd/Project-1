@@ -133,3 +133,12 @@ test("index.html", "search marks the matching words", (t) => {
   t.set("search-input", "planner");
   t.equal(t.one("#search-results mark").textContent, "planner", "marked text");
 });
+
+test("index.html", "search finds a printable table by amount", (t) => {
+  t.click("search-open");
+  t.set("search-input", "loan 500k");
+  t.equal(t.all("#search-results a").length, 1, "results");
+  t.ok(t.one("#search-results a").getAttribute("href").endsWith("tables/loan-500000.html"), "wrong table");
+  t.set("search-input", "160,000");
+  t.equal(t.all("#search-results a").length, 3, "one of each table");
+});

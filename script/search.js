@@ -58,10 +58,29 @@ function markMatches(title, query) {
   return title.split(new RegExp(`(${words.join("|")})`, "gi")).map((part, i) => (i % 2 ? el("mark", { textContent: part }) : part));
 }
 
+// "loan 500k" finds the printable table for the closest amount.
+const TABLE_KINDS = [
+  ["loan", /loan|borrow|repay/, (amount) => `Repaying a ${amount} loan`],
+  ["savings", /sav|goal/, (amount) => `Saving ${amount}`],
+  ["fees", /fee|school|term/, (amount) => `School fees of ${amount} a term`],
+];
+
+function findTables(query) {
+  const [typed] = query.match(/\d[\d,.]*\s*(k|thousand|m|million)?\b/i) || [];
+  const amount = typed ? parseMoney(typed) : 0;
+  if (amount < 1000) return [];
+  const named = TABLE_KINDS.filter(([, words]) => words.test(query.toLowerCase()));
+  return (named.length ? named : TABLE_KINDS).map(([kind, , title]) => {
+    const closest = EDFIN_TABLES[kind].reduce((best, n) => (Math.abs(n - amount) < Math.abs(best - amount) ? n : best));
+    return { title: title(naira(closest)), url: `tables/${kind}-${closest}.html`, note: closest === amount ? "Printable table" : "Closest printable table" };
+  });
+}
+
 function runSearch() {
   const typed = $("search-input").value.trim();
-  const query = SEARCH_ITEMS.some((item) => matchAll(item.words, typed)) ? typed : fixSpelling(typed);
-  const found = SEARCH_ITEMS.filter((item) => matchAll(item.words, query))
+  const query = /\d/.test(typed) || SEARCH_ITEMS.some((item) => matchAll(item.words, typed)) ? typed : fixSpelling(typed);
+  const tables = findTables(typed);
+  const found = tables.length ? tables : SEARCH_ITEMS.filter((item) => matchAll(item.words, query))
     // Names that contain the query come before descriptions that do.
     .sort((a, b) => matchAll(b.title.toLowerCase(), query) - matchAll(a.title.toLowerCase(), query))
     .slice(0, query ? 8 : 5);

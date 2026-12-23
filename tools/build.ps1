@@ -61,6 +61,11 @@ function Save-Page($file, $title, $description, $content) {
   Save-Text "$site\$file" $page
 }
 
+# ---------- Amounts with a printable table ----------
+$loanAmounts = @(1..20 | ForEach-Object { $_ * 50000 }) + @(11..30 | ForEach-Object { $_ * 100000 }) + @(13..20 | ForEach-Object { $_ * 250000 }) + @(11..20 | ForEach-Object { $_ * 500000 })
+$goalAmounts = @(1..20 | ForEach-Object { $_ * 50000 }) + @(6..20 | ForEach-Object { $_ * 200000 }) + @(9..20 | ForEach-Object { $_ * 500000 })
+$feeAmounts = @(1..10 | ForEach-Object { $_ * 20000 }) + @(5..20 | ForEach-Object { $_ * 50000 }) + @(11..17 | ForEach-Object { $_ * 100000 })
+
 function Get-Slug($text) { ([regex]::Replace($text.ToLower(), '[^a-z0-9]+', '-')).Trim('-') }
 
 # ---------- Products ----------
@@ -76,6 +81,11 @@ const EDFIN_PRODUCTS = $($json.Trim());
 const EDFIN_QUESTIONS = [
 $($questions -join ",`n")
 ];
+const EDFIN_TABLES = {
+  loan: [$($loanAmounts -join ', ')],
+  savings: [$($goalAmounts -join ', ')],
+  fees: [$($feeAmounts -join ', ')],
+};
 
 "@.Replace("`r`n", "`n")
 
@@ -109,9 +119,6 @@ foreach ($f in Get-ChildItem "$tools\pages\*.html") {
 }
 
 # ---------- Printable tables ----------
-$loanAmounts = @(1..20 | ForEach-Object { $_ * 50000 }) + @(11..30 | ForEach-Object { $_ * 100000 }) + @(13..20 | ForEach-Object { $_ * 250000 }) + @(11..20 | ForEach-Object { $_ * 500000 })
-$goalAmounts = @(1..20 | ForEach-Object { $_ * 50000 }) + @(6..20 | ForEach-Object { $_ * 200000 }) + @(9..20 | ForEach-Object { $_ * 500000 })
-
 function Get-Nav($amounts, $i, $kind) {
   $links = ''
   if ($i -gt 0) { $links += "          <a class=`"button button-ghost`" href=`"./tables/$kind-$($amounts[$i-1]).html`">See $(Format-Naira $amounts[$i-1])</a>`n" }
@@ -200,7 +207,6 @@ for ($i = 0; $i -lt $goalAmounts.Count; $i++) {
 
 # School fees plans: 12 equal savings (May to April) cover three terms of fees.
 $FeeRise = 10   # example yearly rise, %
-$feeAmounts = @(1..10 | ForEach-Object { $_ * 20000 }) + @(5..20 | ForEach-Object { $_ * 50000 }) + @(11..17 | ForEach-Object { $_ * 100000 })
 $feeMonths = 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December', 'January', 'February', 'March', 'April'
 $feesDue = 'September', 'January', 'April'
 

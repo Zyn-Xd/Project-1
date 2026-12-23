@@ -27,7 +27,10 @@ function monthFromNow(count) {
 }
 // Money fields accept commas, a naira sign and short forms such as 50k or 1.5m.
 function readMoney(input) {
-  const text = input.value.toLowerCase().replace(/[^\d.a-z]/g, "").replace(/^(ngn|n)/, "");
+  return parseMoney(input.value);
+}
+function parseMoney(typed) {
+  const text = typed.toLowerCase().replace(/[^\d.a-z]/g, "").replace(/^(ngn|n)/, "");
   const [, digits = "0", unit = ""] = text.match(/^(\d*\.?\d+|\d+)\.?([a-z]?)/) || [];
   const scale = { k: 1e3, t: 1e3, m: 1e6, b: 1e9 }[unit] || 1;
   return Math.min(Math.floor(Number(digits) * scale + 1e-6), 999999999999);
