@@ -1,0 +1,7 @@
+# Store and check out text with LF, so a rebuild on Windows shows only real changes.
+* text=auto eol=lf
+*.webp binary
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.JPG binary
