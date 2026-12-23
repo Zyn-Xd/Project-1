@@ -381,3 +381,13 @@ test("dashboard.html", "compares a month with the one before", (t) => {
   t.set("dash-month", "2026-08");
   t.equal(money(t.text("dash-change").split(" than")[0]), change, t.text("dash-change"));
 });
+
+test("dashboard.html", "sorts by date or amount", (t) => {
+  const amounts = () => [...t.get("dash-rows").rows].map((row) => money(row.cells[2].textContent) * (row.cells[2].textContent.startsWith("+") ? 1 : -1));
+  const button = t.one("[data-sort=amount]");
+  t.click(button);
+  t.equal(amounts()[0], Math.max(...amounts()), "largest first");
+  t.click(button);
+  t.equal(amounts()[0], Math.min(...amounts()), "smallest first");
+  t.equal(button.closest("th").getAttribute("aria-sort"), "ascending", "announced order");
+});

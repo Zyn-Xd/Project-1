@@ -287,3 +287,8 @@ h3 a:hover { text-decoration: underline; }
 }
 .finder-more { margin-top: 1rem; font-weight: 600; }
 .dash-change { margin: -1rem 0 2.25rem; font-weight: 600; }
+
+/* Sortable table headings */
+th button { min-height: 2.75rem; margin: -0.65rem 0; padding: 0; border: 0; background: none; font-weight: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
+[aria-sort] button::after { content: " \2193"; }
+[aria-sort="ascending"] button::after { content: " \2191"; }

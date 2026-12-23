@@ -191,6 +191,25 @@ function drawBars(rows) {
 
 /* ---------- Table and export ---------- */
 
+const order = { by: "date", down: true };
+
+document.querySelectorAll("[data-sort]").forEach((button) =>
+  button.addEventListener("click", () => {
+    order.down = order.by === button.dataset.sort ? !order.down : true;
+    order.by = button.dataset.sort;
+    document.querySelectorAll("[data-sort]").forEach((other) => {
+      const heading = other.closest("th");
+      other === button ? heading.setAttribute("aria-sort", order.down ? "descending" : "ascending") : heading.removeAttribute("aria-sort");
+    });
+    drawTable();
+  })
+);
+
+function inOrder(rows) {
+  const sorted = order.by === "amount" ? [...rows].sort((a, b) => a.amount - b.amount) : [...rows];
+  return order.down ? sorted.reverse() : sorted;
+}
+
 function drawTable() {
   const rows = listedRows();
   const total = periodRows().length;
@@ -201,7 +220,7 @@ function drawTable() {
   $("dash-clear").hidden = !$("dash-search").value && $("dash-type").value === "all";
   $("dash-export").disabled = !rows.length;
   $("dash-rows").replaceChildren(
-    ...[...rows].reverse().map((row) =>
+    ...inOrder(rows).map((row) =>
       el(
         "tr",
         {},
