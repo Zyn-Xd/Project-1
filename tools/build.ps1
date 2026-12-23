@@ -41,10 +41,14 @@ function Get-Section($id) {
 }
 
 # Puts content in the layout. Pages in a subfolder get ../ paths.
-function Save-Page($file, $title, $description, $content, $scripts) {
+# A page loads one of these scripts only when it contains the matching id.
+$PageScripts = [ordered]@{
+  'dash-rows' = 'dashboard.js'
+}
+
+function Save-Page($file, $title, $description, $content) {
   $content = [regex]::Replace($content, '\{\{section:([a-z-]+)\}\}', { param($m) Get-Section $m.Groups[1].Value })
-  $tag = ''
-  if ($scripts) { $tag = "  <script src=`"./script/$scripts`" defer></script>" }
+  $tag = ($PageScripts.Keys | Where-Object { $content.Contains("id=`"$_`"") } | ForEach-Object { "  <script src=`"./script/$($PageScripts[$_])`" defer></script>" }) -join "`n"
   $page = $layout.Replace('{{title}}', $title).Replace('{{description}}', $description).Replace('{{scripts}}', $tag).Replace('{{content}}', $content.TrimEnd())
   if ($file.Contains('/')) { $page = $page.Replace('="./', '="../') }
   Save-Text "$site\$file" $page
@@ -77,7 +81,7 @@ foreach ($f in Get-ChildItem "$tools\pages\*.html") {
   $head, $body = (Read-Text $f.FullName) -split "`n`n", 2
   $meta = @{}
   foreach ($line in $head -split "`n") { $k, $v = $line -split ': ', 2; $meta[$k] = $v }
-  Save-Page $f.Name $meta.title $meta.description $body.Replace('{{compare-rows}}', ($compare -join "`n")) $meta.scripts
+  Save-Page $f.Name $meta.title $meta.description $body.Replace('{{compare-rows}}', ($compare -join "`n"))
 }
 
 # ---------- Printable tables ----------
