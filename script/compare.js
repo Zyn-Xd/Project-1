@@ -46,6 +46,11 @@ if ($("compare-rows")) {
     );
   };
 
+  $("compare-ask").addEventListener("click", () => {
+    const names = boxes.filter((box) => box.checked).map((box) => EDFIN_PRODUCTS.find((p) => p.id === box.value).name);
+    const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
+    openEnquiry("Ask about your choices", names.length > 1 ? `I am choosing between ${list}. Which would suit me?` : `I would like to know more about ${list}. What do I need to get started?`);
+  });
   $("compare-link").addEventListener("click", () => copyLink({ pick: boxes.filter((box) => box.checked).map((box) => box.value).join() }, "compare-side"));
   $("compare-clear").addEventListener("click", () => {
     boxes.forEach((box) => (box.checked = false));

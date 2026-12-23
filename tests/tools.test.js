@@ -694,3 +694,8 @@ test("compare.html?pick=wise,asset", "copies a link to the comparison", async (t
   await t.wait(20);
   t.equal(new URL(copied).searchParams.get("pick"), "wise,asset", "products");
 });
+
+test("compare.html?pick=wise,asset,flow", "asks about the compared products", (t) => {
+  t.click("compare-ask");
+  t.equal(t.get("enquiry-text").value, "I am choosing between EdFin Wise, EdFin Asset and EdFin Flow. Which would suit me?", "message");
+});
