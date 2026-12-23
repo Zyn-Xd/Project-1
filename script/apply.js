@@ -94,7 +94,6 @@ if ($("apply-form")) {
     e.preventDefault();
     if (!checks[current]()) return;
     if (current < steps.length - 1) return show(current + 1);
-    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message())}`, "_blank", "noopener");
-    toast("Your message is ready to send in WhatsApp.");
+    openWhatsApp(message());
   });
 }

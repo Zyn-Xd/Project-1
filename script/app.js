@@ -102,6 +102,12 @@ document.addEventListener("keydown", (e) => {
 
 /* ---------- Enquiry dialog, sent through WhatsApp ---------- */
 
+function openWhatsApp(text) {
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  // A browser may block the new tab without telling the page, so always say what to do.
+  toast(`If WhatsApp did not open, message 0${WHATSAPP.slice(3, 6)} ${WHATSAPP.slice(6, 9)} ${WHATSAPP.slice(9)}.`);
+}
+
 const dialog = $("enquiry");
 
 function openEnquiry(title, message) {
@@ -127,7 +133,7 @@ $("enquiry-form").addEventListener("submit", (e) => {
   const name = $("enquiry-name").value.trim();
   if (!showError("enquiry-name", "enquiry-error", name ? "" : "Enter your name.")) return;
   const text = `Hello EdFin, my name is ${name}. ${$("enquiry-text").value.trim()}`;
-  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  openWhatsApp(text);
   dialog.close();
 });
 

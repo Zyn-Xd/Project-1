@@ -24,8 +24,10 @@ function matchAll(text, query) {
 function toast(message) {
   const note = el("p", { className: "toast", textContent: message });
   $("toasts").append(note);
-  setTimeout(() => note.classList.add("is-leaving"), 3200);
-  setTimeout(() => note.remove(), 3600);
+  // Longer messages stay up longer.
+  const time = Math.max(3200, message.length * 90);
+  setTimeout(() => note.classList.add("is-leaving"), time);
+  setTimeout(() => note.remove(), time + 400);
 }
 
 /* ---------- CSV files ---------- */

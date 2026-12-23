@@ -431,3 +431,11 @@ test("apply.html?product=wise", "message can be copied instead of sent", async (
   await t.wait(20);
   t.ok(copied.includes("Ada") && copied.includes("₦90,000"), copied);
 });
+
+test("index.html", "says what to do if WhatsApp does not open", (t) => {
+  t.click(t.one("[data-enquire]"));
+  t.set("enquiry-name", "Ada");
+  t.submit("enquiry-form");
+  t.ok(t.opened[0].startsWith("https://wa.me/2348098866334"), t.opened[0]);
+  t.ok(t.text("toasts").includes("0809 886 6334"), t.text("toasts"));
+});
