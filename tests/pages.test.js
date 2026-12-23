@@ -193,3 +193,10 @@ test("savings.html", "account thumbnails use a small photo on a wide screen", as
   await t.wait(50);
   t.ok(photo.currentSrc.includes("-480.webp"), photo.currentSrc);
 });
+
+["loans.html", "products/wise.html"].forEach((page) =>
+  test(page, "the opening photo loads first", (t) => {
+    t.equal(t.one("main img").getAttribute("fetchpriority"), "high", "priority");
+    t.ok(t.all("img[loading=lazy]").every((image) => image.decoding === "async"), "a lazy image blocks drawing");
+  })
+);
