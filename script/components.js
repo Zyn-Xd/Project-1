@@ -233,6 +233,15 @@ function countTo(node, value) {
 
 if ($("help-filter")) {
   const items = [...document.querySelectorAll(".help-group details")];
+  // Opens every answer that is showing, or closes them once all are open.
+  const shownItems = () => items.filter((item) => !item.hidden);
+  const nameButton = () => ($("help-all").textContent = shownItems().every((item) => item.open) ? "Close every answer" : "Open every answer");
+  $("help-all").addEventListener("click", () => {
+    const open = !shownItems().every((item) => item.open);
+    shownItems().forEach((item) => (item.open = open));
+    nameButton();
+  });
+  items.forEach((item) => item.addEventListener("toggle", nameButton));
   $("help-filter").addEventListener("input", () => {
     const query = $("help-filter").value.trim();
     items.forEach((item) => {

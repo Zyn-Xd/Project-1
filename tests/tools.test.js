@@ -665,3 +665,11 @@ test("contact.html", "payment request can carry a reference", (t) => {
   t.submit("pay-form");
   t.ok(t.get("enquiry-text").value.includes("Reference: LN-204. Please"), t.get("enquiry-text").value);
 });
+
+test("help.html", "opens and closes every answer", (t) => {
+  t.click("help-all");
+  t.ok(t.all(".help-group details").every((item) => item.open), "some answers stay closed");
+  t.equal(t.text("help-all"), "Close every answer", "button");
+  t.click("help-all");
+  t.ok(t.all(".help-group details").every((item) => !item.open), "some answers stay open");
+});
