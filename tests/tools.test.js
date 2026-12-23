@@ -312,3 +312,11 @@ test("compare.html?pick=wise,asset", "opens with the products in the address", (
 test("products/asset.html", "links to a comparison", (t) => {
   t.ok(t.one("a[href$='compare.html?pick=asset']"), "link is missing");
 });
+
+test("products/kolo.html", "leads to an application with the product chosen", (t) => {
+  t.ok(t.one("a[href$='apply.html?product=kolo']"), "link is missing");
+});
+
+test("apply.html?product=kolo", "starts with the chosen product", (t) => {
+  t.equal(t.one("[name=apply-product]:checked").value, "kolo", "product");
+});
