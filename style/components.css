@@ -37,7 +37,7 @@ body { background: var(--page); }
 .site-menu a[aria-current], .footer-links a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
 @media (max-width: 72rem) {
   .menu-button { display: block; margin-left: 0.4rem; }
-  .site-menu { position: absolute; inset: 100% 0 auto; display: none; flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 0.5rem var(--gutter) 1.5rem; background: var(--deep); max-height: calc(100dvh - 4.75rem); overflow: auto; }
+  .site-menu { position: absolute; inset: 100% 0 auto; display: none; flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 0.5rem var(--gutter) 1.5rem; background: var(--deep); max-height: calc(100vh - 4.75rem); max-height: calc(100dvh - 4.75rem); overflow: auto; }
   .site-menu.is-open { display: flex; }
   .site-menu a { padding-block: 0.8rem; font-size: 1.2rem; }
 }
