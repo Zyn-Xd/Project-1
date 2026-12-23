@@ -200,3 +200,12 @@ test("savings.html", "account thumbnails use a small photo on a wide screen", as
     t.ok(t.all("img[loading=lazy]").every((image) => image.decoding === "async"), "a lazy image blocks drawing");
   })
 );
+
+PAGES_TO_CHECK.forEach((page) =>
+  test(page, "has a title and description for search and sharing", (t) => {
+    const read = (selector) => t.one(selector)?.content || "";
+    t.ok(t.doc.title.length > 5 && t.doc.title.length <= 70, `title has ${t.doc.title.length} characters`);
+    t.ok(read("meta[name=description]").length > 30, "description is too short");
+    t.equal(read("meta[property='og:title']"), t.doc.title, "shared title");
+  })
+);
