@@ -304,7 +304,6 @@ dialog h2 { font-size: 1.75rem; }
   .account .button { grid-column: 3; grid-row: 1 / span 2; }
   .about-grid { grid-template-columns: 1fr 1fr; align-items: start; }
   .about-photo { grid-column: 1 / -1; }
-  .people { grid-template-columns: 1fr; }
   .people ul { justify-content: flex-start; column-gap: 3rem; }
   .contact dl div { grid-template-columns: 1fr; gap: 0; }
   .finder-results a { grid-template-columns: 1fr; gap: 0.3rem; }
@@ -312,11 +311,6 @@ dialog h2 { font-size: 1.75rem; }
 
 /* ============ Phones ============ */
 @media (max-width: 50rem) {
-  .menu-button { display: block; }
-  .site-menu { position: absolute; inset: 100% 0 auto; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 0.5rem var(--gutter) 1.5rem; background: var(--deep); }
-  .site-menu.is-open { display: flex; }
-  .site-menu a { padding-block: 0.8rem; font-size: 1.2rem; }
-
   .hero { grid-template-columns: 1fr; min-height: 0; }
   .hero-copy { padding: 2.25rem var(--gutter) 2.5rem; gap: 1.4rem; }
   .hero-photo { min-height: 0; aspect-ratio: 4 / 3; }
@@ -335,7 +329,6 @@ dialog h2 { font-size: 1.75rem; }
 }
 @media (max-width: 30rem) {
   .about-grid { grid-template-columns: 1fr; }
-  .contact dl div { grid-template-columns: 1fr; gap: 0; }
   th, td { padding-inline: 0.6rem; font-size: 0.9rem; }
 }
 
