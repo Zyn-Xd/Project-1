@@ -31,6 +31,23 @@ if ($("contact-form")) {
       // Storage is blocked: the message lasts until the page closes.
     }
   });
+  // Suggests the usual spelling when an address is one letter away from a common one.
+  const common = ["gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "icloud.com"];
+  const real = ["ymail.com", "mail.com", "email.com"];
+  $("email").addEventListener("change", () => {
+    const [user, domain = ""] = $("email").value.trim().toLowerCase().split("@");
+    const meant = !real.includes(domain) && common.find((known) => lettersApart(domain, known) === 1);
+    $("email-hint").replaceChildren();
+    if (!meant) return;
+    const button = el("button", { type: "button", className: "text-button", textContent: `Use ${user}@${meant}` });
+    button.addEventListener("click", () => {
+      $("email").value = `${user}@${meant}`;
+      $("email").dispatchEvent(new Event("input", { bubbles: true }));
+      $("email-hint").replaceChildren();
+      $("email").focus();
+    });
+    $("email-hint").append("Check the spelling. ", button);
+  });
   $("contact-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const phoneDigits = $("phone").value.replace(/\D/g, "").length;

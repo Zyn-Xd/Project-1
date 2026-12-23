@@ -634,3 +634,13 @@ test("contact.html", "an unfinished email survives a reload", async (t) => {
   });
   t.equal(frame.contentDocument.getElementById("message").value, "When can I visit?", "message");
 });
+
+test("contact.html", "spots a common email spelling mistake", (t) => {
+  t.set("email", "ada@gmial.com");
+  t.click(t.one("#email-hint button"));
+  t.equal(t.get("email").value, "ada@gmail.com", "address");
+  ["ada@gmail.com", "ada@ymail.com", "ada@school.edu.ng", "ada"].forEach((address) => {
+    t.set("email", address);
+    t.equal(t.text("email-hint"), "", address);
+  });
+});
