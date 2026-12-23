@@ -29,6 +29,7 @@ if ($("finder-results")) {
   choices.forEach((choice) => {
     choice.addEventListener("click", () => {
       choices.forEach((c) => c.setAttribute("aria-pressed", String(c === choice)));
+      $("finder-compare").href = `${ROOT}compare.html?pick=${SUGGESTIONS[choice.dataset.audience].map(([id]) => id).join()}`;
       $("finder-results").replaceChildren(
         ...SUGGESTIONS[choice.dataset.audience].map(([id, reason]) => {
           const link = document.createElement("a");

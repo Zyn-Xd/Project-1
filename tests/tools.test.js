@@ -325,3 +325,8 @@ test("compare.html", "table fits a phone without scrolling inside itself", (t) =
   const box = t.one(".table-scroll");
   t.ok(box.scrollWidth <= box.clientWidth + 1, `${box.scrollWidth}px of table in ${box.clientWidth}px`);
 }, { width: 375 });
+
+test("index.html", "finder results can be compared", (t) => {
+  t.click(t.one("[data-audience=school]"));
+  t.ok(t.get("finder-compare").href.endsWith("?pick=asset,flow,wealth-plus"), t.get("finder-compare").href);
+});
