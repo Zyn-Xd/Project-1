@@ -35,6 +35,13 @@ document.querySelectorAll("[data-money]").forEach((input) => {
   });
 });
 
+// Screen readers announce sliders as "9 months" instead of "9".
+document.querySelectorAll("input[type=range]").forEach((slider) => {
+  const describe = () => slider.setAttribute("aria-valuetext", months(Number(slider.value)));
+  slider.addEventListener("input", describe);
+  describe();
+});
+
 /* ---------- Phone menu ---------- */
 
 const menuButton = document.querySelector(".menu-button");

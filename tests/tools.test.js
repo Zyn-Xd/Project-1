@@ -167,3 +167,9 @@ test("loans.html", "asks for an amount instead of listing empty repayments", (t)
   t.set("loan-amount", "1000");
   t.ok(t.get("calc-note").hidden && !t.one(".schedule").hidden, "prompt stays");
 });
+
+test("savings.html", "slider is announced in months", (t) => {
+  t.equal(t.get("goal-months").getAttribute("aria-valuetext"), "9 months", "at first");
+  t.set("goal-months", "1");
+  t.equal(t.get("goal-months").getAttribute("aria-valuetext"), "1 month", "after a change");
+});
