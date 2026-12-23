@@ -104,6 +104,7 @@ const EDFIN_QUESTIONS = [
 $($questions -join ",`n")
 ];
 const EDFIN_TABLES = {
+  rate: $ExampleRate,
   loan: [$($loanAmounts -join ', ')],
   savings: [$($goalAmounts -join ', ')],
   fees: [$($feeAmounts -join ', ')],

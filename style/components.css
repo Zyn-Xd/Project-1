@@ -259,3 +259,4 @@ h3 a:hover { text-decoration: underline; }
   .field input:not([type="range"]), .field textarea, .field select { border-width: 2px; border-color: currentColor; }
   .small, .site-menu a { font-weight: 500; }
 }
+.schedule-print { margin-top: 1rem; }

@@ -57,6 +57,11 @@ if ($("calc-form")) {
 
     updateExtra(l);
 
+    // Tables exist for set amounts and times, all at one example rate.
+    const hasTable = EDFIN_TABLES.loan.includes(l.amount) && [3, 6, 9, 12, 18, 24, 36].includes(l.time) && l.yearly === EDFIN_TABLES.rate;
+    $("schedule-print").hidden = !hasTable;
+    $("schedule-print").firstElementChild.href = `${ROOT}tables/loan-${l.amount}.html?show=${encodeURIComponent(l.time + " months")}`;
+
     let balance = l.amount;
     const rows = [];
     for (let month = 1; month <= l.time; month++) {

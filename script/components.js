@@ -150,7 +150,9 @@ document.querySelectorAll("[data-tabs]").forEach((group, groupIndex) => {
   list.append(...tabs);
   group.prepend(list);
   group.classList.add("has-tabs");
-  select(0);
+  // ?show=12 months opens that tab.
+  const wanted = new URLSearchParams(location.search).get("show");
+  select(Math.max(panels.findIndex((panel) => panel.dataset.tab === wanted), 0));
 });
 
 /* ---------- Carousel (native scrolling, plus buttons) ---------- */

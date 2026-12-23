@@ -445,3 +445,14 @@ test("apply.html?product=kolo", "asks savers about saving, not borrowing", (t) =
   t.ok(t.text("apply-amount-label").includes("save"), t.text("apply-amount-label"));
   t.equal(t.text("apply-months-label"), "Save over", "time label");
 });
+
+test("loans.html", "links to the printable table only when it matches", (t) => {
+  t.ok(!t.get("schedule-print").hidden, "no link for a loan that has a table");
+  t.ok(t.one("#schedule-print a").href.endsWith("tables/loan-500000.html?show=12%20months"), t.one("#schedule-print a").href);
+  t.set("loan-rate", "18");
+  t.ok(t.get("schedule-print").hidden, "linked at a different rate");
+});
+
+test("tables/loan-500000.html?show=12 months", "opens the tab in the address", (t) => {
+  t.equal(t.one("[role=tab][aria-selected=true]").textContent, "12 months", "tab");
+});
