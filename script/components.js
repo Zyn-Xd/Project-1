@@ -51,6 +51,16 @@ function setTheme(theme) {
   themeButton.textContent = theme === "dark" ? "Light mode" : "Dark mode";
 }
 setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+// Follow the device until the visitor makes their own choice.
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+  let saved = null;
+  try {
+    saved = localStorage.getItem("edfin-theme");
+  } catch {
+    // Storage is blocked, so there is no saved choice.
+  }
+  if (!saved) setTheme(e.matches ? "dark" : "light");
+});
 themeButton.addEventListener("click", () => {
   const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   setTheme(theme);

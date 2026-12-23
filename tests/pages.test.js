@@ -25,7 +25,13 @@ PAGES_TO_CHECK.forEach((page) => {
   }, { width: 375 });
 });
 
+test("index.html", "a saved theme beats the device setting", (t) => {
+  t.equal(t.doc.documentElement.dataset.theme, "dark", "theme");
+  t.equal(t.text("theme-toggle"), "Light mode", "button");
+}, { storage: { "edfin-theme": "dark" } });
+
 test("index.html", "dark mode switches and is remembered", (t) => {
+  t.win.setTheme("light");
   t.click("theme-toggle");
   t.equal(t.doc.documentElement.dataset.theme, "dark", "theme");
   t.equal(t.win.localStorage.getItem("edfin-theme"), "dark", "saved theme");
