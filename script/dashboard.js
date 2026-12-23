@@ -251,9 +251,16 @@ $("dash-export").addEventListener("click", () => {
   toast("Demo transactions downloaded.");
 });
 
-// Compares one month's spending with the month before it.
+// Compares one month's spending with the month before it, or gives the average for all months.
 function describeChange() {
   const month = $("dash-month").value;
+  if (month === "all") {
+    const rows = periodRows();
+    const average = (test) => naira(rows.filter(test).reduce((sum, row) => sum + Math.abs(row.amount), 0) / SAMPLE_MONTHS.length);
+    $("dash-change").hidden = false;
+    $("dash-change").textContent = `On average, ${average((row) => row.amount > 0)} came in and ${average((row) => row.amount < 0)} went out each month.`;
+    return;
+  }
   const before = SAMPLE_MONTHS[SAMPLE_MONTHS.indexOf(month) - 1];
   $("dash-change").hidden = !before;
   if (!before) return;

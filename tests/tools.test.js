@@ -372,7 +372,7 @@ test("dashboard.html", "spending shares are shown and add up", (t) => {
 });
 
 test("dashboard.html", "compares a month with the one before", (t) => {
-  t.ok(t.get("dash-change").hidden, "shown for all six months");
+  t.equal(t.text("dash-change"), "On average, ₦324,333 came in and ₦203,033 went out each month.", "average");
   t.set("dash-month", "2026-07");
   t.ok(t.get("dash-change").hidden, "shown for the first month");
   t.set("dash-month", "2026-08");
