@@ -17,7 +17,7 @@ if ($("planner-form")) {
     $("plan-note").textContent = !p.goal
       ? "Enter the amount you want to save."
       : p.left
-        ? `That is about ${naira(p.weekly)} a week.`
+        ? `That is about ${naira(p.weekly)} a week, until ${monthFromNow(p.time - 1)}.`
         : "You already have enough for this goal.";
     $("plan-bar").style.width = p.percent + "%";
     $("plan-progress").textContent = `You have ${p.percent}% of your goal so far.`;

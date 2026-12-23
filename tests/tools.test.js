@@ -221,3 +221,8 @@ test("loans.html?amount=300000&months=10&rate=18&fees=2500", "opens a shared cal
   await t.wait(20);
   t.ok(copied.endsWith("?amount=300000&months=10&rate=18&fees=2500#calculator"), copied);
 });
+
+test("savings.html", "names the month a goal is reached", (t) => {
+  t.set("goal-months", "13");
+  t.ok(t.text("plan-note").includes(String(new Date().getFullYear() + 1)), t.text("plan-note"));
+});
