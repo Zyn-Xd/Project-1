@@ -1188,7 +1188,8 @@
       </div>
       <div class="field">
         <label for="enquiry-text">Your message</label>
-        <textarea id="enquiry-text" rows="5"></textarea>
+        <textarea id="enquiry-text" rows="5" maxlength="1000" aria-describedby="enquiry-left"></textarea>
+        <p class="small" id="enquiry-left">Up to 1,000 characters.</p>
       </div>
       <button class="button" type="submit">Continue in WhatsApp</button>
       <p class="small">WhatsApp opens with this message to 0809 886 6334. Nothing is sent until you press send there.</p>

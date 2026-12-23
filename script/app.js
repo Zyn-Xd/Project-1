@@ -183,6 +183,17 @@ function showError(inputId, errorId, message, focus = true) {
   return !message;
 }
 
+// Very long messages can be cut off on their way to WhatsApp or an email app.
+function countLeft(inputId, noteId) {
+  const input = $(inputId);
+  const start = $(noteId).textContent;
+  input.addEventListener("input", () => {
+    const left = input.maxLength - input.value.length;
+    $(noteId).textContent = left <= 200 ? `${left} ${left === 1 ? "character" : "characters"} left.` : start;
+  });
+}
+countLeft("enquiry-text", "enquiry-left");
+
 /* ---------- Referral code ---------- */
 
 if ($("copy-code")) {

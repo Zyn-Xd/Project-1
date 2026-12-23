@@ -601,3 +601,10 @@ test("apply.html?product=kolo", "can start again with empty answers", async (t) 
   t.equal(t.all("[name=apply-product]:checked").length, 0, "product");
   t.equal(JSON.parse(t.win.sessionStorage.getItem("edfin-apply")).values[0], "", "kept amount");
 });
+
+test("apply.html", "warns before a note gets too long", (t) => {
+  t.set("apply-note", "x".repeat(499));
+  t.equal(t.text("apply-note-left"), "1 character left.", "near the limit");
+  t.set("apply-note", "short");
+  t.equal(t.text("apply-note-left"), "Up to 500 characters.", "well under");
+});

@@ -93,7 +93,8 @@
             </div>
             <div class="field">
               <label for="apply-note">Anything else? (optional)</label>
-              <textarea id="apply-note" rows="3"></textarea>
+              <textarea id="apply-note" rows="3" maxlength="500" aria-describedby="apply-note-left"></textarea>
+              <p class="small" id="apply-note-left">Up to 500 characters.</p>
             </div>
           </fieldset>
           <fieldset data-step hidden>
@@ -168,7 +169,8 @@
       </div>
       <div class="field">
         <label for="enquiry-text">Your message</label>
-        <textarea id="enquiry-text" rows="5"></textarea>
+        <textarea id="enquiry-text" rows="5" maxlength="1000" aria-describedby="enquiry-left"></textarea>
+        <p class="small" id="enquiry-left">Up to 1,000 characters.</p>
       </div>
       <button class="button" type="submit">Continue in WhatsApp</button>
       <p class="small">WhatsApp opens with this message to 0809 886 6334. Nothing is sent until you press send there.</p>

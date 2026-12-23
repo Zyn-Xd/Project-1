@@ -40,7 +40,8 @@ description: Prepare an enquiry about an EdFin savings account or loan in four s
             </div>
             <div class="field">
               <label for="apply-note">Anything else? (optional)</label>
-              <textarea id="apply-note" rows="3"></textarea>
+              <textarea id="apply-note" rows="3" maxlength="500" aria-describedby="apply-note-left"></textarea>
+              <p class="small" id="apply-note-left">Up to 500 characters.</p>
             </div>
           </fieldset>
           <fieldset data-step hidden>

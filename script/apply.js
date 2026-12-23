@@ -96,6 +96,7 @@ if ($("apply-form")) {
   };
 
   $("apply-months").addEventListener("input", () => ($("apply-months-out").textContent = months(Number($("apply-months").value))));
+  countLeft("apply-note", "apply-note-left");
   restore();
   $("apply-form").addEventListener("input", keep);
   $("apply-restart").addEventListener("click", () => {
