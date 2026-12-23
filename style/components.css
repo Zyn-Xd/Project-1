@@ -239,7 +239,7 @@ h3 a:hover { text-decoration: underline; }
 .photo-credits li { padding-block: 0.3rem; break-inside: avoid; }
 
 /* ============ School fees planner ============ */
-.fee-year { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0.5rem; margin: 3.5rem 0 1rem; padding: 0; list-style: none; }
+.fee-year { display: grid; grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr)); gap: 0.5rem; margin: 3.5rem 0 1rem; padding: 0; list-style: none; }
 .fee-year li { display: grid; align-content: start; font-size: 0.9rem; line-height: 1.35; }
 .fee-track { display: flex; align-items: flex-end; height: 11rem; margin-bottom: 0.6rem; border-bottom: 2px solid var(--line); }
 .fee-bar { width: 100%; max-width: 3rem; height: calc(var(--share) * 100%); border-radius: 4px 4px 0 0; background: var(--mark); transform-origin: bottom; animation: fee-grow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }

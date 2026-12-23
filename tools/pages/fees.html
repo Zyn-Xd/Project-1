@@ -15,7 +15,7 @@ description: Turn termly school fees into one steady monthly saving, for one chi
       <div class="wrap">
         <div class="section-head">
           <h2 id="fees-title">Work out your plan</h2>
-          <p>The plan runs from May to April. It assumes fees are due in September, January and April, so check your school’s own dates.</p>
+          <p>The plan ends in April. It assumes fees are due in September, January and April, so check your school’s own dates.</p>
         </div>
         <div class="calc-grid">
           <form class="fields" id="fees-form" novalidate>
@@ -27,12 +27,16 @@ description: Turn termly school fees into one steady monthly saving, for one chi
               <label for="fees-children">Number of children</label>
               <select id="fees-children"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
             </div>
+            <div class="field">
+              <label for="fees-start">Start saving in</label>
+              <select id="fees-start"><option value="0">May</option><option value="1">June</option><option value="2">July</option><option value="3">August</option><option value="4">September</option><option value="5">October</option><option value="6">November</option><option value="7">December</option><option value="8">January</option><option value="9">February</option><option value="10">March</option><option value="11">April</option></select>
+            </div>
           </form>
           <div class="calc-result">
             <div aria-live="polite">
               <p>Save each month</p>
               <p class="big-number" id="fees-month">₦50,000</p>
-              <p id="fees-note">That covers ₦600,000 of fees over the year.</p>
+              <p id="fees-note">That covers ₦600,000 of fees, from May to April.</p>
             </div>
             <a class="button" href="https://wa.me/2348098866334" id="fees-ask">Ask about this plan</a>
           </div>

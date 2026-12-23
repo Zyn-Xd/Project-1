@@ -1,38 +1,46 @@
 /* School fees planner.
-   Twelve equal savings from May to April cover three terms of fees.
-   Saving starts in May, so the balance never drops below zero. */
+   Finds one monthly saving, from the starting month to April, that covers every
+   payment on time. */
 
 const FEE_MONTHS = ["May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr"];
+const FEE_MONTH_NAMES = ["May", "June", "July", "August", "September", "October", "November", "December", "January", "February", "March", "April"];
 const FEES_DUE = ["Sep", "Jan", "Apr"];
+
+// due: what must be paid in each month. Returns the smallest equal saving that never falls short.
+function smallestSaving(due) {
+  let total = 0;
+  return Math.ceil(due.reduce((most, amount, i) => Math.max(most, (total += amount) / (i + 1)), 0));
+}
 
 if ($("fees-form")) {
   const feePlan = () => {
     const fee = readMoney($("fees-amount"));
     const children = Number($("fees-children").value);
     const term = fee * children;
-    return { fee, children, term, monthly: Math.ceil(term / 4) };
+    const list = FEE_MONTHS.slice(Number($("fees-start").value));
+    const due = list.map((month) => (FEES_DUE.includes(month) ? term : 0));
+    return { fee, children, term, list, due, total: due.reduce((sum, amount) => sum + amount, 0), monthly: smallestSaving(due) };
   };
 
   const drawFees = () => {
     const p = feePlan();
     $("fees-month").textContent = naira(p.monthly);
-    $("fees-note").textContent = p.fee ? `That covers ${naira(p.term * 3)} of fees over the year.` : "Enter the fees for one term.";
+    $("fees-note").textContent = p.fee ? `That covers ${naira(p.total)} of fees, from ${FEE_MONTH_NAMES[Number($("fees-start").value)]} to April.` : "Enter the fees for one term.";
     let balance = 0;
+    const balances = p.due.map((due) => (balance += p.monthly - due));
+    const highest = Math.max(...balances, p.monthly, 1);
     $("fee-year").replaceChildren(
-      ...FEE_MONTHS.map((month) => {
-        const due = FEES_DUE.includes(month);
-        balance += p.monthly - (due ? p.term : 0);
+      ...p.list.map((month, i) => {
         const bar = el("span", { className: "fee-bar" });
-        bar.style.setProperty("--share", p.term ? balance / (p.term * 1.25) : 0);
-        const item = el(
+        bar.style.setProperty("--share", balances[i] / highest);
+        return el(
           "li",
-          { className: due ? "is-due" : "" },
+          { className: p.due[i] ? "is-due" : "" },
           el("span", { className: "fee-track" }, bar),
           el("strong", { textContent: month }),
-          el("span", { className: "fee-left", textContent: naira(balance) }),
-          el("span", { className: "fee-due", textContent: due ? `after ${naira(p.term)} fees` : "" })
+          el("span", { className: "fee-left", textContent: naira(balances[i]) }),
+          el("span", { className: "fee-due", textContent: p.due[i] ? `after ${naira(p.due[i])} fees` : "" })
         );
-        return item;
       })
     );
   };

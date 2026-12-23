@@ -252,3 +252,13 @@ test("savings.html", "copies a link to the goal", async (t) => {
   await t.wait(20);
   t.ok(copied.endsWith("?goal=600000&saved=60000&time=9#planner"), copied);
 });
+
+test("fees.html", "covers fees on time from any starting month", (t) => {
+  for (let start = 0; start < 12; start++) {
+    t.set("fees-start", String(start));
+    t.equal(balances(t).length, 12 - start, `months from ${start}`);
+    t.ok(balances(t).every((left) => left >= 0), `starting in month ${start} falls short`);
+  }
+  t.set("fees-start", "4");
+  t.equal(t.text("fees-month"), "₦200,000", "starting when the first fees are due");
+});
