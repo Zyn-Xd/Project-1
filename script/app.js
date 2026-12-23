@@ -143,6 +143,7 @@ const dialog = $("enquiry");
 function openEnquiry(title, message) {
   $("enquiry-title").textContent = title;
   $("enquiry-text").value = message;
+  fillName();
   showError("enquiry-name", "enquiry-error", "");
   showError("enquiry-text", "enquiry-text-error", "");
   dialog.showModal();
@@ -196,6 +197,29 @@ function countLeft(inputId, noteId) {
   });
 }
 countLeft("enquiry-text", "enquiry-left");
+
+/* ---------- The visitor's name ---------- */
+
+// A name typed in one form fills the others. It is kept in this tab only.
+const nameFields = ["enquiry-name", "apply-name", "name"].map($).filter(Boolean);
+function fillName() {
+  try {
+    const name = sessionStorage.getItem("edfin-name") || "";
+    nameFields.forEach((field) => (field.value = field.value || name));
+  } catch {
+    // Storage is blocked, so each form asks again.
+  }
+}
+nameFields.forEach((field) =>
+  field.addEventListener("input", () => {
+    try {
+      sessionStorage.setItem("edfin-name", field.value.trim());
+    } catch {
+      // Storage is blocked.
+    }
+  })
+);
+fillName();
 
 /* ---------- Referral code ---------- */
 

@@ -101,6 +101,11 @@ if ($("apply-form")) {
   $("apply-form").addEventListener("input", keep);
   $("apply-restart").addEventListener("click", () => {
     $("apply-form").reset();
+    try {
+      sessionStorage.removeItem("edfin-name");
+    } catch {
+      // Storage is blocked, so no name was kept.
+    }
     $("apply-months-out").textContent = months(Number($("apply-months").value));
     show(0);
   });

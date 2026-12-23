@@ -617,3 +617,10 @@ test("index.html", "does not send an empty WhatsApp message", (t) => {
   t.equal(t.opened.length, 0, "messages");
   t.equal(t.text("enquiry-text-error"), "Write a short message.", "error");
 });
+
+test("contact.html", "a name typed once fills the other forms", (t) => {
+  t.set("name", "Ada Obi");
+  t.set("pay-amount", "5000");
+  t.submit("pay-form");
+  t.equal(t.get("enquiry-name").value, "Ada Obi", "name in the WhatsApp form");
+});
