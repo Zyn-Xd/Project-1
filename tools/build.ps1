@@ -61,10 +61,23 @@ function Save-Page($file, $title, $description, $content) {
   Save-Text "$site\$file" $page
 }
 
+function Get-Slug($text) { ([regex]::Replace($text.ToLower(), '[^a-z0-9]+', '-')).Trim('-') }
+
 # ---------- Products ----------
 $json = Read-Text "$tools\products.json"
 $products = $json | ConvertFrom-Json
-Save-Text "$site\script\data.js" "/* Built from tools/products.json. Edit that file, then run tools/build.ps1. */`nconst EDFIN_PRODUCTS = $($json.Trim());`n"
+$questions = foreach ($m in [regex]::Matches((Read-Text "$tools\pages\help.html"), '<details><summary>(.*?)</summary><p>(.*?)</p></details>')) {
+  $answer = [Net.WebUtility]::HtmlDecode(($m.Groups[2].Value -replace '<[^>]+>', ''))
+  "  " + (ConvertTo-Json ([ordered]@{ id = (Get-Slug $m.Groups[1].Value); question = $m.Groups[1].Value; answer = $answer }) -Compress)
+}
+Save-Text "$site\script\data.js" @"
+/* Built from tools/products.json and tools/pages/help.html. Edit those files, then run tools/build.ps1. */
+const EDFIN_PRODUCTS = $($json.Trim());
+const EDFIN_QUESTIONS = [
+$($questions -join ",`n")
+];
+
+"@.Replace("`r`n", "`n")
 
 $template = Read-Text "$tools\product.html"
 $parents = @{ savings = 'savings.html', 'Savings'; loan = 'loans.html', 'Loans'; abroad = 'study-abroad.html', 'Study abroad' }
@@ -80,7 +93,6 @@ foreach ($p in $products) {
 }
 
 # ---------- Hand-written pages ----------
-function Get-Slug($text) { ([regex]::Replace($text.ToLower(), '[^a-z0-9]+', '-')).Trim('-') }
 $compare = foreach ($p in $products) {
   $n = Protect-Html $p.name
   "              <tr data-kind=`"$($p.kind)`">`n                <th scope=`"row`"><a href=`"./products/$($p.id).html`">$n</a></th>`n                <td>$(Protect-Html $p.best)</td>`n                <td>$(Protect-Html ($p.who -join ', '))</td>`n                <td><label><input type=`"checkbox`" value=`"$($p.id)`" aria-label=`"Compare $n`" /></label></td>`n              </tr>"

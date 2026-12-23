@@ -23,6 +23,7 @@ const SEARCH_ITEMS = [
     words: [p.name, p.best, p.lead, ...p.who, ...p.uses].join(" ").toLowerCase(),
   })),
   ...PAGES.map(([title, url, words]) => ({ title, url, note: "", words: `${title} ${words}`.toLowerCase() })),
+  ...EDFIN_QUESTIONS.map((q) => ({ title: q.question, url: `help.html#${q.id}`, note: q.answer, words: `${q.question} ${q.answer}` })),
 ];
 
 function runSearch() {

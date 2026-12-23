@@ -1,4 +1,4 @@
-/* Built from tools/products.json. Edit that file, then run tools/build.ps1. */
+/* Built from tools/products.json and tools/pages/help.html. Edit those files, then run tools/build.ps1. */
 const EDFIN_PRODUCTS = [
   {"id":"kolo","name":"EdFin Kolo","kind":"savings","image":"photos/kolo-pexels-3833052.webp","alt":"Hand dropping a coin into a clear piggy bank","best":"A future purpose","lead":"A target savings account that helps young people build a saving habit.","who":["Young savers","Anyone starting with a small target"],"uses":["Saving for a future purpose","Learning to save regularly"],"ask":["What is the minimum opening amount?","Can a parent open the account for a child?","When can I withdraw?"]},
   {"id":"wealth","name":"EdFin Wealth","kind":"savings","image":"photos/wealth-pexels-7007191.webp","alt":"Smiling woman on a sofa holding a phone and a bank card","best":"Everyday transactions","lead":"A savings account you can also use to make transactions.","who":["People who want savings they can use"],"uses":["Keeping money ready for transactions","Saving without a fixed target"],"ask":["Are there any account charges?","How can I make transactions?","What documents do I need?"]},
@@ -11,4 +11,21 @@ const EDFIN_PRODUCTS = [
   {"id":"prodigy","name":"Study abroad loan with Prodigy","kind":"abroad","image":"clean/prodigy.webp","alt":"Prodigy Finance logo","best":"Study abroad","lead":"Borrow for study in Canada, the United States and various European countries through Prodigy.","who":["Students going to a school on Prodigy's list"],"uses":["Funding education overseas"],"ask":["Is my school on the list?","Where do I enter referral code RPA13C70?","What does Prodigy need from me?"]},
   {"id":"mpower","name":"Study abroad loan with MPOWER","kind":"abroad","image":"clean/mpower.webp","alt":"Two graduates beside the MPOWER Financing logo","best":"Study abroad","lead":"Borrow for study in Canada, the United States and various European countries through MPOWER.","who":["Students going to a school on MPOWER's list"],"uses":["Funding education overseas"],"ask":["Is my school on the list?","How do I apply through EdFin?","What does MPOWER need from me?"]},
   {"id":"proof-of-funds","name":"Andrew Loan Proof of Funds","kind":"abroad","image":"clean/proof-of-funds.svg","alt":"Illustration of a document protected by a shield with a tick","best":"Proof of funds","lead":"Helps students show that they can pay for their education abroad.","who":["Students applying to study abroad"],"uses":["Showing proof of funds"],"ask":["Which documents will I receive?","How long are the funds held?","What does it cost?"]}
+];
+const EDFIN_QUESTIONS = [
+  {"id":"which-account-is-for-everyday-transactions","question":"Which account is for everyday transactions?","answer":"EdFin Wealth. It is a savings account you can also use to make transactions."},
+  {"id":"which-account-suits-a-young-saver","question":"Which account suits a young saver?","answer":"EdFin Kolo. It is a target savings account that encourages young people to save."},
+  {"id":"can-a-school-open-a-savings-account","question":"Can a school open a savings account?","answer":"Yes. Wealth Plus and Invest are both open to schools."},
+  {"id":"what-interest-will-my-savings-earn","question":"What interest will my savings earn?","answer":"This site does not list rates. Ask the bank for the current rate before you open an account."},
+  {"id":"which-loan-covers-school-fees","question":"Which loan covers school fees?","answer":"EdFin Wise. It helps parents when fees are due before they are paid."},
+  {"id":"which-loan-is-right-for-a-school","question":"Which loan is right for a school?","answer":"Choose EdFin Asset for buildings and equipment. Choose EdFin Flow for running costs such as salaries and rent."},
+  {"id":"is-there-a-loan-for-teachers","question":"Is there a loan for teachers?","answer":"Yes. EdFin Empower offers personal loans to teachers and school owners."},
+  {"id":"are-the-calculator-rates-real-offers","question":"Are the calculator rates real offers?","answer":"No. They are examples. Ask the bank for your rate and any fees, then enter the rate in the calculator."},
+  {"id":"where-can-i-study","question":"Where can I study?","answer":"The Prodigy and MPOWER loans give access to schools in Canada, the United States and various European countries."},
+  {"id":"where-do-i-use-the-referral-code","question":"Where do I use the referral code?","answer":"Use RPA13C70 when you apply to Prodigy through EdFin."},
+  {"id":"what-is-proof-of-funds","question":"What is proof of funds?","answer":"It shows that you can pay for your education abroad. EdFin offers Andrew Loan Proof of Funds for this."},
+  {"id":"can-i-pay-on-this-website","question":"Can I pay on this website?","answer":"No. You can ask for payment details on WhatsApp. This site does not take money or card details."},
+  {"id":"when-is-the-branch-open","question":"When is the branch open?","answer":"Monday to Friday, 8am to 4pm. Saturday visits are by appointment. The branch is closed on Sunday."},
+  {"id":"is-edfin-regulated","question":"Is EdFin regulated?","answer":"Yes. EdFin is regulated by the CBN and insured by the NDIC."},
+  {"id":"how-do-i-report-wrongdoing","question":"How do I report wrongdoing?","answer":"Email whistleblowing@edfinmfb.com."}
 ];

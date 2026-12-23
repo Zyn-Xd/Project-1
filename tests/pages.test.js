@@ -113,3 +113,10 @@ test("index.html", "Ctrl+K and / open search", (t) => {
 test("help.html#what-is-proof-of-funds", "a link opens its question", (t) => {
   t.ok(t.get("what-is-proof-of-funds").open, "question is closed");
 });
+
+test("index.html", "search answers a help question", (t) => {
+  t.click("search-open");
+  t.set("search-input", "saturday branch");
+  const link = t.one("#search-results a");
+  t.ok(link.getAttribute("href").endsWith("help.html#when-is-the-branch-open"), link.getAttribute("href"));
+});
