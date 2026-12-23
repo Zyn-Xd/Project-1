@@ -712,3 +712,13 @@ test("dashboard.html", "sorts by description from A to Z first", (t) => {
   t.equal(t.one("[aria-sort]").getAttribute("aria-sort"), "ascending", "order");
   t.ok(t.get("dash-rows").rows[0].cells[1].textContent.startsWith("Airtime and data"), t.get("dash-rows").rows[0].textContent);
 });
+
+test("dashboard.html", "chart keys jump to the ends and close the label", (t) => {
+  const chart = t.one("#dash-line svg");
+  t.key(chart, "Home");
+  t.ok(t.one(".chart-tip").textContent.includes("1 Jul"), t.one(".chart-tip").textContent);
+  t.key(chart, "End");
+  t.ok(t.one(".chart-tip").textContent.includes("27 Dec"), t.one(".chart-tip").textContent);
+  t.key(chart, "Escape");
+  t.ok(t.one(".chart-tip").hidden, "label stays open");
+});

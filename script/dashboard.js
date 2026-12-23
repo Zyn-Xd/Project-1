@@ -100,7 +100,7 @@ function drawLine(rows) {
   const chart = svg("svg", { viewBox: `0 0 ${width} ${height}`, width, height, role: "img", tabindex: 0 });
   chart.setAttribute(
     "aria-label",
-    `Balance from ${naira(rows[0].balance)} on ${DAY.format(first)} to ${naira(rows[rows.length - 1].balance)} on ${DAY.format(last)}. Use the arrow keys to read each point. All values are in the table below.`
+    `Balance from ${naira(rows[0].balance)} on ${DAY.format(first)} to ${naira(rows[rows.length - 1].balance)} on ${DAY.format(last)}. Use the arrow keys, Home and End to read each point. All values are in the table below.`
   );
   for (let value = 0; value <= top; value += step) {
     chart.append(
@@ -146,9 +146,11 @@ function drawLine(rows) {
   chart.addEventListener("blur", leave);
   chart.addEventListener("focus", () => point(index));
   chart.addEventListener("keydown", (e) => {
-    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    if (e.key === "Escape") return leave();
+    const next = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: rows.length - 1 }[e.key];
+    if (next === undefined) return;
     e.preventDefault();
-    point(index + (e.key === "ArrowRight" ? 1 : -1));
+    point(next);
   });
   box.replaceChildren(chart, tip);
 }
