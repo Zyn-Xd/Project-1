@@ -511,3 +511,14 @@ test("savings.html", "slider buttons move one month at a time", (t) => {
   t.set("goal-months", "60");
   t.ok(more.disabled && !less.disabled, "can go past the end");
 });
+
+[["loans.html", "calc-form", "loan-amount", "calc-month"], ["savings.html", "planner-form", "goal", "plan-month"], ["fees.html", "fees-form", "fees-amount", "fees-month"]].forEach(([page, form, field, result]) =>
+  test(page, "can start again from the example", async (t) => {
+    const first = t.text(result);
+    t.set(field, "900000");
+    t.ok(t.text(result) !== first, "result did not change");
+    t.click(t.one(`#${form} [type=reset]`));
+    await t.wait(20);
+    t.equal(t.text(result), first, "result");
+  })
+);

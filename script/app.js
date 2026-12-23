@@ -94,6 +94,14 @@ function fillFromAddress(id, name) {
   if ($(id).type === "range") describeSlider($(id));
 }
 
+// "Start again" puts a tool back to its first example. The fields change just after this event.
+document.addEventListener("reset", (e) =>
+  setTimeout(() => {
+    e.target.querySelectorAll("input[type=range]").forEach(describeSlider);
+    e.target.dispatchEvent(new Event("input", { bubbles: true }));
+  })
+);
+
 /* ---------- Phone menu ---------- */
 
 const menuButton = document.querySelector(".menu-button");

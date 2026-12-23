@@ -280,3 +280,4 @@ tfoot th, tfoot td { border-top: 2px solid var(--line); font-weight: 700; }
 .stepper { display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem; align-items: center; }
 .stepper button { width: 2.75rem; height: 2.75rem; padding: 0; border: 2px solid currentColor; border-radius: 50%; background: none; color: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer; }
 .stepper button:disabled { opacity: 0.4; cursor: not-allowed; }
+.text-button { justify-self: start; min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
