@@ -11,12 +11,16 @@ $utf8 = New-Object Text.UTF8Encoding $false
 $inv = [Globalization.CultureInfo]::InvariantCulture
 $sign = [string][char]0x20A6
 
+$written = 0
 $ExampleRate = 24                 # yearly %, used for the month-by-month tables
 $CompareRates = 18, 24, 30        # yearly %, shown side by side
 $Terms = 3, 6, 9, 12, 18, 24, 36  # months
 
 function Read-Text($path) { [IO.File]::ReadAllText($path, $utf8).Replace("`r`n", "`n") }
 function Save-Text($path, $text) {
+  # Leave a file alone when nothing in it changed.
+  if ([IO.File]::Exists($path) -and [IO.File]::ReadAllText($path, $utf8) -ceq $text) { return }
+  $script:written++
   [void][IO.Directory]::CreateDirectory((Split-Path $path))
   [IO.File]::WriteAllText($path, $text, $utf8)
 }
@@ -249,4 +253,4 @@ foreach ($f in $pages) {
 }
 $count = 0
 Get-ChildItem $site -Recurse -Include *.html, *.css, *.js | Where-Object { $_.FullName -notlike "$tools*" } | ForEach-Object { $count += [IO.File]::ReadAllLines($_.FullName).Length }
-Write-Output "$($pages.Count) pages, $bad problems, $count lines"
+Write-Output "$($pages.Count) pages, $written files updated, $bad problems, $count lines"
