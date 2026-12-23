@@ -47,6 +47,16 @@ The build also checks the links between pages and counts the lines.
 | `style/` | Stylesheets |
 | `products/`, `tables/` | Built pages |
 
+## Testing
+
+The tests need Chrome or Edge. They open the built pages, use them as a visitor would and check the results.
+
+```
+powershell -ExecutionPolicy Bypass -File tests\run.ps1
+```
+
+Add `-Only fees.html,loans.html` to test some pages only. Tests are in `tests/*.test.js`.
+
 ## How it was made
 
 Most of the current site was written with Claude, an AI coding assistant. Most of the line count comes from the tables in `tables/`, which `tools/build.ps1` generates.
