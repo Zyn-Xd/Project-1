@@ -248,7 +248,19 @@ if ($("help-filter")) {
 
 /* ---------- Printable tables ---------- */
 
-document.querySelectorAll("[data-print]").forEach((button) => button.addEventListener("click", () => print()));
+// A print button inside a tool prints that tool. One in the page heading prints the whole page.
+document.querySelectorAll("[data-print]").forEach((button) =>
+  button.addEventListener("click", () => {
+    const tool = button.closest(".planner, .calculator, #fees-planner");
+    tool?.classList.add("print-this");
+    document.body.classList.toggle("print-one", Boolean(tool));
+    print();
+  })
+);
+addEventListener("afterprint", () => {
+  document.body.classList.remove("print-one");
+  document.querySelector(".print-this")?.classList.remove("print-this");
+});
 
 document.querySelectorAll("[data-picker]").forEach((form) => {
   form.addEventListener("submit", (e) => {

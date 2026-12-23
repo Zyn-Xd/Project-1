@@ -238,3 +238,13 @@ test("savings.html", "paper shows sections that have not scrolled into view", (t
   t.one("link[media=print]").media = "all";
   t.equal(t.win.getComputedStyle(section).opacity, "1", "opacity");
 });
+
+test("savings.html", "a tool's print button prints only that tool", (t) => {
+  t.one("link[media=print]").media = "all";
+  let shown;
+  t.win.print = () => (shown = t.all("main > *").filter((node) => t.win.getComputedStyle(node).display !== "none").map((node) => node.id));
+  t.click(t.one("#planner [data-print]"));
+  t.equal(shown.join(), "planner", "printed sections");
+  t.win.dispatchEvent(new t.win.Event("afterprint"));
+  t.ok(t.all("main > *").every((node) => t.win.getComputedStyle(node).display !== "none"), "sections stay hidden");
+});
