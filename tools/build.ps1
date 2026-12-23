@@ -86,6 +86,13 @@ function Get-Slug($text) { ([regex]::Replace($text.ToLower(), '[^a-z0-9]+', '-')
 # ---------- Products ----------
 $json = Read-Text "$tools\products.json"
 $products = $json | ConvertFrom-Json
+foreach ($p in $products) {
+  foreach ($field in 'id', 'name', 'kind', 'image', 'width', 'height', 'best', 'lead', 'who', 'uses', 'ask') {
+    if (-not $p.$field) { throw "products.json: '$($p.id)' has no '$field'" }
+  }
+  if ('savings', 'loan', 'abroad' -notcontains $p.kind) { throw "products.json: '$($p.id)' has an unknown kind '$($p.kind)'" }
+  if (-not [IO.File]::Exists("$site\assets\image\$($p.image)")) { throw "products.json: the image for '$($p.id)' does not exist" }
+}
 $questions = foreach ($m in [regex]::Matches((Read-Text "$tools\pages\help.html"), '<details><summary>(.*?)</summary><p>(.*?)</p></details>')) {
   $answer = [Net.WebUtility]::HtmlDecode(($m.Groups[2].Value -replace '<[^>]+>', ''))
   "  " + (ConvertTo-Json ([ordered]@{ id = (Get-Slug $m.Groups[1].Value); question = $m.Groups[1].Value; answer = $answer }) -Compress)
