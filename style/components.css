@@ -292,3 +292,4 @@ h3 a:hover { text-decoration: underline; }
 th button { min-height: 2.75rem; margin: -0.65rem 0; padding: 0; border: 0; background: none; font-weight: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
 [aria-sort] button::after { content: " \2193"; }
 [aria-sort="ascending"] button::after { content: " \2191"; }
+#apply-copy { justify-self: start; }

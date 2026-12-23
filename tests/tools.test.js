@@ -418,3 +418,16 @@ test("apply.html", "answers survive a reload", async (t) => {
   t.equal(doc.getElementById("apply-amount").value, "250,000", "amount");
   t.equal(doc.getElementById("apply-months-out").textContent, "18 months", "time");
 });
+
+test("apply.html?product=wise", "message can be copied instead of sent", async (t) => {
+  let copied;
+  Object.defineProperty(t.win.navigator, "clipboard", { value: { writeText: async (text) => (copied = text) } });
+  t.submit("apply-form");
+  t.set("apply-amount", "90k");
+  t.submit("apply-form");
+  t.set("apply-name", "Ada");
+  t.submit("apply-form");
+  t.click("apply-copy");
+  await t.wait(20);
+  t.ok(copied.includes("Ada") && copied.includes("₦90,000"), copied);
+});

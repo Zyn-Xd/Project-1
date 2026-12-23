@@ -63,6 +63,16 @@ if ($("apply-form")) {
     }
   };
 
+  $("apply-copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(message());
+      toast("Message copied.");
+    } catch {
+      getSelection().selectAllChildren($("apply-preview"));
+      toast("Message selected. Copy it from here.");
+    }
+  });
+
   const show = (index) => {
     current = index;
     steps.forEach((step, i) => (step.hidden = i !== index));
