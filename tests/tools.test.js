@@ -398,3 +398,8 @@ test("contact.html", "an error clears once the visitor starts to fix it", (t) =>
   t.equal(t.text("email-error"), "", "email error");
   t.ok(t.text("message-error"), "other errors are cleared too");
 });
+
+test("contact.html", "warns before a message gets too long", (t) => {
+  t.set("message", "a".repeat(1400));
+  t.equal(t.text("message-left"), "100 characters left.", "count");
+});

@@ -15,6 +15,12 @@ if ($("pay-form")) {
 /* ---------- Contact form, sent through the visitor's email app ---------- */
 
 if ($("contact-form")) {
+  // Very long messages can be cut off when they are passed to an email app.
+  const showLeft = () => {
+    const left = $("message").maxLength - $("message").value.length;
+    $("message-left").textContent = left <= 200 ? `${left} characters left.` : "Up to 1,500 characters.";
+  };
+  $("message").addEventListener("input", showLeft);
   $("contact-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const phoneDigits = $("phone").value.replace(/\D/g, "").length;

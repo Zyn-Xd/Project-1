@@ -418,7 +418,8 @@ description: Savings accounts, school fees loans, school finance and study abroa
           </div>
           <div class="field">
             <label for="message">Your financial goals or concerns</label>
-            <textarea id="message" name="message" rows="4" required aria-describedby="message-error"></textarea>
+            <textarea id="message" name="message" rows="4" maxlength="1500" required aria-describedby="message-error message-left"></textarea>
+            <p class="small" id="message-left">Up to 1,500 characters.</p>
             <p class="error" id="message-error"></p>
           </div>
           <button class="button" type="submit">Open email draft</button>
