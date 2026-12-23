@@ -706,3 +706,9 @@ test("dashboard.html?account=kolo&month=2026-10", "opens the account and period 
   t.set("dash-month", "2026-11");
   t.ok(t.win.location.search.includes("month=2026-11"), t.win.location.search);
 });
+
+test("dashboard.html", "sorts by description from A to Z first", (t) => {
+  t.click(t.one("[data-sort=text]"));
+  t.equal(t.one("[aria-sort]").getAttribute("aria-sort"), "ascending", "order");
+  t.ok(t.get("dash-rows").rows[0].cells[1].textContent.startsWith("Airtime and data"), t.get("dash-rows").rows[0].textContent);
+});

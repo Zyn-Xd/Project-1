@@ -195,7 +195,7 @@ const order = { by: "date", down: true };
 
 document.querySelectorAll("[data-sort]").forEach((button) =>
   button.addEventListener("click", () => {
-    order.down = order.by === button.dataset.sort ? !order.down : true;
+    order.down = order.by === button.dataset.sort ? !order.down : button.dataset.sort !== "text";
     order.by = button.dataset.sort;
     document.querySelectorAll("[data-sort]").forEach((other) => {
       const heading = other.closest("th");
@@ -206,7 +206,8 @@ document.querySelectorAll("[data-sort]").forEach((button) =>
 );
 
 function inOrder(rows) {
-  const sorted = order.by === "amount" ? [...rows].sort((a, b) => a.amount - b.amount) : [...rows];
+  const compare = { amount: (a, b) => a.amount - b.amount, text: (a, b) => a.text.localeCompare(b.text) }[order.by];
+  const sorted = compare ? [...rows].sort(compare) : [...rows];
   return order.down ? sorted.reverse() : sorted;
 }
 
