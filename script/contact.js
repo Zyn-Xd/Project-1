@@ -16,6 +16,21 @@ if ($("pay-form")) {
 
 if ($("contact-form")) {
   countLeft("message", "message-left");
+  // Keeps an unfinished message in this tab, so a reload does not lose it.
+  const kept = ["email", "phone", "message"];
+  try {
+    const values = JSON.parse(sessionStorage.getItem("edfin-contact")) || [];
+    kept.forEach((id, i) => ($(id).value = values[i] || ""));
+  } catch {
+    // Nothing usable was kept.
+  }
+  $("contact-form").addEventListener("input", () => {
+    try {
+      sessionStorage.setItem("edfin-contact", JSON.stringify(kept.map((id) => $(id).value)));
+    } catch {
+      // Storage is blocked: the message lasts until the page closes.
+    }
+  });
   $("contact-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const phoneDigits = $("phone").value.replace(/\D/g, "").length;

@@ -624,3 +624,13 @@ test("contact.html", "a name typed once fills the other forms", (t) => {
   t.submit("pay-form");
   t.equal(t.get("enquiry-name").value, "Ada Obi", "name in the WhatsApp form");
 });
+
+test("contact.html", "an unfinished email survives a reload", async (t) => {
+  t.set("message", "When can I visit?");
+  const frame = document.querySelector("#stage iframe");
+  await new Promise((done) => {
+    frame.addEventListener("load", done, { once: true });
+    frame.contentWindow.location.reload();
+  });
+  t.equal(frame.contentDocument.getElementById("message").value, "When can I visit?", "message");
+});
