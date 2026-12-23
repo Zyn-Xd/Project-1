@@ -235,3 +235,12 @@ test("savings.html", "works out the time from a monthly amount", (t) => {
   t.set("goal-afford", "1");
   t.ok(t.text("goal-afford-note").includes("more than 50 years"), "no limit on time");
 });
+
+test("savings.html?goal=900000&saved=0&time=18", "opens with a goal from the address", (t) => {
+  t.equal(t.text("plan-month"), "₦50,000", "monthly");
+  t.equal(t.text("goal-months-out"), "18 months", "time");
+});
+
+test("tables/savings-600000.html", "links to the planner with its goal", (t) => {
+  t.ok(t.one("a[href*='savings.html?goal=600000']"), "link is missing");
+});

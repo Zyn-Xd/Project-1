@@ -33,6 +33,10 @@ if ($("planner-form")) {
     $("plan-bar").style.width = p.percent + "%";
     $("plan-progress").textContent = `You have ${p.percent}% of your goal so far.`;
   }
+  // Printable tables and copied links open this page with a goal already filled in.
+  fillFromAddress("goal", "goal");
+  fillFromAddress("saved", "saved");
+  fillFromAddress("goal-months", "time");
   $("planner-form").addEventListener("input", updatePlan);
   updatePlan();
   $("planner-form").addEventListener("submit", (e) => e.preventDefault());

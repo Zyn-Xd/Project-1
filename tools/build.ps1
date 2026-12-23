@@ -166,7 +166,7 @@ for ($i = 0; $i -lt $goalAmounts.Count; $i++) {
         <h1>Saving $n</h1>
         <p>Find the time you have, then read across. Interest is not included.</p>
         <div class="actions">
-          <a class="button button-lime" href="./savings.html">See savings accounts</a>
+          <a class="button button-lime" href="./savings.html?goal=$a&amp;saved=0#planner">Plan this goal</a>
           <button class="button button-outline" type="button" data-print>Print this page</button>
         </div>
       </div>

@@ -61,7 +61,8 @@ async function copyLink(values, id) {
 }
 // Fills a field from the page address, such as ?amount=500000.
 function fillFromAddress(id, name) {
-  const value = Number(new URLSearchParams(location.search).get(name) || NaN);
+  const text = new URLSearchParams(location.search).get(name);
+  const value = text ? Number(text) : NaN;
   if (!(value >= 0)) return;
   $(id).value = $(id).hasAttribute("data-money") ? Math.floor(value).toLocaleString("en-NG") : value;
   if ($(id).type === "range") describeSlider($(id));
