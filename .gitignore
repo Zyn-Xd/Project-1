@@ -1,0 +1,9 @@
+# Test browser profile and output
+tests/.tmp/
+
+# Files the operating system or editor adds
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+*.log
