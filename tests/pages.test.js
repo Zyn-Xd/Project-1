@@ -142,3 +142,7 @@ test("index.html", "search finds a printable table by amount", (t) => {
   t.set("search-input", "160,000");
   t.equal(t.all("#search-results a").length, 3, "one of each table");
 });
+
+test("contact.html", "links that open a new tab say so", (t) => {
+  t.all("a[target=_blank]").forEach((link) => t.ok(link.textContent.includes("new tab"), link.href));
+});
