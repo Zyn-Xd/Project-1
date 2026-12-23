@@ -271,3 +271,10 @@ test("fees.html", "counts money already saved", (t) => {
   t.equal(t.text("fees-month"), "₦0", "monthly when fees are covered");
   t.ok(t.text("fees-note").includes("already have enough"), t.text("fees-note"));
 });
+
+test("fees.html", "adds books and uniform in September", (t) => {
+  t.set("fees-extra", "25,000");
+  t.ok(t.text("fees-note").includes("₦650,000"), t.text("fees-note"));
+  t.ok(t.all(".fee-due")[4].textContent.includes("₦250,000"), "September payment");
+  t.ok(balances(t).every((left) => left >= 0), "a balance fell below zero");
+});

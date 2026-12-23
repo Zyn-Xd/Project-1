@@ -17,8 +17,9 @@ if ($("fees-form")) {
     const fee = readMoney($("fees-amount"));
     const children = Number($("fees-children").value);
     const term = fee * children;
+    const extra = readMoney($("fees-extra")) * children;
     const list = FEE_MONTHS.slice(Number($("fees-start").value));
-    const due = list.map((month) => (FEES_DUE.includes(month) ? term : 0));
+    const due = list.map((month) => (FEES_DUE.includes(month) ? term : 0) + (month === "Sep" ? extra : 0));
     const saved = readMoney($("fees-saved"));
     return { fee, children, term, saved, list, due, total: due.reduce((sum, amount) => sum + amount, 0), monthly: smallestSaving(due, saved) };
   };
@@ -26,7 +27,7 @@ if ($("fees-form")) {
   const drawFees = () => {
     const p = feePlan();
     $("fees-month").textContent = naira(p.monthly);
-    $("fees-note").textContent = p.fee && p.saved >= p.total ? "You already have enough for these fees." : p.fee ? `That covers ${naira(p.total)} of fees, from ${FEE_MONTH_NAMES[Number($("fees-start").value)]} to April.` : "Enter the fees for one term.";
+    $("fees-note").textContent = p.fee && p.saved >= p.total ? "You already have enough for these fees." : p.fee ? `That covers ${naira(p.total)} of costs, from ${FEE_MONTH_NAMES[Number($("fees-start").value)]} to April.` : "Enter the fees for one term.";
     let balance = p.saved;
     const balances = p.due.map((due) => (balance += p.monthly - due));
     const highest = Math.max(...balances, p.monthly, 1);
@@ -40,7 +41,7 @@ if ($("fees-form")) {
           el("span", { className: "fee-track" }, bar),
           el("strong", { textContent: month }),
           el("span", { className: "fee-left", textContent: naira(balances[i]) }),
-          el("span", { className: "fee-due", textContent: p.due[i] ? `after ${naira(p.due[i])} fees` : "" })
+          el("span", { className: "fee-due", textContent: p.due[i] ? `after paying ${naira(p.due[i])}` : "" })
         );
       })
     );
