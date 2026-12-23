@@ -49,3 +49,9 @@ test("index.html", "search finds products and pages", (t) => {
   t.set("search-input", "zzzz");
   t.equal(t.get("search-results").children.length, 0, "results");
 });
+
+test("index.html", "phone menu closes when focus or a tap goes elsewhere", (t) => {
+  t.click(t.one(".menu-button"));
+  t.doc.querySelector("main").dispatchEvent(new t.win.PointerEvent("pointerdown", { bubbles: true }));
+  t.ok(!t.get("site-menu").classList.contains("is-open"), "menu stays open after a tap");
+}, { width: 390 });

@@ -82,6 +82,12 @@ function setMenu(open) {
 }
 menuButton.addEventListener("click", () => setMenu(menuButton.getAttribute("aria-expanded") !== "true"));
 menu.addEventListener("click", (e) => e.target.closest("a") && setMenu(false));
+// Close when the visitor taps elsewhere or tabs past the end of the menu.
+["pointerdown", "focusin"].forEach((type) =>
+  document.addEventListener(type, (e) => {
+    if (menu.classList.contains("is-open") && !menu.contains(e.target) && !menuButton.contains(e.target)) setMenu(false);
+  })
+);
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && menu.classList.contains("is-open")) {
     setMenu(false);
