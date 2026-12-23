@@ -15,12 +15,12 @@ description: Prepare an enquiry about an EdFin savings account or loan in four s
         </div>
         <form class="fields apply-form" id="apply-form" novalidate>
           <fieldset data-step>
-            <legend tabindex="-1">What do you need?</legend>
+            <legend tabindex="-1"><small>Step 1 of 4</small> What do you need?</legend>
             <div class="option-list" id="apply-products"></div>
             <p class="error" id="apply-product-error" role="alert"></p>
           </fieldset>
           <fieldset data-step hidden>
-            <legend tabindex="-1">How much, and for how long?</legend>
+            <legend tabindex="-1"><small>Step 2 of 4</small> How much, and for how long?</legend>
             <div class="field">
               <label for="apply-amount" id="apply-amount-label">Amount (₦)</label>
               <input id="apply-amount" type="text" inputmode="numeric" data-money aria-describedby="apply-amount-error" />
@@ -32,7 +32,7 @@ description: Prepare an enquiry about an EdFin savings account or loan in four s
             </div>
           </fieldset>
           <fieldset data-step hidden>
-            <legend tabindex="-1">Who should we reply to?</legend>
+            <legend tabindex="-1"><small>Step 3 of 4</small> Who should we reply to?</legend>
             <div class="field">
               <label for="apply-name">Full name</label>
               <input id="apply-name" type="text" autocomplete="name" aria-describedby="apply-name-error" />
@@ -44,7 +44,7 @@ description: Prepare an enquiry about an EdFin savings account or loan in four s
             </div>
           </fieldset>
           <fieldset data-step hidden>
-            <legend tabindex="-1">Check your message</legend>
+            <legend tabindex="-1"><small>Step 4 of 4</small> Check your message</legend>
             <p class="apply-preview" id="apply-preview"></p>
             <p class="small">Nothing is sent until you press send in WhatsApp.</p>
             <button class="button button-ghost" type="button" id="apply-copy">Copy message</button>

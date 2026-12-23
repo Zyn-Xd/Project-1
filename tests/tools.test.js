@@ -575,3 +575,8 @@ test("fees.html", "downloads the plan as numbers", (t) => {
   t.equal(rows[5].join(), "Sep,50000,200000,50000", "September");
   t.equal(rows[12][3], 0, "left in April");
 });
+
+test("apply.html?product=kolo", "each step says how far along it is", (t) => {
+  t.submit("apply-form");
+  t.ok(t.doc.activeElement.textContent.startsWith("Step 2 of 4"), t.doc.activeElement.textContent);
+});
