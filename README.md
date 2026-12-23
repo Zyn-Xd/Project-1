@@ -43,11 +43,14 @@ To add a page, create a file in `tools/pages/` that starts with `title:` and `de
 
 | Page | Example |
 |---|---|
-| Loan calculator | `loans.html?amount=500000&months=12&rate=24&fees=5000#calculator` |
+| Loan calculator | `loans.html?amount=500000&months=12&rate=2&per=month&fees=5000&extra=10000#calculator` (leave out `per` for a yearly rate) |
 | Savings planner | `savings.html?goal=600000&saved=60000&time=9#planner` |
 | School fees planner | `fees.html?fee=100000&children=2&start=0#fees-planner` (0 is May) |
 | Compare | `compare.html?pick=wise,asset` |
 | Application | `apply.html?product=kolo` |
+| Help search | `help.html?q=referral` |
+| Demo account | `dashboard.html?account=kolo&month=2026-10` |
+| Printable table | `tables/loan-500000.html?show=12 months` |
 
 | Path | What it holds |
 |---|---|
