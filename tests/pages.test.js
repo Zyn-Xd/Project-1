@@ -1,0 +1,51 @@
+/* Checks that apply to every kind of page. */
+
+const PAGES_TO_CHECK = [
+  "index.html", "savings.html", "loans.html", "study-abroad.html", "compare.html", "help.html", "contact.html", "about.html",
+  "apply.html", "dashboard.html", "fees.html", "products/kolo.html", "products/wise.html", "products/prodigy.html",
+  "tables/index.html", "tables/loan-500000.html", "tables/savings-600000.html", "tables/fees-100000.html",
+];
+
+PAGES_TO_CHECK.forEach((page) => {
+  test(page, "has one main heading and no repeated ids", (t) => {
+    t.equal(t.all("h1").length, 1, "h1 count");
+    const ids = t.all("[id]").map((node) => node.id);
+    t.equal(ids.filter((id, i) => ids.indexOf(id) !== i).join(), "", "repeated ids");
+  });
+
+  test(page, "names every control and image", (t) => {
+    const unnamed = t.all("input, select, textarea").filter((field) => !field.labels.length && !field.getAttribute("aria-label"));
+    t.equal(unnamed.map((field) => field.id || field.name).join(), "", "fields without a label");
+    t.equal(t.all("img:not([alt])").length, 0, "images without alt");
+    t.equal(t.all("a, button").filter((n) => !n.textContent.trim() && !n.getAttribute("aria-label") && !n.querySelector("img[alt]:not([alt=''])")).length, 0, "links or buttons without a name");
+  });
+
+  test(page, "fits a phone without sideways scrolling", (t) => {
+    t.ok(t.doc.documentElement.scrollWidth <= 375, `page is ${t.doc.documentElement.scrollWidth}px wide`);
+  }, { width: 375 });
+});
+
+test("index.html", "dark mode switches and is remembered", (t) => {
+  t.click("theme-toggle");
+  t.equal(t.doc.documentElement.dataset.theme, "dark", "theme");
+  t.equal(t.win.localStorage.getItem("edfin-theme"), "dark", "saved theme");
+  t.click("theme-toggle");
+  t.equal(t.doc.documentElement.dataset.theme, "light", "theme");
+});
+
+test("index.html", "phone menu opens, and Escape closes it", (t) => {
+  const button = t.one(".menu-button");
+  t.click(button);
+  t.ok(t.get("site-menu").classList.contains("is-open"), "menu did not open");
+  t.key(t.doc.body, "Escape");
+  t.equal(button.getAttribute("aria-expanded"), "false", "expanded");
+}, { width: 390 });
+
+test("index.html", "search finds products and pages", (t) => {
+  t.click("search-open");
+  t.set("search-input", "school fees");
+  t.ok(t.text("search-results").includes("EdFin Wise"), "EdFin Wise missing");
+  t.ok(t.text("search-results").includes("School fees planner"), "planner missing");
+  t.set("search-input", "zzzz");
+  t.equal(t.get("search-results").children.length, 0, "results");
+});
