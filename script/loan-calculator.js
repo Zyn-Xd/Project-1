@@ -83,9 +83,11 @@ if ($("calc-form")) {
       rows.push(row);
     }
     $("schedule-rows").replaceChildren(...rows);
+    $("schedule-paid").textContent = naira(l.repaid);
+    $("schedule-interest").textContent = naira(interest);
   }
   $("schedule-download").addEventListener("click", () => {
-    const rows = [...document.querySelector(".schedule table").rows].map((row) => [...row.cells].map((cell, i) => (row.parentNode.tagName === "THEAD" ? cell.textContent + (i ? " (NGN)" : "") : Number(cell.textContent.replace(/\D/g, "")))));
+    const rows = [...document.querySelector(".schedule table").rows].filter((row) => row.parentNode.tagName !== "TFOOT").map((row) => [...row.cells].map((cell, i) => (row.parentNode.tagName === "THEAD" ? cell.textContent + (i ? " (NGN)" : "") : Number(cell.textContent.replace(/\D/g, "")))));
     downloadCsv("loan-repayments.csv", rows);
     toast("Repayment schedule downloaded.");
   });

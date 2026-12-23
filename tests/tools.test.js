@@ -487,3 +487,8 @@ test("loans.html", "says how much borrowing adds to the amount", (t) => {
   t.set("loan-rate", "0");
   t.equal(t.text("calc-share"), "", "no interest");
 });
+
+test("loans.html", "schedule totals agree with the result", (t) => {
+  t.equal(t.text("schedule-paid"), t.text("calc-total"), "repaid");
+  t.equal(t.text("schedule-interest"), t.text("calc-interest"), "interest");
+});
