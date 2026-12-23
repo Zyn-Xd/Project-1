@@ -89,3 +89,9 @@ test("index.html", "skip link can move focus to the content", (t) => {
   t.get("main").focus();
   t.equal(t.doc.activeElement.id, "main", "focus");
 });
+
+test("index.html", "theme follows a change made in another tab", (t) => {
+  t.win.setTheme("light");
+  t.win.dispatchEvent(new t.win.StorageEvent("storage", { key: "edfin-theme", newValue: "dark" }));
+  t.equal(t.doc.documentElement.dataset.theme, "dark", "theme");
+});

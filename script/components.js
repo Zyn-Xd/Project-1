@@ -51,6 +51,10 @@ function setTheme(theme) {
   themeButton.textContent = theme === "dark" ? "Light mode" : "Dark mode";
 }
 setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+// Keep other open tabs on the same theme.
+addEventListener("storage", (e) => {
+  if (e.key === "edfin-theme" && e.newValue) setTheme(e.newValue === "dark" ? "dark" : "light");
+});
 // Follow the device until the visitor makes their own choice.
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
   let saved = null;
