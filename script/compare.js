@@ -31,6 +31,8 @@ if ($("compare-rows")) {
           list(p.uses),
           el("h3", { textContent: "Who it is for" }),
           list(p.who),
+          el("h3", { textContent: "Ask before you sign" }),
+          list(p.ask),
           el("a", { className: "button", href: `${ROOT}products/${p.id}.html`, textContent: "See details", ariaLabel: `See details of ${p.name}` })
         )
       )

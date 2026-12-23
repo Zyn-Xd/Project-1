@@ -66,6 +66,7 @@ test("compare.html", "filters, and compares up to three products", (t) => {
   boxes.slice(0, 3).forEach((box) => t.click(box));
   t.equal(t.all("#compare-side article").length, 3, "products side by side");
   t.ok(boxes[4].disabled, "a fourth product can be picked");
+  t.ok(t.text("compare-side").includes("What is the minimum opening amount?"), "questions to ask are missing");
 });
 
 test("help.html", "filters questions", (t) => {
