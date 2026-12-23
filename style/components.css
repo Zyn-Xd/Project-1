@@ -234,22 +234,6 @@ h3 a:hover { text-decoration: underline; }
   .text-table td, .text-table th { padding-inline: 0.5rem; }
 }
 
-@media print {
-  /* Paper is white, so dark mode goes back to dark text. */
-  :root[data-theme="dark"] { color-scheme: light; --page: #fff; --surface: #fff; --sage: #e3ece0; --ink: #14231b; --muted: #4b5c52; --line: #c3cfc3; --accent-text: #2c7a2f; --mark: #2c7a2f; }
-  [data-theme="dark"] .field input:not([type="range"]), [data-theme="dark"] .field textarea, [data-theme="dark"] .field select { background: #fff; }
-  .site-header, .site-footer, .to-top, .toasts, .tab-list, .table-nav, .page-top .button, .picker, .skip-link { display: none !important; }
-  .page-top { padding: 0; background: none; color: #000; }
-  .tab-panel[hidden] { display: block !important; }
-  .table-scroll { max-height: none; overflow: visible; }
-  th { position: static; }
-  tr { break-inside: avoid; }
-  /* Calculators print their numbers, not their buttons. Bars need their colour to show. */
-  main .button, .carousel-buttons { display: none !important; }
-  .fee-bar, .split-bar span, .split-key i, .progress, .progress span { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .fee-year { break-inside: avoid; }
-}
-
 /* ============ Photo positions and credits ============ */
 [src*="family-pexels"] { object-position: 50% 12%; }
 [src*="board-pexels"] { object-position: 62% 50%; }
