@@ -14,30 +14,6 @@ const SOCIAL_LINKS = {
   youtube: "",
 };
 
-// Suggestions shown under "Who is the money for?"
-const SUGGESTIONS = {
-  parent: [
-    ["wise", "EdFin Wise", "Cover school fees when they fall due before your income does."],
-    ["kolo", "EdFin Kolo", "Start a saving habit early, with a target to reach."],
-    ["wealth-plus", "EdFin Wealth Plus", "Save towards a larger financial goal."],
-  ],
-  student: [
-    ["prodigy", "Prodigy loan", "Borrow for a degree abroad, with an EdFin referral code."],
-    ["mpower", "MPOWER loan", "Apply through EdFin on the MPOWER platform."],
-    ["proof-of-funds", "Proof of funds", "Show that you can pay for your studies abroad."],
-  ],
-  teacher: [
-    ["empower", "EdFin Empower", "A personal loan to help you build your skills."],
-    ["wealth", "EdFin Wealth", "Save and make transactions from one account."],
-    ["invest", "EdFin Invest", "Set aside a fixed amount over a period of time."],
-  ],
-  school: [
-    ["asset", "EdFin Asset", "Build classrooms or buy teaching aids and software."],
-    ["flow", "EdFin Flow", "Cover salaries, rent or uniforms between terms."],
-    ["wealth-plus", "EdFin Wealth Plus", "Save towards the school’s next goal."],
-  ],
-};
-
 /* ---------- Helpers ---------- */
 
 const ROOT = document.documentElement.dataset.root;
@@ -72,29 +48,6 @@ document.addEventListener("keydown", (e) => {
     menuButton.focus();
   }
 });
-
-/* ---------- Product finder ---------- */
-
-if ($("finder-results")) {
-  const choices = document.querySelectorAll("[data-audience]");
-  choices.forEach((choice) => {
-    choice.addEventListener("click", () => {
-      choices.forEach((c) => c.setAttribute("aria-pressed", String(c === choice)));
-      $("finder-results").replaceChildren(
-        ...SUGGESTIONS[choice.dataset.audience].map(([id, name, reason]) => {
-          const link = document.createElement("a");
-          const title = document.createElement("strong");
-          const text = document.createElement("span");
-          link.href = `${ROOT}products/${id}.html`;
-          title.textContent = name;
-          text.textContent = reason;
-          link.append(title, text);
-          return link;
-        })
-      );
-    });
-  });
-}
 
 /* ---------- Enquiry dialog, sent through WhatsApp ---------- */
 
