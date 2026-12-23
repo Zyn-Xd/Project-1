@@ -16,6 +16,7 @@
 
 /* ============ Design tokens ============ */
 :root {
+  color-scheme: light;
   --deep: #0d3b2a;
   --deeper: #082a1e;
   --leaf: #2c7a2f;

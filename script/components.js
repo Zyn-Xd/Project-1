@@ -49,6 +49,8 @@ const themeButton = $("theme-toggle");
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
   themeButton.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+  // Colours the browser's own controls and scroll bars to match.
+  document.querySelector("meta[name=color-scheme]").content = theme;
 }
 setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 // Keep other open tabs on the same theme.
