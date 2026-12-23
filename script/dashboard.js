@@ -62,7 +62,10 @@ function periodRows() {
 }
 function listedRows() {
   const query = $("dash-search").value.trim();
-  return periodRows().filter((row) => matchAll(`${row.text} ${row.category}`.toLowerCase(), query));
+  const type = $("dash-type").value;
+  return periodRows()
+    .filter((row) => type === "all" || row.amount > 0 === (type === "in"))
+    .filter((row) => matchAll(`${row.text} ${row.category}`, query));
 }
 
 /* ---------- Balance line ---------- */
@@ -176,6 +179,7 @@ function drawBars(rows) {
       row.setAttribute("aria-label", `Show ${category} transactions, ${naira(value)}`);
       row.addEventListener("click", () => {
         $("dash-search").value = category;
+        $("dash-type").value = "out";
         drawTable();
         $("dash-search").focus();
       });
@@ -230,6 +234,7 @@ function drawAll() {
 $("dash-account").addEventListener("change", drawAll);
 $("dash-month").addEventListener("change", drawAll);
 $("dash-search").addEventListener("input", drawTable);
+$("dash-type").addEventListener("change", drawTable);
 let lastWidth = $("dash-line").clientWidth;
 new ResizeObserver(() => {
   if ($("dash-line").clientWidth === lastWidth) return;

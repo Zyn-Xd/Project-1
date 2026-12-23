@@ -340,3 +340,10 @@ test("index.html", "finder keeps its choice when the visitor returns", async (t)
   });
   t.equal(frame.contentDocument.querySelector("[data-audience][aria-pressed=true]").dataset.audience, "teacher", "choice");
 });
+
+test("dashboard.html", "lists money in or money out only", (t) => {
+  t.set("dash-type", "in");
+  t.ok(t.win.listedRows().every((row) => row.amount > 0), "money out is listed");
+  t.set("dash-type", "out");
+  t.ok(t.win.listedRows().length && t.win.listedRows().every((row) => row.amount < 0), "money in is listed");
+});
