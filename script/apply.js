@@ -40,6 +40,29 @@ if ($("apply-form")) {
     () => true,
   ];
 
+  // Keeps the answers in this tab, so a reload does not lose them. They go when the tab closes.
+  const kept = ["apply-amount", "apply-months", "apply-name", "apply-note"];
+  const keep = () => {
+    try {
+      sessionStorage.setItem("edfin-apply", JSON.stringify({ product: chosen()?.id, values: kept.map((id) => $(id).value) }));
+    } catch {
+      // Storage is blocked: the answers last until the page closes.
+    }
+  };
+  const restore = () => {
+    try {
+      const { product, values } = JSON.parse(sessionStorage.getItem("edfin-apply")) || {};
+      if (!values) return;
+      kept.forEach((id, i) => ($(id).value = values[i]));
+      const box = document.querySelector(`[name=apply-product][value="${CSS.escape(product || "")}"]`);
+      if (box && !chosen()) box.checked = true;
+      $("apply-months-out").textContent = months(Number($("apply-months").value));
+      describeSlider($("apply-months"));
+    } catch {
+      // Nothing usable was kept.
+    }
+  };
+
   const show = (index) => {
     current = index;
     steps.forEach((step, i) => (step.hidden = i !== index));
@@ -54,6 +77,8 @@ if ($("apply-form")) {
   };
 
   $("apply-months").addEventListener("input", () => ($("apply-months-out").textContent = months(Number($("apply-months").value))));
+  restore();
+  $("apply-form").addEventListener("input", keep);
   $("apply-back").addEventListener("click", () => show(current - 1));
   $("apply-form").addEventListener("submit", (e) => {
     e.preventDefault();

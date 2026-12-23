@@ -403,3 +403,18 @@ test("contact.html", "warns before a message gets too long", (t) => {
   t.set("message", "a".repeat(1400));
   t.equal(t.text("message-left"), "100 characters left.", "count");
 });
+
+test("apply.html", "answers survive a reload", async (t) => {
+  t.click(t.one("[value=flow]"));
+  t.set("apply-amount", "250,000");
+  t.set("apply-months", "18");
+  const frame = t.win.frameElement;
+  await new Promise((done) => {
+    frame.addEventListener("load", done, { once: true });
+    t.win.location.reload();
+  });
+  const doc = frame.contentDocument;
+  t.equal(doc.querySelector("[name=apply-product]:checked").value, "flow", "product");
+  t.equal(doc.getElementById("apply-amount").value, "250,000", "amount");
+  t.equal(doc.getElementById("apply-months-out").textContent, "18 months", "time");
+});
