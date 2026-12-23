@@ -293,3 +293,14 @@ th button { min-height: 2.75rem; margin: -0.65rem 0; padding: 0; border: 0; back
 [aria-sort] button::after { content: " \2193"; }
 [aria-sort="ascending"] button::after { content: " \2191"; }
 #apply-copy { justify-self: start; }
+
+/* ============ High contrast ============ */
+@media (forced-colors: active) {
+  /* Windows removes background colours, so shapes drawn with them need system colours. */
+  .bar, .fee-bar, .progress span, .split-bar span, .split-key i { forced-color-adjust: none; background: CanvasText; }
+  .split-interest, .key-interest { background: Highlight; }
+  .progress, .fee-track { border: 1px solid CanvasText; }
+  .finder-choices [aria-pressed="true"], .chip-row [aria-pressed="true"], .tab-list [aria-selected="true"], .pay-types input:checked + span, .option-list input:checked + span { forced-color-adjust: none; background: Highlight !important; color: HighlightText; }
+  .chart-line { stroke: CanvasText; }
+  dialog, .toast { border: 2px solid CanvasText; }
+}
