@@ -302,3 +302,9 @@ test("compare.html", "explains the limit of three and clears the choices", (t) =
   t.equal(t.all("#compare-side article").length, 0, "products left");
   t.ok(!boxes[4].disabled, "boxes stay disabled");
 });
+
+test("compare.html?pick=wise,asset", "opens with the products in the address", (t) => {
+  t.equal(t.all("#compare-side article").length, 2, "products side by side");
+  t.click(t.one("#compare-rows [value=wise]"));
+  t.ok(t.win.location.search.endsWith("pick=asset"), t.win.location.search);
+});

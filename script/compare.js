@@ -16,6 +16,10 @@ if ($("compare-rows")) {
     const picked = boxes.filter((box) => box.checked).map((box) => EDFIN_PRODUCTS.find((p) => p.id === box.value));
     boxes.forEach((box) => (box.disabled = picked.length === 3 && !box.checked));
     $("compare-clear").hidden = !picked.length;
+    // Keep the choices in the address, so the page can be shared or reloaded.
+    const address = new URL(location.href);
+    picked.length ? address.searchParams.set("pick", picked.map((p) => p.id).join()) : address.searchParams.delete("pick");
+    if (address.href !== location.href) history.replaceState(null, "", address.href);
     $("compare-picked").textContent = [
       "Tick up to three products to compare them here.",
       `Comparing ${picked[0]?.name}. Pick one or two more.`,
@@ -49,6 +53,8 @@ if ($("compare-rows")) {
   });
   filters.forEach((button) => button.addEventListener("click", () => filter(button.dataset.kind)));
   boxes.forEach((box) => box.addEventListener("change", showSide));
+  const wanted = (new URLSearchParams(location.search).get("pick") || "").split(",");
+  boxes.filter((box) => wanted.includes(box.value)).slice(0, 3).forEach((box) => (box.checked = true));
   filter("all");
   showSide();
 }
