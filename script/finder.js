@@ -26,8 +26,17 @@ const SUGGESTIONS = {
 
 if ($("finder-results")) {
   const choices = document.querySelectorAll("[data-audience]");
+  // Coming back to the home page keeps the last choice.
+  const remember = (audience) => {
+    try {
+      sessionStorage.setItem("edfin-finder", audience);
+    } catch {
+      // Storage is blocked: the choice is simply not kept.
+    }
+  };
   choices.forEach((choice) => {
     choice.addEventListener("click", () => {
+      remember(choice.dataset.audience);
       choices.forEach((c) => c.setAttribute("aria-pressed", String(c === choice)));
       $("finder-compare").href = `${ROOT}compare.html?pick=${SUGGESTIONS[choice.dataset.audience].map(([id]) => id).join()}`;
       $("finder-results").replaceChildren(
@@ -44,4 +53,12 @@ if ($("finder-results")) {
       );
     });
   });
+
+  let last = null;
+  try {
+    last = sessionStorage.getItem("edfin-finder");
+  } catch {
+    // Storage is blocked.
+  }
+  if (last && last !== "parent") document.querySelector(`[data-audience="${CSS.escape(last)}"]`)?.click();
 }

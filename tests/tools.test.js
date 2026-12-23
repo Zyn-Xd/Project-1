@@ -330,3 +330,13 @@ test("index.html", "finder results can be compared", (t) => {
   t.click(t.one("[data-audience=school]"));
   t.ok(t.get("finder-compare").href.endsWith("?pick=asset,flow,wealth-plus"), t.get("finder-compare").href);
 });
+
+test("index.html", "finder keeps its choice when the visitor returns", async (t) => {
+  t.click(t.one("[data-audience=teacher]"));
+  const frame = t.win.frameElement;
+  await new Promise((done) => {
+    frame.addEventListener("load", done, { once: true });
+    t.win.location.reload();
+  });
+  t.equal(frame.contentDocument.querySelector("[data-audience][aria-pressed=true]").dataset.audience, "teacher", "choice");
+});
