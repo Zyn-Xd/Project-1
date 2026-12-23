@@ -295,3 +295,16 @@ function openQuestion() {
 }
 addEventListener("hashchange", openQuestion);
 openQuestion();
+
+/* ---------- Clearing stored data ---------- */
+
+if ($("clear-data")) {
+  $("clear-data").addEventListener("click", () => {
+    try {
+      [localStorage, sessionStorage].forEach((store) => Object.keys(store).filter((key) => key.startsWith("edfin-")).forEach((key) => store.removeItem(key)));
+      toast("Cleared.");
+    } catch {
+      toast("Your browser blocks storage, so there is nothing to clear.");
+    }
+  });
+}

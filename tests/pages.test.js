@@ -2,7 +2,7 @@
 
 const PAGES_TO_CHECK = [
   "index.html", "savings.html", "loans.html", "study-abroad.html", "compare.html", "help.html", "contact.html", "about.html",
-  "apply.html", "money-terms.html", "dashboard.html", "fees.html", "products/kolo.html", "products/wise.html", "products/prodigy.html",
+  "apply.html", "money-terms.html", "your-data.html", "dashboard.html", "fees.html", "products/kolo.html", "products/wise.html", "products/prodigy.html",
   "tables/index.html", "tables/loan-500000.html", "tables/savings-600000.html", "tables/fees-100000.html",
 ];
 
@@ -265,3 +265,9 @@ test("money-terms.html#collateral", "highlights the linked term", (t) => {
   const linked = t.get("collateral").parentNode;
   t.ok(t.win.getComputedStyle(linked).backgroundColor !== t.win.getComputedStyle(linked.previousElementSibling).backgroundColor, "no highlight");
 });
+
+test("your-data.html", "clears everything the site stored", (t) => {
+  t.win.sessionStorage.setItem("edfin-name", "Ada");
+  t.click("clear-data");
+  t.equal(t.win.localStorage.length + t.win.sessionStorage.length, 0, "stored items");
+}, { storage: { "edfin-theme": "dark" } });

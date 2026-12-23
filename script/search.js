@@ -13,6 +13,7 @@ const PAGES = [
   ["Loan and savings tables", "tables/index.html", "print schedule monthly"],
   ["Money terms explained", "money-terms.html", "meaning glossary interest reducing balance term fees working capital"],
   ["School fees planner", "fees.html", "school fees term children monthly plan"],
+  ["What this website stores", "your-data.html", "privacy data cookies tracking clear"],
   ["Demo account", "dashboard.html", "dashboard balance transactions sample"],
 ];
 

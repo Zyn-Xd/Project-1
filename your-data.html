@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-root="./">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What this website stores | EdFin</title>
+  <meta name="description" content="What this website keeps on your device, what it sends, and how to clear it." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="EdFin" />
+  <meta property="og:title" content="What this website stores | EdFin" />
+  <meta property="og:description" content="What this website keeps on your device, what it sends, and how to clear it." />
+  <meta name="theme-color" content="#0d3b2a" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    /* Runs before the page paints, so a saved dark theme never flashes white. */
+    document.documentElement.classList.add("js");
+    document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    try { document.documentElement.dataset.theme = localStorage.getItem("edfin-theme") || document.documentElement.dataset.theme; } catch (e) {}
+  </script>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+  <link rel="preload" href="./assets/font/latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./style/home.css" />
+  <link rel="stylesheet" href="./style/components.css" />
+  <link rel="stylesheet" href="./style/animations.css" />
+  <link rel="stylesheet" href="./style/print.css" media="print" />
+  <script src="./script/data.js" defer></script>
+  <script src="./script/app.js" defer></script>
+  <script src="./script/components.js" defer></script>
+  <script src="./script/search.js" defer></script>
+
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="./index.html" aria-label="EdFin Microfinance Bank, home">EdFin</a>
+      <nav class="site-menu" id="site-menu" aria-label="Main">
+        <a href="./savings.html">Savings</a>
+        <a href="./loans.html">Loans</a>
+        <a href="./study-abroad.html">Study abroad</a>
+        <a href="./compare.html">Compare</a>
+        <a href="./help.html">Help</a>
+        <a href="./contact.html">Contact</a>
+        <a class="menu-pay" href="./contact.html#pay">Make a payment</a>
+      </nav>
+      <div class="header-tools">
+        <button class="tool-button needs-js" type="button" id="search-open" aria-keyshortcuts="/ Control+K" title="Search (press / or Ctrl+K)">Search</button>
+        <button class="tool-button needs-js" type="button" id="theme-toggle">Dark mode</button>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-top page-top-plain">
+      <div class="wrap">
+        <h1>What this website stores</h1>
+        <p>This page is about the website only. Ask EdFin how the bank uses the information you give it.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <dl class="terms">
+          <div><dt>On your device</dt><dd>Your choice of dark or light mode, until you clear your browser’s data.</dd></div>
+          <div><dt>In this tab only</dt><dd>Your name, unfinished applications and emails, and your last choice on the home page. They go when you close the tab.</dd></div>
+          <div><dt>Messages</dt><dd>The forms open WhatsApp or your email app with your message. Nothing is sent until you press send there.</dd></div>
+          <div><dt>Copied links</dt><dd>A copied link has your numbers in its address. Anyone you give it to can see them.</dd></div>
+          <div><dt>Cookies and tracking</dt><dd>The website’s own code sets no cookies and has no advertising or visitor tracking. The company that hosts the site may keep its own visit records.</dd></div>
+        </dl>
+        <button class="button needs-js" type="button" id="clear-data">Clear what this website stored</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="wordmark">EdFin</p>
+        <p>Regulated by the CBN and insured by the NDIC.</p>
+      </div>
+      <nav class="footer-links" aria-label="More pages">
+        <a href="./about.html">About EdFin</a>
+        <a href="./apply.html">Prepare an application</a>
+        <a href="./fees.html">School fees planner</a>
+        <a href="./tables/index.html">Printable tables</a>
+        <a href="./money-terms.html">Money terms explained</a>
+        <a href="./dashboard.html">Demo account</a>
+        <a href="./your-data.html">What this website stores</a>
+      </nav>
+      <div>
+        <h2>Get financial news by email</h2>
+        <a class="button button-outline" href="mailto:contactus@edfinmfb.com?subject=Subscribe%20me%20to%20financial%20news&amp;body=Please%20add%20this%20address%20to%20your%20financial%20news%20list.">Subscribe by email</a>
+      </div>
+      <!-- Icons appear here once their links are filled in at the top of app.js -->
+      <ul class="social" id="social" aria-label="Social media" hidden></ul>
+    </div>
+    <p class="wrap small">Copyright © EdFinmfb.com. All rights reserved.</p>
+  </footer>
+
+  <button class="button to-top" type="button" id="to-top" hidden>Back to top</button>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <dialog id="search" aria-labelledby="search-title">
+    <div class="fields search-body">
+      <div class="dialog-head">
+        <h2 id="search-title">Search the site</h2>
+        <button class="dialog-close" type="button" id="search-close">Close</button>
+      </div>
+      <div class="field">
+        <label for="search-input">Product, page or question</label>
+        <input id="search-input" type="search" autocomplete="off" autofocus />
+      </div>
+      <p class="small" id="search-count" role="status"></p>
+      <ul class="search-results" id="search-results"></ul>
+    </div>
+  </dialog>
+
+  <dialog id="enquiry" aria-labelledby="enquiry-title">
+    <form class="fields" id="enquiry-form" novalidate>
+      <div class="dialog-head">
+        <h2 id="enquiry-title">Ask about a product</h2>
+        <button class="dialog-close" type="button" id="enquiry-close">Close</button>
+      </div>
+      <div class="field">
+        <label for="enquiry-name">Your name</label>
+        <input id="enquiry-name" type="text" autofocus autocomplete="name" required aria-describedby="enquiry-error" />
+        <p class="error" id="enquiry-error" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="enquiry-text">Your message</label>
+        <textarea id="enquiry-text" rows="5" maxlength="1000" required aria-describedby="enquiry-text-error enquiry-left"></textarea>
+        <p class="error" id="enquiry-text-error" role="alert"></p>
+        <p class="small" id="enquiry-left">Up to 1,000 characters.</p>
+      </div>
+      <button class="button" type="submit">Continue in WhatsApp</button>
+      <p class="small">WhatsApp opens with this message to 0809 886 6334. Nothing is sent until you press send there.</p>
+    </form>
+  </dialog>
+</body>
+</html>
