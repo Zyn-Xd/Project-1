@@ -69,7 +69,8 @@ $("search-results").addEventListener("keydown", (e) => {
   (next < 0 ? $("search-input") : links[Math.min(next, links.length - 1)]).focus();
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.target.closest("input, textarea, select")) {
+  const typing = e.target.closest?.("input, textarea, select");
+  if ((e.key === "/" && !e.ctrlKey && !e.metaKey && !typing) || (e.key === "k" && (e.ctrlKey || e.metaKey))) {
     e.preventDefault();
     openSearch();
   }

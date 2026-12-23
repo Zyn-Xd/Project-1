@@ -101,3 +101,11 @@ test("help.html", "search ignores apostrophes, accents and punctuation", (t) => 
   t.ok(t.win.matchAll("Résumé, fees", "resume fees"), "accent");
   t.ok(!t.win.matchAll("Loans", "savings"), "matches everything");
 });
+
+test("index.html", "Ctrl+K and / open search", (t) => {
+  t.key(t.doc.body, "k", { ctrlKey: true });
+  t.ok(t.get("search").open, "Ctrl+K");
+  t.click("search-close");
+  t.key(t.doc.body, "/");
+  t.ok(t.get("search").open, "/");
+});
