@@ -181,3 +181,7 @@ test("loans.html", "says when the last repayment falls", (t) => {
   t.set("loan-months", "13");
   t.ok(t.text("calc-note").includes(String(now.getFullYear() + 1)), "a 13-month loan ends next year");
 });
+
+test("dashboard.html", "CSV cells are quoted and cannot run as formulas", (t) => {
+  t.equal(t.win.csvText([["a,b", 'say "hi" now', "=1+1", -5]]), `"a,b","say ""hi"" now",'=1+1,-5`, "row");
+});

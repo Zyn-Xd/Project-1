@@ -24,6 +24,24 @@ function toast(message) {
   setTimeout(() => note.remove(), 3600);
 }
 
+/* ---------- CSV files ---------- */
+
+// Quotes cells that need it. Text that a spreadsheet would run as a formula gets a leading quote mark.
+function csvText(rows) {
+  const cell = (value) => {
+    const text = typeof value === "string" && /^[=+\-@]/.test(value) ? "'" + value : String(value);
+    return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+  };
+  return rows.map((row) => row.map(cell).join(",")).join("\r\n");
+}
+
+function downloadCsv(name, rows) {
+  // The byte order mark lets Excel read the text as UTF-8.
+  const link = el("a", { href: URL.createObjectURL(new Blob(["\ufeff" + csvText(rows)], { type: "text/csv" })), download: name });
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
 /* ---------- Dark mode ---------- */
 
 const themeButton = $("theme-toggle");

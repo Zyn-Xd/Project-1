@@ -209,16 +209,10 @@ function drawTable() {
 }
 
 $("dash-export").addEventListener("click", () => {
-  const lines = [
+  downloadCsv("demo-transactions.csv", [
     ["Date", "Description", "Category", "Amount (NGN)", "Balance (NGN)"],
     ...listedRows().map((row) => [row.date, row.text, row.category, row.amount, row.balance]),
-  ];
-  const link = el("a", {
-    href: URL.createObjectURL(new Blob([lines.map((line) => line.join(",")).join("\r\n")], { type: "text/csv" })),
-    download: "demo-transactions.csv",
-  });
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  ]);
   toast("Demo transactions downloaded.");
 });
 
