@@ -552,3 +552,11 @@ test("fees.html", "names the first payment", (t) => {
   t.set("fees-start", "5");
   t.equal(t.text("fees-first"), "First payment: ₦200,000 in January.", "January");
 });
+
+test("fees.html", "warns when fees are due straight away", (t) => {
+  t.ok(t.get("fees-gap").hidden, "warns too early");
+  t.set("fees-start", "4");
+  t.ok(!t.get("fees-gap").hidden, "no warning in September");
+  t.set("fees-saved", "200000");
+  t.ok(t.get("fees-gap").hidden, "warns although the money is there");
+});
