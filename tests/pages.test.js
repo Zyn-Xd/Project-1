@@ -284,3 +284,11 @@ test("index.html", "search results say what they are", (t) => {
   t.set("search-input", "collateral");
   t.equal(t.one("#search-results small").textContent, "Money term", "label");
 });
+
+test("index.html", "details for search engines match the contact section", (t) => {
+  const bank = JSON.parse(t.one("script[type='application/ld+json']").textContent);
+  const contact = t.one(".contact-info");
+  t.ok(contact.querySelector(`a[href="tel:${bank.telephone}"]`), "phone");
+  t.ok(contact.querySelector(`a[href="mailto:${bank.email}"]`), "email");
+  t.ok(contact.textContent.includes(`${bank.address.streetAddress}, ${bank.address.addressLocality}, ${bank.address.addressRegion}`), "address");
+});
