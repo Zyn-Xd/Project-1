@@ -11,6 +11,7 @@ test("loans.html", "works out a repayment", (t) => {
   t.equal(t.text("calc-month"), "₦47,280", "monthly");
   t.equal(t.text("calc-total"), "₦567,358", "total");
   t.equal(t.get("schedule-rows").rows.length, 12, "months listed");
+  t.equal(t.all("#schedule-rows th[scope=row]").length, 12, "row headings");
   t.equal(t.get("schedule-rows").rows[11].lastElementChild.textContent, "₦0", "last balance");
 });
 

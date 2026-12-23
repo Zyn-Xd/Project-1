@@ -34,7 +34,11 @@ if ($("calc-form")) {
       const charged = balance * l.rate;
       balance = Math.max(balance + charged - l.monthly, 0);
       const row = document.createElement("tr");
-      [month, naira(l.monthly), naira(charged), naira(balance)].forEach((value) => {
+      const heading = document.createElement("th");
+      heading.scope = "row";
+      heading.textContent = month;
+      row.append(heading);
+      [naira(l.monthly), naira(charged), naira(balance)].forEach((value) => {
         row.insertCell().textContent = value;
       });
       rows.push(row);
