@@ -219,3 +219,8 @@ test("dashboard.html", "sample account stays out of search engines", (t) => {
 test("loans.html", "explains reducing balance through a link", (t) => {
   t.ok(t.one("a[href$='money-terms.html#reducing-balance']"), "link is missing");
 });
+
+test("loans.html", "buttons that need JavaScript hide without it", (t) => {
+  t.doc.documentElement.classList.remove("js");
+  ["calc-link", "schedule-download", "theme-toggle"].forEach((id) => t.equal(t.win.getComputedStyle(t.get(id)).display, "none", id));
+});
