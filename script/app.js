@@ -20,8 +20,13 @@ const ROOT = document.documentElement.dataset.root;
 const $ = (id) => document.getElementById(id);
 const naira = (n) => "₦" + Math.round(n).toLocaleString("en-NG");
 const months = (n) => (n === 1 ? "1 month" : n + " months");
-// Money fields accept digits and commas; anything after a decimal point is dropped.
-const readMoney = (input) => Number(input.value.split(".")[0].replace(/\D/g, "").slice(0, 12));
+// Money fields accept commas, a naira sign and short forms such as 50k or 1.5m.
+function readMoney(input) {
+  const text = input.value.toLowerCase().replace(/[^\d.a-z]/g, "").replace(/^(ngn|n)/, "");
+  const [, digits = "0", unit = ""] = text.match(/^(\d*\.?\d+|\d+)\.?([a-z]?)/) || [];
+  const scale = { k: 1e3, t: 1e3, m: 1e6, b: 1e9 }[unit] || 1;
+  return Math.min(Math.floor(Number(digits) * scale + 1e-6), 999999999999);
+}
 
 document.querySelectorAll("[data-money]").forEach((input) => {
   input.addEventListener("blur", () => {

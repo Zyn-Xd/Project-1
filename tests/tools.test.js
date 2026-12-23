@@ -140,3 +140,13 @@ test("tables/fees-100000.html", "each fees plan adds up", (t) => {
     });
   });
 });
+
+/* ---------- Money fields ---------- */
+
+test("loans.html", "understands the ways people write an amount", (t) => {
+  const cases = { "500,000": 500000, "₦1,200,000": 1200000, "50k": 50000, "1.5m": 1500000, "2 million": 2000000, "NGN 75000": 75000, "1000.99": 1000, "2000.": 2000, abc: 0, "": 0 };
+  Object.entries(cases).forEach(([typed, value]) => {
+    t.get("loan-amount").value = typed;
+    t.equal(t.win.readMoney(t.get("loan-amount")), value, typed);
+  });
+});
