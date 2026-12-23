@@ -591,3 +591,13 @@ test("apply.html?product=kolo", "a finished step can be opened again", (t) => {
   t.ok(!t.one("[data-step]").hidden, "first step did not open");
   t.equal(t.get("apply-amount").value, "50000", "amount");
 });
+
+test("apply.html?product=kolo", "can start again with empty answers", async (t) => {
+  t.submit("apply-form");
+  t.set("apply-amount", "50000");
+  t.click("apply-restart");
+  await t.wait(20);
+  t.equal(t.get("apply-amount").value, "", "amount");
+  t.equal(t.all("[name=apply-product]:checked").length, 0, "product");
+  t.equal(JSON.parse(t.win.sessionStorage.getItem("edfin-apply")).values[0], "", "kept amount");
+});

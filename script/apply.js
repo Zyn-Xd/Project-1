@@ -89,6 +89,7 @@ if ($("apply-form")) {
       i === index ? mark.setAttribute("aria-current", "step") : mark.removeAttribute("aria-current");
     });
     $("apply-back").hidden = index === 0;
+    $("apply-restart").hidden = index === 0;
     $("apply-next").textContent = index === steps.length - 1 ? "Continue in WhatsApp" : "Continue";
     if (index === steps.length - 1) $("apply-preview").textContent = message();
     steps[index].querySelector("legend").focus();
@@ -97,6 +98,11 @@ if ($("apply-form")) {
   $("apply-months").addEventListener("input", () => ($("apply-months-out").textContent = months(Number($("apply-months").value))));
   restore();
   $("apply-form").addEventListener("input", keep);
+  $("apply-restart").addEventListener("click", () => {
+    $("apply-form").reset();
+    $("apply-months-out").textContent = months(Number($("apply-months").value));
+    show(0);
+  });
   $("apply-back").addEventListener("click", () => show(current - 1));
   $("apply-form").addEventListener("submit", (e) => {
     e.preventDefault();
