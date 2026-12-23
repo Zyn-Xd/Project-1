@@ -292,3 +292,8 @@ test("index.html", "details for search engines match the contact section", (t) =
   t.ok(contact.querySelector(`a[href="mailto:${bank.email}"]`), "email");
   t.ok(contact.textContent.includes(`${bank.address.streetAddress}, ${bank.address.addressLocality}, ${bank.address.addressRegion}`), "address");
 });
+
+test("help.html", "gives search engines every question", (t) => {
+  const listed = JSON.parse(t.one("script[type='application/ld+json']").textContent).mainEntity.map((item) => item.name);
+  t.equal(listed.join("|"), t.all(".help-group summary").map((summary) => summary.textContent).join("|"), "questions");
+});

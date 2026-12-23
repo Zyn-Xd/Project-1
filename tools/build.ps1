@@ -142,7 +142,10 @@ foreach ($f in Get-ChildItem "$tools\pages\*.html") {
   foreach ($line in $head -split "`n") { $k, $v = $line -split ': ', 2; $meta[$k] = $v }
   # Every help question gets an id made from its words, so other pages can link to it.
   if ($f.Name -eq 'help.html') {
+    $faq = @($questions | ForEach-Object { $q = $_ | ConvertFrom-Json; [ordered]@{ '@type' = 'Question'; name = $q.question; acceptedAnswer = [ordered]@{ '@type' = 'Answer'; text = $q.answer } } })
+    $faqJson = ConvertTo-Json ([ordered]@{ '@context' = 'https://schema.org'; '@type' = 'FAQPage'; mainEntity = $faq }) -Depth 6 -Compress
     $body = [regex]::Replace($body, '<details><summary>(.*?)</summary>', { param($m) "<details id=`"$(Get-Slug $m.Groups[1].Value)`"><summary>$($m.Groups[1].Value)</summary>" })
+    $body = $body.TrimEnd() + "`n    <script type=`"application/ld+json`">$faqJson</script>`n"
   }
   Save-Page $f.Name $meta.title $meta.description $body.Replace('{{compare-rows}}', ($compare -join "`n")) $meta.robots
 }
