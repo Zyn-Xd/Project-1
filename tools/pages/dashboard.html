@@ -30,6 +30,15 @@ robots: noindex
             <div class="bars" id="dash-bars"></div>
           </figure>
         </div>
+        <details class="dash-months">
+          <summary>Compare the six months</summary>
+          <div class="table-scroll table-open" tabindex="0" role="region" aria-label="Six months compared">
+            <table>
+              <thead><tr><th scope="col">Month</th><th scope="col">Money in</th><th scope="col">Money out</th><th scope="col">Left over</th></tr></thead>
+              <tbody id="dash-month-rows"></tbody>
+            </table>
+          </div>
+        </details>
         <div class="dash-list-head">
           <h2>Transactions</h2>
           <div class="field"><label for="dash-type">Show</label><select id="dash-type"><option value="all">Money in and out</option><option value="in">Money in</option><option value="out">Money out</option></select></div>

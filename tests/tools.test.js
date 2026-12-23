@@ -722,3 +722,10 @@ test("dashboard.html", "chart keys jump to the ends and close the label", (t) =>
   t.key(chart, "Escape");
   t.ok(t.one(".chart-tip").hidden, "label stays open");
 });
+
+test("dashboard.html", "six months add up to the totals", (t) => {
+  const column = (i) => [...t.get("dash-month-rows").rows].reduce((sum, row) => sum + money(row.cells[i].textContent), 0);
+  t.equal(t.get("dash-month-rows").rows.length, 6, "months");
+  t.equal(column(1), Number(t.get("dash-in").dataset.value), "money in");
+  t.equal(column(2), Number(t.get("dash-out").dataset.value), "money out");
+});

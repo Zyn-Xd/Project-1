@@ -272,7 +272,20 @@ function describeChange() {
     : `Money out was the same as in ${name}.`;
 }
 
+function drawMonths() {
+  $("dash-month-rows").replaceChildren(
+    ...SAMPLE_MONTHS.map((month) => {
+      const rows = ACCOUNTS[$("dash-account").value].filter((row) => row.month === month);
+      const moneyIn = rows.reduce((sum, row) => sum + Math.max(row.amount, 0), 0);
+      const moneyOut = rows.reduce((sum, row) => sum - Math.min(row.amount, 0), 0);
+      const heading = el("th", { scope: "row", textContent: MONTH.format(new Date(month + "-01")) });
+      return el("tr", {}, heading, ...[naira(moneyIn), naira(moneyOut), signed(moneyIn - moneyOut)].map((text) => el("td", { textContent: text })));
+    })
+  );
+}
+
 function drawAll() {
+  drawMonths();
   const rows = periodRows();
   const sum = (test) => rows.filter(test).reduce((total, row) => total + Math.abs(row.amount), 0);
   countTo($("dash-balance"), rows[rows.length - 1].balance);

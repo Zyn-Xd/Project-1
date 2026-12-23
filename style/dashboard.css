@@ -48,3 +48,4 @@ th button { min-height: 2.75rem; margin: -0.65rem 0; padding: 0; border: 0; back
 @media (max-width: 30rem) {
   .dash-totals div { padding: 1rem; }
 }
+.dash-months { margin-bottom: 3.5rem; }
