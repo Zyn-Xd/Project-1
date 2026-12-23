@@ -11,6 +11,30 @@ if ($("calc-form")) {
     return { amount, time, yearly, rate, monthly, fees, repaid: monthly * time, total: monthly * time + fees };
   }
 
+  // Repays the same loan with a larger monthly amount.
+  function withExtra(l, extra) {
+    let balance = l.amount;
+    let interest = 0;
+    let time = 0;
+    while (balance > 0.5 && time < l.time) {
+      const charged = balance * l.rate;
+      interest += charged;
+      balance += charged - l.monthly - extra;
+      time++;
+    }
+    return { time, saved: Math.max(l.repaid - l.amount - interest, 0) };
+  }
+
+  function updateExtra(l) {
+    const extra = readMoney($("loan-extra"));
+    const result = withExtra(l, extra);
+    $("loan-extra-note").textContent = !extra || !l.amount
+      ? "See how paying more would shorten the loan."
+      : result.time < l.time
+        ? `You would finish in ${months(result.time)} and save ${naira(result.saved)} in interest. Ask whether early repayment has a charge.`
+        : `You would still need ${months(l.time)}, but save ${naira(result.saved)} in interest.`;
+  }
+
   function updateLoan() {
     const l = loan();
     const typed = $("loan-rate").valueAsNumber;
@@ -30,6 +54,8 @@ if ($("calc-form")) {
       ? `Starting this month, the last repayment is in ${monthFromNow(l.time - 1)}.`
       : "Enter a loan amount to see the repayment.";
     document.querySelector(".schedule").hidden = !l.amount;
+
+    updateExtra(l);
 
     let balance = l.amount;
     const rows = [];

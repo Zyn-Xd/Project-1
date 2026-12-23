@@ -202,3 +202,10 @@ test("loans.html", "adds one-off fees to the total only", (t) => {
   t.equal(t.text("calc-interest"), "₦67,358", "interest");
   t.equal(t.text("calc-total"), "₦577,358", "total");
 });
+
+test("loans.html", "shows what an extra payment saves", (t) => {
+  t.set("loan-extra", "47,280");
+  t.ok(t.text("loan-extra-note").includes("finish in 6 months"), t.text("loan-extra-note"));
+  t.set("loan-rate", "0");
+  t.ok(t.text("loan-extra-note").includes("₦0 in interest"), "saves interest on an interest-free loan");
+});
