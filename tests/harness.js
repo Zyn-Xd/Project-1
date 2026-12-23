@@ -53,6 +53,7 @@ async function openPage(page, { width = 1280, height = 900, storage = {} } = {})
     key(target, key, options = {}) {
       target.dispatchEvent(new win.KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...options }));
     },
+    // Waits for an image to arrive. Fails if it cannot be loaded.
     submit: (id) => get(id).requestSubmit(),
     equal(actual, expected, label = "value") {
       if (actual !== expected) throw new Error(`${label}: expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`);

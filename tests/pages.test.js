@@ -167,3 +167,22 @@ test("index.html", "buttons and footer links are big enough to tap", (t) => {
     t.equal(t.all("img:not([width]), img:not([height])").map((image) => image.src).join(), "", "images without a size");
   })
 );
+
+["index.html", "products/kolo.html"].forEach((page) =>
+  test(page, "phones get a smaller photo", async (t) => {
+    const photo = t.one("img[srcset]");
+    t.ok(photo.currentSrc.includes("/small/"), photo.currentSrc);
+    const copies = new Set(t.all("img[srcset]").flatMap((image) => image.srcset.split(", ").map((part) => new URL(part.split(" ")[0], t.doc.baseURI).href)));
+    await Promise.all(
+      [...copies].map(
+        (address) =>
+          new Promise((done, fail) => {
+            const copy = document.createElement("img");
+            copy.onload = done;
+            copy.onerror = () => fail(new Error("missing photo " + address));
+            copy.src = address;
+          })
+      )
+    );
+  }, { width: 375 })
+);

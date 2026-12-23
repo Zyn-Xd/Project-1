@@ -41,6 +41,17 @@ function Get-Section($id) {
 }
 
 # Puts content in the layout. Pages in a subfolder get ../ paths.
+# Offers the smaller copies in photos/small, so a phone does not download the full photo.
+# Write sizes="..." on the image in the source page when it is not about half the screen wide.
+function Add-SmallCopies($name, $rest) {
+  $copies = foreach ($w in 480, 800) { if ([IO.File]::Exists("$site\assets\image\photos\small\$name-$w.webp")) { "./assets/image/photos/small/$name-$w.webp ${w}w" } }
+  $full = "<img src=`"./assets/image/photos/$name.webp`""
+  if (-not $copies -or $rest -notmatch ' width="(\d+)"') { return "$full$rest>" }
+  $set = (@($copies) + "./assets/image/photos/$name.webp $($Matches[1])w") -join ', '
+  $sizes = ''; if ($rest -notmatch ' sizes=') { $sizes = ' sizes="(max-width: 50rem) 100vw, 50vw"' }
+  "$full srcset=`"$set`"$sizes$rest>"
+}
+
 # A page loads one of these scripts only when it contains the matching id.
 $PageScripts = [ordered]@{
   'contact-form' = 'contact.js'
@@ -57,7 +68,8 @@ function Save-Page($file, $title, $description, $content) {
   $content = [regex]::Replace($content, '\{\{section:([a-z-]+)\}\}', { param($m) Get-Section $m.Groups[1].Value })
   $tag = ($PageScripts.Keys | Where-Object { $content.Contains("id=`"$_`"") } | ForEach-Object { "  <script src=`"./script/$($PageScripts[$_])`" defer></script>" }) -join "`n"
   $page = $layout.Replace('{{title}}', $title).Replace('{{description}}', $description).Replace('{{scripts}}', $tag).Replace('{{content}}', $content.TrimEnd())
-  if ($file.Contains('/')) { $page = $page.Replace('="./', '="../') }
+  $page = [regex]::Replace($page, '<img src="\./assets/image/photos/([^"/]+)\.webp"([^>]*)>', { param($m) Add-SmallCopies $m.Groups[1].Value $m.Groups[2].Value })
+  if ($file.Contains('/')) { $page = $page.Replace('="./', '="../').Replace(', ./assets/', ', ../assets/') }
   Save-Text "$site\$file" $page
 }
 
