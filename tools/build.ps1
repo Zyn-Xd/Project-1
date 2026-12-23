@@ -43,6 +43,7 @@ function Get-Section($id) {
 # Puts content in the layout. Pages in a subfolder get ../ paths.
 # A page loads one of these scripts only when it contains the matching id.
 $PageScripts = [ordered]@{
+  'compare-rows' = 'compare.js'
   'apply-form' = 'apply.js'
   'fees-form' = 'fees-planner.js'
   'planner-form' = 'savings-planner.js'
