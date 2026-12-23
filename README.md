@@ -35,7 +35,19 @@ The pages are built from the files in `tools/`. Edit those, not the built pages,
 powershell -ExecutionPolicy Bypass -File tools\build.ps1
 ```
 
-The build also checks the links between pages and counts the lines.
+The build stops with an error if a link is broken, an image has no text or size, an id is repeated, or a product is missing a detail.
+
+To add a page, create a file in `tools/pages/` that starts with `title:` and `description:` lines, then a blank line, then the content. To add a photo, put the full size WebP in `assets/image/photos/` and the smaller copies in `photos/small/`, named like the ones there.
+
+### Links with values filled in
+
+| Page | Example |
+|---|---|
+| Loan calculator | `loans.html?amount=500000&months=12&rate=24&fees=5000#calculator` |
+| Savings planner | `savings.html?goal=600000&saved=60000&time=9#planner` |
+| School fees planner | `fees.html?fee=100000&children=2&start=0#fees-planner` (0 is May) |
+| Compare | `compare.html?pick=wise,asset` |
+| Application | `apply.html?product=kolo` |
 
 | Path | What it holds |
 |---|---|
@@ -43,8 +55,16 @@ The build also checks the links between pages and counts the lines.
 | `tools/pages/` | The content of each main page |
 | `tools/products.json` | Product names and details |
 | `tools/build.ps1` | The build script, including the example interest rates |
-| `script/app.js` | Site behaviour, with the WhatsApp number, email and social links at the top |
-| `style/` | Stylesheets |
+| `script/app.js` | Shared behaviour, with the WhatsApp number, email and social links at the top |
+| `script/components.js` | Theme, messages, tabs, carousels and help questions |
+| `script/search.js` | Site search |
+| `script/*-calculator.js`, `script/*-planner.js` | The loan, savings and school fees tools |
+| `script/finder.js`, `compare.js`, `apply.js`, `contact.js`, `dashboard.js` | One script for each feature, loaded only on pages that use it |
+| `script/data.js` | Built from `tools/products.json` and the help page. Do not edit it |
+| `style/home.css`, `style/components.css` | Colours, layout and components |
+| `style/dashboard.css`, `animations.css`, `print.css` | Demo account, motion and printing |
+| `assets/image/photos/small/` | Copies of each photo, 480 and 800 pixels wide, for small screens |
+| `tests/` | Browser tests |
 | `products/`, `tables/` | Built pages |
 
 ## Testing
