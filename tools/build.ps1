@@ -310,6 +310,12 @@ foreach ($f in $pages) {
   foreach ($m in [regex]::Matches($text, '<img[^>]*>')) {
     if ($m.Value -notmatch ' alt="' -or $m.Value -notmatch ' width="\d' -or $m.Value -notmatch ' height="\d') { Write-Output "Image without alt text or a size in $($f.Name): $($m.Value)"; $bad++ }
   }
+  foreach ($m in [regex]::Matches($text, ' srcset="([^"]+)"')) {
+    foreach ($copy in $m.Groups[1].Value -split ', ') {
+      $target = [IO.Path]::GetFullPath((Join-Path $f.DirectoryName ($copy -split ' ')[0]))
+      if (-not [IO.File]::Exists($target)) { Write-Output "Missing photo in $($f.Name): $copy"; $bad++ }
+    }
+  }
   $repeated = [regex]::Matches($text, ' id="([^"]+)"') | ForEach-Object { $_.Groups[1].Value } | Group-Object | Where-Object { $_.Count -gt 1 }
   foreach ($r in $repeated) { Write-Output "Repeated id in $($f.Name): $($r.Name)"; $bad++ }
   foreach ($m in [regex]::Matches($text, '(?:href|src)="(?!https?:|mailto:|tel:)([^"]+)"')) {
