@@ -13,6 +13,7 @@
     document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     try { document.documentElement.dataset.theme = localStorage.getItem("edfin-theme") || document.documentElement.dataset.theme; } catch (e) {}
   </script>
+  <link rel="preload" href="./assets/font/latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./style/home.css" />
   <link rel="stylesheet" href="./style/components.css" />
   <link rel="stylesheet" href="./style/animations.css" />
