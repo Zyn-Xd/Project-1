@@ -248,3 +248,9 @@ test("savings.html", "a tool's print button prints only that tool", (t) => {
   t.win.dispatchEvent(new t.win.Event("afterprint"));
   t.ok(t.all("main > *").every((node) => t.win.getComputedStyle(node).display !== "none"), "sections stay hidden");
 });
+
+test("money-terms.html", "lists terms in alphabetical order", (t) => {
+  const names = t.all(".terms dt").map((term) => term.textContent);
+  t.ok(names.length >= 16, `${names.length} terms`);
+  t.equal(names.join(), [...names].sort().join(), "order");
+});
