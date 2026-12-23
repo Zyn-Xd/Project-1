@@ -31,6 +31,8 @@ if ($("fees-form")) {
     const first = p.due.findIndex((amount) => amount);
     $("fees-first").textContent = p.fee && first >= 0 ? `First payment: ${naira(p.due[first])} in ${FEE_MONTH_NAMES[Number($("fees-start").value) + first]}.` : "";
     $("fees-gap").hidden = !(p.due[0] > p.saved);
+    $("fees-table").hidden = !EDFIN_TABLES.fees.includes(p.fee) || p.children > 4;
+    $("fees-table").firstElementChild.href = `${ROOT}tables/fees-${p.fee}.html?show=${encodeURIComponent(p.children === 1 ? "1 child" : p.children + " children")}`;
     let balance = p.saved;
     const balances = p.due.map((due) => (balance += p.monthly - due));
     const highest = Math.max(...balances, p.monthly, 1);

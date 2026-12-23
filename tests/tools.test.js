@@ -560,3 +560,9 @@ test("fees.html", "warns when fees are due straight away", (t) => {
   t.set("fees-saved", "200000");
   t.ok(t.get("fees-gap").hidden, "warns although the money is there");
 });
+
+test("fees.html", "links to the matching three-year plan", (t) => {
+  t.ok(t.one("#fees-table a").href.endsWith("tables/fees-100000.html?show=2%20children"), t.one("#fees-table a").href);
+  t.set("fees-children", "6");
+  t.ok(t.get("fees-table").hidden, "tables stop at four children");
+});
