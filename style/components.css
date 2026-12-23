@@ -67,7 +67,9 @@ h3 a:hover { text-decoration: underline; }
 .page-top h1, .apply h1, .dash h1 { font-size: clamp(2.6rem, 5.4vw, 5rem); line-height: 1; letter-spacing: -0.035em; }
 .page-top p { max-width: 42ch; margin-block: 1.25rem 1.75rem; font-size: 1.15rem; }
 .page-top-plain p { margin-bottom: 0; }
-.page-top .crumbs { margin: 0 0 1rem; font-size: 1rem; }
+.page-top .crumbs { margin: 0 0 1rem; }
+.crumbs ol { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.crumbs li + li::before { content: "/"; margin-inline: 0.6rem; opacity: 0.6; }
 .page-top img { width: 100%; max-height: 24rem; object-fit: cover; border-radius: var(--radius); }
 .about-page .about { padding-top: var(--space); }
 

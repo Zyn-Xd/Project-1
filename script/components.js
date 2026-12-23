@@ -77,7 +77,7 @@ toTop.addEventListener("click", () => {
 });
 
 // "page" marks the page itself, "true" marks the section a product page belongs to.
-const section = document.querySelector(".crumbs a")?.pathname;
+const section = document.querySelector(".crumbs li:nth-child(2) a")?.pathname;
 document.querySelectorAll(".site-menu a, .footer-links a").forEach((link) => {
   if (link.hash) return;
   if (link.pathname === location.pathname) link.setAttribute("aria-current", "page");

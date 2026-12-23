@@ -119,7 +119,7 @@ for ($i = 0; $i -lt $loanAmounts.Count; $i++) {
   [void]$sb.Append(@"
     <section class="page-top page-top-plain">
       <div class="wrap">
-        <p class="crumbs"><a href="./tables/index.html">Printable tables</a></p>
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li><a href="./tables/index.html">Printable tables</a></li><li aria-current="page">Repaying a $n loan</li></ol></nav>
         <h1>Repaying a $n loan</h1>
         <p>These are example calculations, not loan offers. Ask EdFin which amounts, rates and fees apply to you.</p>
         <div class="actions">
@@ -162,7 +162,7 @@ for ($i = 0; $i -lt $goalAmounts.Count; $i++) {
   [void]$sb.Append(@"
     <section class="page-top page-top-plain">
       <div class="wrap">
-        <p class="crumbs"><a href="./tables/index.html">Printable tables</a></p>
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li><a href="./tables/index.html">Printable tables</a></li><li aria-current="page">Saving $n</li></ol></nav>
         <h1>Saving $n</h1>
         <p>Find the time you have, then read across. Interest is not included.</p>
         <div class="actions">
@@ -193,7 +193,7 @@ for ($i = 0; $i -lt $feeAmounts.Count; $i++) {
   [void]$sb.Append(@"
     <section class="page-top page-top-plain">
       <div class="wrap">
-        <p class="crumbs"><a href="./tables/index.html">Printable tables</a></p>
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li><a href="./tables/index.html">Printable tables</a></li><li aria-current="page">School fees of $n a term</li></ol></nav>
         <h1>School fees of $n a term</h1>
         <p>A three-year savings plan. It assumes fees are due in September, January and April, and rise by $FeeRise% each year.</p>
         <div class="actions">

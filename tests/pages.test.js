@@ -71,3 +71,10 @@ test("products/kolo.html", "menu shows the section a product belongs to", (t) =>
 test("fees.html", "footer shows the current page", (t) => {
   t.equal(t.one(".footer-links [aria-current=page]").textContent, "School fees planner", "page");
 });
+
+["products/wise.html", "tables/loan-500000.html"].forEach((page) =>
+  test(page, "breadcrumb leads home and names the page", (t) => {
+    t.ok(t.one(".crumbs a").getAttribute("href").endsWith("index.html"), "first step is not the home page");
+    t.equal(t.one(".crumbs [aria-current=page]").textContent, t.one("h1").textContent, "last step");
+  })
+);
