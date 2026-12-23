@@ -30,6 +30,9 @@ if ($("planner-form")) {
       : p.left
         ? `That is about ${naira(p.weekly)} a week, until ${monthFromNow(p.time - 1)}.`
         : "You already have enough for this goal.";
+    // Counts the savings needed to reach half the goal.
+    const half = p.left ? Math.ceil((p.goal / 2 - p.saved) / p.monthly) : 0;
+    $("plan-half").textContent = half > 0 && p.time > 2 ? `You would be halfway in ${monthFromNow(half - 1)}.` : "";
     $("plan-bar").style.width = p.percent + "%";
     $("plan-progress").textContent = `You have ${p.percent}% of your goal so far.`;
   }

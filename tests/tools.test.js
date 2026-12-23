@@ -530,3 +530,12 @@ test("loans.html", "prints every repayment", (t) => {
   t.win.dispatchEvent(new t.win.Event("afterprint"));
   t.ok(!schedule.open, "schedule stays open after printing");
 });
+
+test("savings.html", "names the halfway month", (t) => {
+  t.set("goal", "600000");
+  t.set("saved", "0");
+  t.set("goal-months", "10");
+  t.equal(t.text("plan-half"), `You would be halfway in ${t.win.eval("monthFromNow(4)")}.`, "halfway");
+  t.set("saved", "400000");
+  t.equal(t.text("plan-half"), "", "already past halfway");
+});
