@@ -355,3 +355,12 @@ test("dashboard.html", "one button clears the filters", (t) => {
   t.click("dash-clear");
   t.equal(t.win.listedRows().length, t.win.periodRows().length, "rows listed");
 });
+
+test("dashboard.html", "names the download after the account and period", (t) => {
+  let name;
+  t.win.downloadCsv = (file) => (name = file);
+  t.set("dash-account", "kolo");
+  t.set("dash-month", "2026-09");
+  t.click("dash-export");
+  t.equal(name, "demo-kolo-2026-09.csv", "file name");
+});

@@ -221,7 +221,7 @@ $("dash-clear").addEventListener("click", () => {
 });
 
 $("dash-export").addEventListener("click", () => {
-  downloadCsv("demo-transactions.csv", [
+  downloadCsv(`demo-${$("dash-account").value}-${$("dash-month").value === "all" ? "six-months" : $("dash-month").value}.csv`, [
     ["Date", "Description", "Category", "Amount (NGN)", "Balance (NGN)"],
     ...listedRows().map((row) => [row.date, row.text, row.category, row.amount, row.balance]),
   ]);
