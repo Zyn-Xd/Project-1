@@ -44,8 +44,29 @@ document.querySelectorAll("[data-money]").forEach((input) => {
 });
 
 // Screen readers announce sliders as "9 months" instead of "9".
-const describeSlider = (slider) => slider.setAttribute("aria-valuetext", months(Number(slider.value)));
+function describeSlider(slider) {
+  slider.setAttribute("aria-valuetext", months(Number(slider.value)));
+  if (!slider.closest(".stepper")) return;
+  slider.previousElementSibling.disabled = slider.value === slider.min;
+  slider.nextElementSibling.disabled = slider.value === slider.max;
+}
 document.querySelectorAll("input[type=range]").forEach((slider) => {
+  // Buttons on each side move it by one month, which is hard to do with a finger.
+  const box = document.createElement("div");
+  box.className = "stepper";
+  slider.replaceWith(box);
+  box.append(slider);
+  [["\u2212", "One month less", -1], ["+", "One month more", 1]].forEach(([sign, name, change]) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = sign;
+    button.setAttribute("aria-label", name);
+    button.addEventListener("click", () => {
+      slider.value = Number(slider.value) + change;
+      slider.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    change < 0 ? box.prepend(button) : box.append(button);
+  });
   slider.addEventListener("input", () => describeSlider(slider));
   describeSlider(slider);
 });

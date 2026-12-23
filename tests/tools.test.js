@@ -501,3 +501,13 @@ test("loans.html", "compares common repayment times", (t) => {
   t.ok(buttons[2].textContent.includes(t.text("calc-month")), "button and result differ");
   t.ok(buttons[2].textContent.includes(t.text("calc-interest")), "interest differs");
 });
+
+test("savings.html", "slider buttons move one month at a time", (t) => {
+  const [less, more] = t.all("#planner-form .stepper button");
+  t.click(more);
+  t.equal(t.text("goal-months-out"), "10 months", "one more");
+  t.set("goal-months", "1");
+  t.ok(less.disabled, "can go below one month");
+  t.set("goal-months", "60");
+  t.ok(more.disabled && !less.disabled, "can go past the end");
+});
