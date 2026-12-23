@@ -27,7 +27,10 @@ const EDFIN_QUESTIONS = [
   {"id":"can-i-pay-on-this-website","question":"Can I pay on this website?","answer":"No. You can ask for payment details on WhatsApp. This site does not take money or card details."},
   {"id":"when-is-the-branch-open","question":"When is the branch open?","answer":"Monday to Friday, 8am to 4pm. Saturday visits are by appointment. The branch is closed on Sunday."},
   {"id":"is-edfin-regulated","question":"Is EdFin regulated?","answer":"Yes. EdFin is regulated by the CBN and insured by the NDIC."},
-  {"id":"how-do-i-report-wrongdoing","question":"How do I report wrongdoing?","answer":"Email whistleblowing@edfinmfb.com."}
+  {"id":"how-do-i-report-wrongdoing","question":"How do I report wrongdoing?","answer":"Email whistleblowing@edfinmfb.com."},
+  {"id":"how-does-the-loan-calculator-work","question":"How does the loan calculator work?","answer":"It splits the loan into equal monthly repayments. Interest is charged each month on what you still owe. This is called a reducing balance."},
+  {"id":"can-i-share-or-print-a-calculation","question":"Can I share or print a calculation?","answer":"Yes. Press Copy link to get an address with your numbers in it, or press Print. Anyone with the link can see the numbers."},
+  {"id":"does-the-application-form-apply-for-me","question":"Does the application form apply for me?","answer":"No. It writes a message for you to send on WhatsApp. EdFin replies with the next steps."}
 ];
 const EDFIN_TABLES = {
   rate: 24,

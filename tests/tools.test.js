@@ -680,3 +680,9 @@ test("help.html?q=referral", "opens with the search in the address", (t) => {
   t.set("help-filter", "");
   t.ok(!t.win.location.search, "address keeps an empty search");
 });
+
+test("index.html", "search answers questions about the website", (t) => {
+  t.click("search-open");
+  t.set("search-input", "share a calculation");
+  t.ok(t.text("search-results").includes("Can I share or print a calculation?"), t.text("search-results"));
+});
