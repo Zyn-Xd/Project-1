@@ -71,6 +71,17 @@ document.querySelectorAll("input[type=range]").forEach((slider) => {
   describeSlider(slider);
 });
 
+// Copies text. If the browser refuses, selects it on the page instead.
+async function copyText(text, message, node) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast(message);
+  } catch {
+    node.select ? node.select() : getSelection().selectAllChildren(node);
+    toast("Text selected. Copy it from here.");
+  }
+}
+
 // Copies a link that opens this page with the same numbers filled in.
 async function copyLink(values, id) {
   const link = new URL(location.href);

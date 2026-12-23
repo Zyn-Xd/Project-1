@@ -644,3 +644,14 @@ test("contact.html", "spots a common email spelling mistake", (t) => {
     t.equal(t.text("email-hint"), "", address);
   });
 });
+
+test("contact.html", "message can be copied if no email app opens", async (t) => {
+  t.ok(t.get("contact-copy").hidden, "copy button shows too early");
+  t.set("message", "When can I visit?");
+  t.set("email", "ada@example.com");
+  let copied = "";
+  Object.defineProperty(t.win.navigator, "clipboard", { value: { writeText: async (text) => (copied = text) } });
+  t.click("contact-copy");
+  await t.wait(20);
+  t.ok(copied.startsWith("When can I visit?") && copied.includes("ada@example.com"), copied);
+});

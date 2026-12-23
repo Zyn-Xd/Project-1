@@ -64,15 +64,7 @@ if ($("apply-form")) {
     }
   };
 
-  $("apply-copy").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(message());
-      toast("Message copied.");
-    } catch {
-      getSelection().selectAllChildren($("apply-preview"));
-      toast("Message selected. Copy it from here.");
-    }
-  });
+  $("apply-copy").addEventListener("click", () => copyText(message(), "Message copied.", $("apply-preview")));
 
   const show = (index) => {
     current = index;

@@ -48,6 +48,8 @@ if ($("contact-form")) {
     });
     $("email-hint").append("Check the spelling. ", button);
   });
+  const body = () => [$("message").value.trim(), "", $("name").value.trim(), $("email").value, $("phone").value.trim()].join("\n");
+  $("contact-copy").addEventListener("click", () => copyText(body(), "Message copied.", $("message")));
   $("contact-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const phoneDigits = $("phone").value.replace(/\D/g, "").length;
@@ -60,8 +62,8 @@ if ($("contact-form")) {
     if (!ok) return;
 
     const name = $("name").value.trim();
-    const body = [$("message").value.trim(), "", name, $("email").value, $("phone").value.trim()].join("\n");
-    location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Website enquiry" + (name ? " from " + name : ""))}&body=${encodeURIComponent(body)}`;
+    location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Website enquiry" + (name ? " from " + name : ""))}&body=${encodeURIComponent(body())}`;
     $("contact-status").textContent = `If no email app opened, write to ${EMAIL}. Your message is still here to copy.`;
+    $("contact-copy").hidden = false;
   });
 }
