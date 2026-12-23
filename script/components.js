@@ -10,9 +10,13 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 
+// Lower case, without accents or apostrophes, so "lenders" finds "lender’s".
+const plain = (text) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").replace(/[^a-z0-9₦]+/g, " ");
+
 // True when every word of the query appears in the text.
 function matchAll(text, query) {
-  return query.toLowerCase().split(/\s+/).filter(Boolean).every((word) => text.includes(word));
+  const target = plain(text);
+  return plain(query).split(" ").filter(Boolean).every((word) => target.includes(word));
 }
 
 /* ---------- Toasts ---------- */

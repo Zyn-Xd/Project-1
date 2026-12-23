@@ -95,3 +95,9 @@ test("index.html", "theme follows a change made in another tab", (t) => {
   t.win.dispatchEvent(new t.win.StorageEvent("storage", { key: "edfin-theme", newValue: "dark" }));
   t.equal(t.doc.documentElement.dataset.theme, "dark", "theme");
 });
+
+test("help.html", "search ignores apostrophes, accents and punctuation", (t) => {
+  t.ok(t.win.matchAll("Look on the lender’s list", "lenders LIST"), "apostrophe");
+  t.ok(t.win.matchAll("Résumé, fees", "resume fees"), "accent");
+  t.ok(!t.win.matchAll("Loans", "savings"), "matches everything");
+});
