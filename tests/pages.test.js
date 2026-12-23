@@ -55,3 +55,11 @@ test("index.html", "phone menu closes when focus or a tap goes elsewhere", (t) =
   t.doc.querySelector("main").dispatchEvent(new t.win.PointerEvent("pointerdown", { bubbles: true }));
   t.ok(!t.get("site-menu").classList.contains("is-open"), "menu stays open after a tap");
 }, { width: 390 });
+
+test("index.html", "phone menu resets when the window widens", async (t) => {
+  t.click(t.one(".menu-button"));
+  t.win.frameElement.style.width = "1280px";
+  // The browser reports the new width when it next draws the page.
+  await new Promise((done) => t.win.requestAnimationFrame(() => t.win.requestAnimationFrame(done)));
+  t.equal(t.one(".menu-button").getAttribute("aria-expanded"), "false", "expanded");
+}, { width: 390 });

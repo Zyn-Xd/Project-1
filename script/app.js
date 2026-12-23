@@ -74,6 +74,8 @@ function fillFromAddress(id, name) {
 
 const menuButton = document.querySelector(".menu-button");
 const menu = $("site-menu");
+// Matches the width in components.css where the menu becomes a button.
+matchMedia("(max-width: 72rem)").addEventListener("change", (e) => !e.matches && setMenu(false));
 
 function setMenu(open) {
   menuButton.setAttribute("aria-expanded", String(open));
