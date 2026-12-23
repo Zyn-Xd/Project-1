@@ -64,6 +64,8 @@ function fillFromAddress(id, name) {
   const text = new URLSearchParams(location.search).get(name);
   const value = text ? Number(text) : NaN;
   if (!(value >= 0)) return;
+  // A menu keeps its choice when the address asks for one it does not have.
+  if ($(id).tagName === "SELECT" && ![...$(id).options].some((option) => option.value === text)) return;
   $(id).value = $(id).hasAttribute("data-money") ? Math.floor(value).toLocaleString("en-NG") : value;
   if ($(id).type === "range") describeSlider($(id));
 }

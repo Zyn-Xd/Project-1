@@ -46,6 +46,13 @@ if ($("fees-form")) {
       })
     );
   };
+  // Printable tables and copied links open this page with a plan already filled in.
+  const fields = { fee: "fees-amount", children: "fees-children", extra: "fees-extra", saved: "fees-saved", start: "fees-start" };
+  Object.entries(fields).forEach(([name, id]) => fillFromAddress(id, name));
+  $("fees-link").addEventListener("click", () => {
+    const value = (id) => ($(id).hasAttribute("data-money") ? readMoney($(id)) : Number($(id).value));
+    copyLink(Object.fromEntries(Object.entries(fields).map(([name, id]) => [name, value(id)]).filter(([, number]) => number)), "fees-planner");
+  });
   $("fees-form").addEventListener("input", drawFees);
   $("fees-form").addEventListener("submit", (e) => e.preventDefault());
   $("fees-ask").addEventListener("click", (e) => {

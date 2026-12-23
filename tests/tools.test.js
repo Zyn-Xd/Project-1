@@ -278,3 +278,17 @@ test("fees.html", "adds books and uniform in September", (t) => {
   t.ok(t.all(".fee-due")[4].textContent.includes("₦250,000"), "September payment");
   t.ok(balances(t).every((left) => left >= 0), "a balance fell below zero");
 });
+
+test("fees.html?fee=60000&children=3&start=2", "opens a shared fees plan", async (t) => {
+  t.equal(t.get("fees-children").value, "3", "children");
+  t.equal(balances(t).length, 10, "months");
+  let copied;
+  Object.defineProperty(t.win.navigator, "clipboard", { value: { writeText: async (text) => (copied = text) } });
+  t.click("fees-link");
+  await t.wait(20);
+  t.ok(copied.endsWith("?fee=60000&children=3&start=2#fees-planner"), copied);
+});
+
+test("fees.html?children=99", "ignores a choice the menu does not have", (t) => {
+  t.equal(t.get("fees-children").value, "2", "children");
+});

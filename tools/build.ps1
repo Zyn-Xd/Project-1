@@ -197,7 +197,7 @@ for ($i = 0; $i -lt $feeAmounts.Count; $i++) {
         <h1>School fees of $n a term</h1>
         <p>A three-year savings plan. It assumes fees are due in September, January and April, and rise by $FeeRise% each year.</p>
         <div class="actions">
-          <a class="button button-lime" href="./fees.html#fees-planner">Plan with my own fees</a>
+          <a class="button button-lime" href="./fees.html?fee=$a&amp;children=1#fees-planner">Plan with my own fees</a>
           <button class="button button-outline" type="button" data-print>Print this page</button>
         </div>
       </div>
