@@ -1,0 +1,15 @@
+{
+  "name": "EdFin Microfinance Bank",
+  "short_name": "EdFin",
+  "start_url": "./index.html",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#0d3b2a",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
