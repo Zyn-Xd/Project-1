@@ -14,3 +14,5 @@ main .button, .carousel-buttons { display: none !important; }
 .fee-bar, .split-bar span, .split-key i, .progress, .progress span { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 .fee-year { break-inside: avoid; }
 .stepper button, .calc-terms, .text-button { display: none; }
+/* Browsers leave out dark backgrounds, which would leave white text on white paper. */
+.planner, .planner .big-number, .pay, .loan-lead, .abroad, .tool-link-wide { background: none; color: #000; }
