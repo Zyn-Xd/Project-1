@@ -26,6 +26,8 @@
   --muted: #4b5c52;
   --line: #c3cfc3;
   --error: #a92a1c;
+  --focus: #e59a00;
+  --field-line: #718477;
   --radius: 14px;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --space: clamp(4.5rem, 9vw, 8rem);
@@ -50,7 +52,7 @@ h3 { font-size: 1.5rem; letter-spacing: -0.01em; }
 p { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 0.2em; }
 button, input, textarea { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid #e59a00; outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 .wrap { width: min(100%, 84rem); margin-inline: auto; padding-inline: var(--gutter); }
 .section { padding-block: var(--space); }
@@ -148,7 +150,7 @@ button, input, textarea { font: inherit; color: inherit; }
   width: 100%;
   min-height: 3.25rem;
   padding: 0.7rem 1rem;
-  border: 1px solid #718477;
+  border: 1px solid var(--field-line);
   border-radius: 10px;
   background: #fff;
   color: var(--ink);
@@ -249,7 +251,7 @@ tbody tr + tr > * { border-top: 1px solid var(--sage); }
 .pay-types input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .pay-types span { display: flex; align-items: center; min-height: 3rem; padding: 0.4rem 1.2rem; border: 2px solid #fff; border-radius: 99px; font-weight: 600; }
 .pay-types input:checked + span { background: #fff; color: var(--deeper); }
-.pay-types input:focus-visible + span { outline: 3px solid #e59a00; outline-offset: 3px; }
+.pay-types input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
 .pay .error { color: #ffb9ab; }
 .pay .button { justify-self: start; }
 
