@@ -80,7 +80,10 @@
           <div class="field"><label for="dash-search">Search by description</label><input id="dash-search" type="search" autocomplete="off" /></div>
           <button class="button" type="button" id="dash-export">Download as CSV</button>
         </div>
-        <p class="small" id="dash-count" role="status"></p>
+        <div class="dash-count-row">
+          <p class="small" id="dash-count" role="status"></p>
+          <button class="button button-ghost button-small" type="button" id="dash-clear" hidden>Clear filters</button>
+        </div>
         <div class="table-scroll table-tall" tabindex="0" role="region" aria-label="Transactions">
           <table>
             <thead><tr><th scope="col">Date</th><th scope="col">Description</th><th scope="col">Amount</th><th scope="col">Balance</th></tr></thead>

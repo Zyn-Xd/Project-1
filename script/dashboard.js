@@ -196,7 +196,8 @@ function drawTable() {
   const net = rows.reduce((sum, row) => sum + row.amount, 0);
   $("dash-count").textContent = rows.length
     ? `Showing ${rows.length} of ${total} transactions, adding up to ${signed(net)}`
-    : "No transactions match. Clear the search to see them all.";
+    : "No transactions match. Clear the filters to see them all.";
+  $("dash-clear").hidden = !$("dash-search").value && $("dash-type").value === "all";
   $("dash-export").disabled = !rows.length;
   $("dash-rows").replaceChildren(
     ...[...rows].reverse().map((row) =>
@@ -211,6 +212,13 @@ function drawTable() {
     )
   );
 }
+
+$("dash-clear").addEventListener("click", () => {
+  $("dash-search").value = "";
+  $("dash-type").value = "all";
+  drawTable();
+  $("dash-search").focus();
+});
 
 $("dash-export").addEventListener("click", () => {
   downloadCsv("demo-transactions.csv", [

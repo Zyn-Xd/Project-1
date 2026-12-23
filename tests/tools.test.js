@@ -347,3 +347,11 @@ test("dashboard.html", "lists money in or money out only", (t) => {
   t.set("dash-type", "out");
   t.ok(t.win.listedRows().length && t.win.listedRows().every((row) => row.amount < 0), "money in is listed");
 });
+
+test("dashboard.html", "one button clears the filters", (t) => {
+  t.ok(t.get("dash-clear").hidden, "shown with nothing to clear");
+  t.set("dash-search", "zzz");
+  t.set("dash-type", "in");
+  t.click("dash-clear");
+  t.equal(t.win.listedRows().length, t.win.periodRows().length, "rows listed");
+});

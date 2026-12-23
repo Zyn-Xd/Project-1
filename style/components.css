@@ -189,7 +189,7 @@ h3 a:hover { text-decoration: underline; }
 .bar-row:hover { background: var(--sage); }
 .bar { display: block; height: 1.1rem; border-radius: 0 4px 4px 0; background: var(--mark); }
 .bar-value { text-align: right; }
-#dash-count { margin-block: 1rem 0; }
+.dash-count-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; min-height: 2.75rem; margin-top: 1rem; }
 #dash-rows td:nth-child(2), .table-tall th:nth-child(2) { text-align: left; }
 #dash-rows small { display: block; color: var(--muted); }
 .is-in-money { color: var(--accent-text); font-weight: 600; }
