@@ -12,6 +12,8 @@ if ($("calc-form")) {
 
   function updateLoan() {
     const l = loan();
+    const typed = $("loan-rate").valueAsNumber;
+    showError("loan-rate", "loan-rate-error", typed >= 0 && typed <= 200 ? "" : "Enter a rate from 0 to 200.", false);
     const interest = Math.round(l.total) - l.amount;
     $("loan-months-out").textContent = months(l.time);
     $("calc-month").textContent = naira(l.monthly);

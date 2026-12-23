@@ -86,11 +86,12 @@ $("enquiry-form").addEventListener("submit", (e) => {
 });
 
 // Shows or clears an error. Returns true when the field is fine.
-function showError(inputId, errorId, message) {
+// Pass focus = false for checks that run while someone is still typing.
+function showError(inputId, errorId, message, focus = true) {
   $(errorId).textContent = message;
   if (message) {
     $(inputId).setAttribute("aria-invalid", "true");
-    $(inputId).focus();
+    if (focus) $(inputId).focus();
   } else {
     $(inputId).removeAttribute("aria-invalid");
   }

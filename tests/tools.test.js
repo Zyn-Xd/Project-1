@@ -150,3 +150,12 @@ test("loans.html", "understands the ways people write an amount", (t) => {
     t.equal(t.win.readMoney(t.get("loan-amount")), value, typed);
   });
 });
+
+test("loans.html", "explains an interest rate it cannot use", (t) => {
+  t.set("loan-rate", "250");
+  t.ok(t.text("loan-rate-error").includes("0 to 200"), "no message for 250%");
+  t.set("loan-rate", "");
+  t.ok(t.text("loan-rate-error"), "no message for an empty rate");
+  t.set("loan-rate", "18");
+  t.equal(t.text("loan-rate-error"), "", "message after a good rate");
+});
