@@ -478,3 +478,12 @@ test("loans.html?extra=20000", "keeps the extra payment in a shared link", async
   await t.wait(20);
   t.ok(copied.includes("extra=20000"), copied);
 });
+
+test("loans.html", "says how much borrowing adds to the amount", (t) => {
+  t.equal(t.text("calc-share"), "Interest adds 13% to the amount you borrow.", "interest");
+  t.set("loan-fees", "10000");
+  t.equal(t.text("calc-share"), "Interest and fees add 15% to the amount you borrow.", "with fees");
+  t.set("loan-fees", "");
+  t.set("loan-rate", "0");
+  t.equal(t.text("calc-share"), "", "no interest");
+});

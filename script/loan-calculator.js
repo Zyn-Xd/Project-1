@@ -56,6 +56,8 @@ if ($("calc-form")) {
     $("calc-note").textContent = l.amount
       ? `Starting this month, the last repayment is in ${monthFromNow(l.time - 1)}.`
       : "Enter a loan amount to see the repayment.";
+    const share = l.amount ? ((l.total - l.amount) / l.amount) * 100 : 0;
+    $("calc-share").textContent = share ? `Interest${l.fees ? " and fees add" : " adds"} ${share < 10 ? share.toFixed(1) : Math.round(share)}% to the amount you borrow.` : "";
     document.querySelector(".schedule").hidden = !l.amount;
 
     updateExtra(l);
