@@ -78,3 +78,8 @@ test("fees.html", "footer shows the current page", (t) => {
     t.equal(t.one(".crumbs [aria-current=page]").textContent, t.one("h1").textContent, "last step");
   })
 );
+
+test("index.html", "skip link can move focus to the content", (t) => {
+  t.get("main").focus();
+  t.equal(t.doc.activeElement.id, "main", "focus");
+});
