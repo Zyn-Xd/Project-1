@@ -364,3 +364,9 @@ test("dashboard.html", "names the download after the account and period", (t) =>
   t.click("dash-export");
   t.equal(name, "demo-kolo-2026-09.csv", "file name");
 });
+
+test("dashboard.html", "spending shares are shown and add up", (t) => {
+  const shares = t.all(".bar-value small").map((node) => parseInt(node.textContent, 10));
+  const total = shares.reduce((sum, share) => sum + share, 0);
+  t.ok(shares.length && Math.abs(total - 100) <= shares.length, `shares add up to ${total}%`);
+});

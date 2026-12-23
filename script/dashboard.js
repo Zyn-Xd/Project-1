@@ -166,17 +166,18 @@ function drawBars(rows) {
   const all = sorted.reduce((sum, [, value]) => sum + value, 0);
   $("dash-bars").replaceChildren(
     ...sorted.map(([category, value], i) => {
+      const share = Math.round((value / all) * 100);
       const bar = el("span", { className: "bar" });
       bar.style.width = (value / sorted[0][1]) * 100 + "%";
       bar.style.animationDelay = i * 70 + "ms";
       const row = el(
         "button",
-        { type: "button", className: "bar-row", title: `${Math.round((value / all) * 100)}% of money out` },
+        { type: "button", className: "bar-row" },
         el("span", { className: "bar-name", textContent: category }),
         el("span", { className: "bar-track" }, bar),
-        el("span", { className: "bar-value", textContent: naira(value) })
+        el("span", { className: "bar-value" }, naira(value), el("small", { textContent: `${share}%` }))
       );
-      row.setAttribute("aria-label", `Show ${category} transactions, ${naira(value)}`);
+      row.setAttribute("aria-label", `Show ${category} transactions, ${naira(value)}, ${share}% of money out`);
       row.addEventListener("click", () => {
         $("dash-search").value = category;
         $("dash-type").value = "out";
