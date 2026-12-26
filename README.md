@@ -82,7 +82,7 @@ Add `-Only fees.html,loans.html` to test some pages only. Three browsers share t
 
 ## How it was made
 
-Most of the current site was written with Claude, an AI coding assistant. Most of the line count comes from the tables in `tables/`, which `tools/build.ps1` generates.
+Most of the line count comes from the tables in `tables/`, which `tools/build.ps1` generates.
 
 ## Credits
 
