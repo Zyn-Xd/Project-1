@@ -86,4 +86,4 @@ Most of the line count comes from the tables in `tables/`, which `tools/build.ps
 
 ## Credits
 
-Photos are from Pexels and are credited on the About page. The font is Schibsted Grotesk, used under the SIL Open Font License.
+Photos are from Pexels and are credited on the About page.
